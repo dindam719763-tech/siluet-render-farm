@@ -1,0 +1,4 @@
+export const TOTAL_FRAMES = 5011;
+export const SCENES = {opening: {from: 0, dur: 195}, s1: {from: 195, dur: 251}, s2: {from: 446, dur: 876}, s3: {from: 1322, dur: 781}, s4: {from: 2103, dur: 974}, s5: {from: 3077, dur: 865}, s6: {from: 3942, dur: 1018}, closing: {from: 4960, dur: 51}};
+export const EVENTS = {gapit_knock_1: 48, blencong_3: 467, gapit_drop_5: 802, kelir_sway_7: 1102, gapit_knock_9: 1483, gapit_tremble_11: 1920, blencong_flare_13: 2292, gong_15: 2682, gapit_knock_18: 3252, steps_stiff_20: 3565, hush: 3906, birds_morning: 3963, gong_24: 4383, endcard: 4683};
+export const STARTS: Record<number, number> = {0: 18, 1: 201, 2: 452, 3: 653, 4: 787, 5: 951, 6: 1087, 7: 1328, 8: 1468, 9: 1652, 10: 1905, 11: 2109, 12: 2277, 13: 2485, 14: 2667, 15: 2890, 16: 3083, 17: 3237, 18: 3467, 19: 3550, 20: 3776, 21: 3948, 22: 4210, 23: 4368, 24: 4565, 25: 4692};
