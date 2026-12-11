@@ -376,10 +376,11 @@ const Becak: React.FC<{
       // kaki jadi massa seperti telapak hewan).
       const knee = ik([hip[0] + (far ? -10 : 12), hip[1] + 14], foot, 142, 138, -1);
       const col = far ? '#05070a' : (who === 'farida' ? '#14161c' : '#0c100e');
+      const shinCol = far ? '#05070a' : (who === 'farida' ? '#1a1d24' : '#16201b');
       return (
         <g key={far ? 'f' : 'n'}>
-          <path fill={col} d={limb([hip[0] + (far ? -10 : 12), hip[1] + 14], knee, far ? 27 : 33, 23)} />
-          <path fill={col} d={limb(knee, [foot[0], foot[1] - 8], 21, 14)} />
+          <path fill={col} d={limb([hip[0] + (far ? -10 : 12), hip[1] + 14], knee, far ? 22 : 26, 19)} />
+          <path fill={shinCol} d={limb(knee, [foot[0], foot[1] - 8], 17, 12)} />
           <path fill={fill} d={`M ${foot[0] - 22} ${foot[1] - 13} L ${foot[0] + 30} ${foot[1] - 11} L ${foot[0] + 32} ${foot[1] + 1} L ${foot[0] - 22} ${foot[1] + 1} Z`} />
         </g>
       );
