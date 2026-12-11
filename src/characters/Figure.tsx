@@ -337,14 +337,14 @@ export const Figure: React.FC<{
   const headCY = isYuni ? 115 : isDarno ? 116 : isPakRT ? 114 : isRakaM ? 116 : isBuMinah ? 116 : isTata ? 102 : isRanggaKecil ? 100 : isMale ? 112 : 114;
   const eyeX = isYuni ? 178 : isDarno ? 180 : isPakRT ? 178 : isRakaM ? 182 : isBuMinah ? 176 : isTata ? 178 : isRanggaKecil ? 178 : isMale ? 180 : 178;
   const eyeY = isYuni ? 115 : isDarno ? 116 : isPakRT ? 114 : isRakaM ? 116 : isBuMinah ? 118 : isTata ? 104 : isRanggaKecil ? 102 : isMale ? 114 : 116;
-  const eyeRX = isYuni ? 4.2 : isDarno ? 4.0 : isPakRT ? 3.8 : isRakaM ? 5.0 : isBuMinah ? 3.2 : isTata ? 4.5 : isRanggaKecil ? 4.4 : isMale ? 4.0 : 3.6;
-  const eyeRY = (isYuni ? 5.4 : isDarno ? 4.8 : isPakRT ? 4.6 : isRakaM ? 4.6 : isBuMinah ? 4.0 : isTata ? 6.0 : isRanggaKecil ? 5.6 : isMale ? 5.2 : 4.4) * blink;
+  const eyeRX = isYuni ? 7.5 : isDarno ? 4.0 : isPakRT ? 3.8 : isRakaM ? 5.0 : isBuMinah ? 3.2 : isTata ? 4.5 : isRanggaKecil ? 4.4 : isMale ? 4.0 : 3.6;
+  const eyeRY = (isYuni ? 9.5 : isDarno ? 4.8 : isPakRT ? 4.6 : isRakaM ? 4.6 : isBuMinah ? 4.0 : isTata ? 6.0 : isRanggaKecil ? 5.6 : isMale ? 5.2 : 4.4) * blink;
   // v4: mata membesar saat panik (tremble) / membulat saat membeku (freeze)
   const eyeRYx = eyeRY * (1 + (tremble > 0.3 ? 0.15 : 0) + (freeze > 0.5 ? 0.10 : 0));
   const mouthX = isYuni ? 189 : isDarno ? 190 : isPakRT ? 190 : isRakaM ? 192 : isBuMinah ? 188 : isTata ? 188 : isRanggaKecil ? 188 : isMale ? 190 : 189;
   const mouthY = isYuni ? 133 : isDarno ? 132 : isPakRT ? 134 : isRakaM ? 136 : isBuMinah ? 134 : isTata ? 124 : isRanggaKecil ? 122 : isMale ? 132 : 131;
   const noseX = isYuni ? 196 : isDarno ? 200 : isPakRT ? 198 : isRakaM ? 200 : isBuMinah ? 192 : isRanggaKecil ? 196 : isMale ? 198 : 194;
-  const noseLen = isYuni ? 12 : isDarno ? 16 : isPakRT ? 15 : isRakaM ? 18 : 14; // panjang hidung (segitiga profil) — RakaM lebih panjang
+  const noseLen = isYuni ? 20 : isDarno ? 16 : isPakRT ? 15 : isRakaM ? 18 : 14; // panjang hidung (segitiga profil) — RakaM lebih panjang; Yuni 20 (v2 Babi: profil harus terbaca sekali lirik, R73/R78)
   return (
     <svg viewBox="0 0 300 560" style={{width: '100%', height: '100%', overflow: 'visible'}}>
       <defs>
@@ -762,10 +762,15 @@ export const Figure: React.FC<{
               <g transform={`rotate(${headTilt} 156 152)`}>
                 <circle cx="160" cy={headCY} r={headR} fill={INK} />
                 <path d={`M${noseX} ${headCY - 6} L${noseX + noseLen} ${headCY + 8} L${noseX} ${headCY + noseLen + 2} Z`} fill={INK} />
+                {/* v2 Babi (R73/R78): garis amber di tepi hidung Yuni supaya
+                    tonjolan profil terbaca sekali lirik, bukan menyatu
+                    dengan massa kepala */}
+                {isYuni && <path d={`M${noseX} ${headCY - 6} L${noseX + noseLen} ${headCY + 8}`} stroke="rgba(255,214,130,0.85)" strokeWidth="2.5" fill="none" strokeLinecap="round" />}
                 {/* rim light tepi wajah (sisi lampu) — R73: diperkuat untuk
                     Raka Memotret + Bu Minah supaya wajah tidak menyatu
-                    dengan background gelap */}
-                <path d={`M${160 + headR * 0.72} ${headCY - headR * 0.62} A${headR} ${headR} 0 0 1 ${160 + headR * 0.86} ${headCY + headR * 0.45}`} stroke={isRakaM || isBuMinah ? 'rgba(255,214,130,0.88)' : 'rgba(255,214,130,0.70)'} strokeWidth={isRakaM || isBuMinah ? 5 : 4} fill="none" />
+                    dengan background gelap; v2 Babi: Yuni LEBIH KUAT +
+                    busur lebih panjang sampai dagu (profil harus terbaca) */}
+                <path d={`M${160 + headR * 0.72} ${headCY - headR * 0.62} A${headR} ${headR} 0 0 1 ${160 + headR * (isYuni ? 0.92 : 0.86)} ${headCY + headR * (isYuni ? 0.58 : 0.45)}`} stroke={isYuni ? 'rgba(255,214,130,0.95)' : isRakaM || isBuMinah ? 'rgba(255,214,130,0.88)' : 'rgba(255,214,130,0.70)'} strokeWidth={isYuni ? 6 : isRakaM || isBuMinah ? 5 : 4} fill="none" />
                 {isYuni ? (
                   <>
                     {/* YUNI (LILIN, R74): KEPANG PANJANG ke bahu kanan (depan)
@@ -782,16 +787,20 @@ export const Figure: React.FC<{
                     {/* jepit BULAT amber di sisi kiri kepala */}
                     <circle cx="124" cy="98" r="7" fill="#FFD666" stroke="rgba(120,70,0,0.6)" strokeWidth="1.5" />
                     <circle cx="124" cy="98" r="2.5" fill="rgba(255,244,200,0.9)" />
-                    {/* kepang panjang jatuh ke bahu kanan (depan): pita tebal
-                        + ruas anyaman + ikatan kain kecil di ujung — HARUS
-                        terbaca sekali lirik sebagai KEPANG, bukan sehelai
-                        rambut: pita LEBAR + outline amber + 4 ruas */}
-                    <path d="M192 96 C214 122 224 164 218 206 C214 238 208 260 198 276 L176 268 C184 240 186 208 182 176 C178 146 174 118 170 98 Z" fill={INK} stroke="rgba(255,214,130,0.55)" strokeWidth="2.5" />
-                    <path d="M188 128 C198 136 208 136 216 128" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
-                    <path d="M186 160 C196 168 208 168 216 160" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
-                    <path d="M184 192 C194 200 206 200 214 192" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
-                    <path d="M182 224 C192 232 204 232 212 224" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
-                    <path d="M176 268 L198 276 L196 288 L174 280 Z" fill="#8a4d12" stroke="rgba(255,214,130,0.6)" strokeWidth="1.5" />
+                    {/* v2 Babi (R73/R78): kepang TIDAK BOLEH menutupi zona
+                        muka lagi — di v1 pita kepang + ruas amber-nya
+                        memotong area mata/hidung (mulai y=96), jadi muka
+                        tidak terbaca. Kepang sekarang muncul dari balik
+                        dagu (y=140) lalu jatuh ke bahu kanan (depan): pita
+                        LEBAR + outline amber + 3 ruas, tetap terbaca
+                        sekali lirik sebagai KEPANG. */}
+                    <path d="M196 140 C214 166 224 200 218 238 C214 260 206 274 196 282 L178 274 C186 248 188 216 184 186 C182 168 184 152 188 140 Z" fill={INK} />
+                    <path d="M200 148 C216 172 224 204 218 238 C214 258 206 270 198 278" stroke="rgba(255,214,130,0.55)" strokeWidth="2.5" fill="none" />
+                    <path d="M188 150 C185 172 186 210 180 268" stroke="rgba(255,214,130,0.4)" strokeWidth="2" fill="none" />
+                    <path d="M186 182 C196 190 208 190 216 182" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
+                    <path d="M184 212 C194 220 206 220 214 212" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
+                    <path d="M182 242 C192 250 204 250 212 242" stroke="rgba(255,225,160,0.6)" strokeWidth="3" fill="none" />
+                    <path d="M178 274 L196 282 L194 294 L176 286 Z" fill="#8a4d12" stroke="rgba(255,214,130,0.6)" strokeWidth="1.5" />
                   </>
                 ) : isDarno ? (
                   <>
@@ -1039,7 +1048,7 @@ export const Figure: React.FC<{
                 )}
                 {/* R74: alis per karakter — Yuni TIPIS MELENGKUNG, Darno
                     TEBAL MIRING, Pak RT TEBAL, RakaM TEBAL + LURUS */}
-                <rect x={eyeX - 8} y={eyeY - 10} width={isYuni ? 16 : isDarno ? 20 : isPakRT ? 18 : isRakaM ? 20 : 16} height={isYuni ? 2.6 : isDarno || isPakRT ? 4.5 : isRakaM ? 4.5 : 3.6} rx="1.8" fill="rgba(255,240,200,0.85)" transform={`rotate(${isYuni ? -12 : isDarno ? -14 : isPakRT ? -8 : isRakaM ? -2 : tremble > 0.3 ? -16 : -6} ${eyeX} ${eyeY - 8})`} />
+                <rect x={eyeX - 8} y={eyeY - 10} width={isYuni ? 22 : isDarno ? 20 : isPakRT ? 18 : isRakaM ? 20 : 16} height={isYuni ? 3.5 : isDarno || isPakRT ? 4.5 : isRakaM ? 4.5 : 3.6} rx="1.8" fill="rgba(255,240,200,0.85)" transform={`rotate(${isYuni ? -12 : isDarno ? -14 : isPakRT ? -8 : isRakaM ? -2 : tremble > 0.3 ? -16 : -6} ${eyeX} ${eyeY - 8})`} />
                 <ellipse cx={eyeX} cy={eyeY} rx={eyeRX} ry={eyeRYx} fill="rgba(255,240,200,0.9)" />
                 {/* R74: tahi lalat penanda khas — RakaM di pipi kiri bawah
                     mata; BuMinah di dagu (posisi beda = orang beda) */}
@@ -1052,8 +1061,11 @@ export const Figure: React.FC<{
                 ) : smile > 0.5 && !speaking ? (
                   <path d={`M${mouthX - 7} ${mouthY - 2} Q${mouthX + 1} ${mouthY + 9} ${mouthX + 10} ${mouthY - 1}`} stroke="rgba(255,240,200,0.85)" strokeWidth="2.6" fill="none" />
                 ) : (
-                  <ellipse cx={mouthX} cy={mouthY} rx="5" ry={mouthRy} fill="rgba(255,240,200,0.8)" />
+                  <ellipse cx={mouthX} cy={mouthY} rx={isYuni ? 7 : 5} ry={mouthRy * (isYuni ? 1.6 : 1)} fill="rgba(255,240,200,0.8)" />
                 )}
+                {/* v2 Babi (R73): garis bibir Yuni supaya mulut terbaca
+                    sekali lirik di profil, tidak cuma titik */}
+                {isYuni && <path d={`M${mouthX - 8} ${mouthY + 4} L${mouthX + 9} ${mouthY + 3}`} stroke="rgba(255,240,200,0.7)" strokeWidth="2" fill="none" strokeLinecap="round" />}
               </g>
               {handsBehind < 0.5 && frontArm}
               {countThree > 0 && (
