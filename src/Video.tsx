@@ -161,8 +161,9 @@ const Kantong: React.FC<{x: number; y: number; s?: number; bloom: number; frame:
     </g>
   );
 };
-const Uang: React.FC<{x: number; y: number; dir: number; s?: number}> = ({x, y, dir, s = 1}) => (
-  <g transform={`translate(${x} ${y}) rotate(${dir * -9}) scale(${s})`}>
+const Uang: React.FC<{x: number; y: number; dir: number; s?: number; rot?: number; sy?: number}> =
+({x, y, dir, s = 1, rot, sy = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot ?? dir * -9}) scale(${s} ${s * sy})`}>
     <rect x={-40} y={-18} width={80} height={36} rx={3} fill="#ddd5ba" stroke="#8a7f5c" strokeWidth={2.4} />
     <circle cx={0} cy={0} r={10} fill="none" stroke="#8a7f5c" strokeWidth={2.2} />
     <line x1={-32} y1={-9} x2={-14} y2={-9} stroke="#8a7f5c" strokeWidth={2.4} />
@@ -175,10 +176,10 @@ const Figure: React.FC<{
   who: Who; x: number; ground: number; scale?: number; dir?: 1 | -1; frame: number;
   talk?: number; walkPhase?: number; walkAmt?: number; arm?: string; nod?: number;
   sitting?: boolean; freeze?: boolean; bag?: number; bagDrip?: boolean; money?: boolean; shadow?: boolean;
-  rim?: string;
+  rim?: string; handNear?: Pt; handFar?: Pt; bagOffset?: Pt; grip?: boolean; hideNearArm?: boolean;
 }> = ({who, x, ground, scale = 1, dir = 1, frame, talk = 0, walkPhase = 0, walkAmt = 0,
       arm = 'idle', nod = 0, sitting = false, freeze = false, bag = -1, bagDrip = false,
-      money = false, shadow = false, rim = '#f2c979'}) => {
+      money = false, shadow = false, rim = '#f2c979', handNear, handFar, bagOffset = [0, 0], grip = false, hideNearArm = false}) => {
   const t = frame / 30;
   const breath = freeze ? 0 : Math.sin(t * 1.7 + x * 0.01) * 3;
   const bob = Math.abs(Math.sin(walkPhase)) * -10 * walkAmt;
@@ -203,6 +204,8 @@ const Figure: React.FC<{
   const legNear = leg(walkPhase, false);
 
   const handTarget = (far: boolean): Pt => {
+    if (far && handFar) return handFar;
+    if (!far && handNear) return handNear;
     const s = far ? -1 : 1;
     switch (arm) {
       case 'point': return far ? [dir * -32, shY + 158] : [dir * 168, shY + 26 + Math.sin(t * 2.2) * 6];
@@ -354,10 +357,25 @@ const Figure: React.FC<{
       )}
       {/* kantong di tangan dekat (di bawah lengan dekat agar genggaman terbaca) */}
       {bag >= 0 && (
-        <Kantong x={nearHand[0]} y={nearHand[1] + 4} s={0.92} bloom={bag} frame={frame}
+        <Kantong x={nearHand[0] + bagOffset[0]} y={nearHand[1] + 4 + bagOffset[1]} s={0.92} bloom={bag} frame={frame}
           drip={bagDrip} glow={bag > 0.55 ? 0.5 : 0.12} />
       )}
-      {armDraw(false)}
+      {!hideNearArm && armDraw(false)}
+      {grip && (
+        /* jari melingkari gagang kantong: genggaman terbaca, bukan melayang */
+        <g fill="none" strokeLinecap="round">
+          {[-9, -3, 3, 9].map(dx => (
+            <path key={dx} d={`M ${nearHand[0] + dx} ${nearHand[1] - 11} Q ${nearHand[0] + dx * 1.25} ${nearHand[1] + 3} ${nearHand[0] + dx * 0.8} ${nearHand[1] + 13}`}
+              stroke="#06080d" strokeWidth={6.4} />
+          ))}
+          {[-9, -3, 3, 9].map(dx => (
+            <path key={`r${dx}`} d={`M ${nearHand[0] + dx} ${nearHand[1] - 11} Q ${nearHand[0] + dx * 1.25} ${nearHand[1] + 3} ${nearHand[0] + dx * 0.8} ${nearHand[1] + 13}`}
+              stroke={rim} strokeWidth={1.7} opacity={0.75} />
+          ))}
+          <path d={`M ${nearHand[0] - dir * 13} ${nearHand[1] - 4} Q ${nearHand[0] - dir * 4} ${nearHand[1] + 8} ${nearHand[0] + dir * 5} ${nearHand[1] + 11}`}
+            stroke="#06080d" strokeWidth={7} />
+        </g>
+      )}
       {money && <Uang x={nearHand[0] + dir * 30} y={nearHand[1] - 6} dir={dir} />}
       {/* leher + kepala */}
       <path fill={fill} d={limb([shoulder[0], shY - 2], [shoulder[0] + dir * 9, shY - 38], 20, 17)} />
@@ -380,7 +398,19 @@ const Timbangan: React.FC<{x: number; y: number; s?: number; needle?: number;
     <path d="M -104 -246 Q 0 -222 104 -246" fill="none" stroke="#cfe0f4" strokeWidth={3.4} opacity={0.55} />
     {pan === 'dry' && <Cluster x={0} y={-268} s={0.95} bloom={0.04} />}
     {pan === 'bloom' && <Cluster x={0} y={-270} s={1.05} bloom={bloom} glow={0.55} />}
-    {pan === 'money' && <g transform="translate(0 -252)"><Uang x={0} y={0} dir={1} s={1.25} /></g>}
+    {pan === 'money' && (
+      /* uang TERGELETAK rata mengikuti cekungan piring (perspektif), ukuran wajar
+         terhadap piring (lebar piring 236), bayangan kontak nempel di bawahnya */
+      <g>
+        <ellipse cx={2} cy={-234} rx={80} ry={10} fill="#000" opacity={0.4} />
+        <path d="M -76 -252 L 58 -259 L 80 -239 L -54 -231 Z" fill="#ddd5ba" stroke="#8a7f5c" strokeWidth={2.6} strokeLinejoin="round" />
+        <path d="M -64 -248 L 52 -254 L 66 -242 L -46 -236 Z" fill="none" stroke="#a99a6e" strokeWidth={1.8} opacity={0.8} />
+        <ellipse cx={2} cy={-245} rx={17} ry={6.4} fill="none" stroke="#8a7f5c" strokeWidth={2.2} />
+        <line x1={-52} y1={-244} x2={-26} y2={-246} stroke="#8a7f5c" strokeWidth={2.4} />
+        <line x1={30} y1={-243} x2={54} y2={-245} stroke="#8a7f5c" strokeWidth={2.4} />
+        <path d="M -76 -252 L -54 -231" stroke="#fff6da" strokeWidth={2.4} opacity={0.65} strokeLinecap="round" />
+      </g>
+    )}
     {/* badan + dial */}
     <path d="M -58 0 L -44 -196 Q 0 -214 44 -196 L 58 0 Z" fill={dark ? '#101623' : '#1a2436'} stroke="#39465e" strokeWidth={3.4} />
     <circle cx={0} cy={-118} r={66} fill={dark ? '#8d94a4' : '#e9e2cc'} stroke="#39465e" strokeWidth={7} />
@@ -395,6 +425,32 @@ const Timbangan: React.FC<{x: number; y: number; s?: number; needle?: number;
     <circle cx={0} cy={-118} r={9} fill="#39465e" />
     <path d="M -44 -196 Q 0 -214 44 -196" fill="none" stroke="#f2c979" strokeWidth={3.4} opacity={0.5} />
     <rect x={-72} y={-12} width={144} height={14} rx={6} fill="#0b1018" />
+  </g>
+);
+
+/* meja lipat lapak kosong untuk ECU: permukaan meja tepat di dasar timbangan
+   (y = garis duduk timbangan), kaki X lipat terlihat, tetes air di permukaan */
+const MejaLipatECU: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 780}) => (
+  <g transform={`translate(${x} ${y})`}>
+    {/* bundel terpal terlipat samar di belakang meja */}
+    <path d={`M ${-w / 2 - 30} 6 L ${-w / 2 + 150} -118 L ${-w / 2 + 236} -84 L ${-w / 2 + 84} 6 Z`} fill="#12283f" opacity={0.9} />
+    <path d={`M ${-w / 2 - 30} 6 L ${-w / 2 + 150} -118`} stroke="#7f9cc9" strokeWidth={3.4} opacity={0.35} strokeLinecap="round" />
+    <ellipse cx={0} cy={252} rx={w * 0.52} ry={26} fill="#000" opacity={0.5} />
+    {/* kaki X lipat */}
+    <g stroke="#0b1018" strokeWidth={17} strokeLinecap="round">
+      <line x1={-w / 2 + 70} y1={34} x2={-w / 2 + 168} y2={248} />
+      <line x1={-w / 2 + 168} y1={34} x2={-w / 2 + 70} y2={248} />
+      <line x1={w / 2 - 70} y1={34} x2={w / 2 - 168} y2={248} />
+      <line x1={w / 2 - 168} y1={34} x2={w / 2 - 70} y2={248} />
+    </g>
+    <line x1={-w / 2 + 96} y1={196} x2={w / 2 - 96} y2={196} stroke="#0b1018" strokeWidth={11} strokeLinecap="round" />
+    {/* papan meja: permukaan atas di y=0 persis tempat timbangan duduk */}
+    <rect x={-w / 2} y={0} width={w} height={36} rx={9} fill="#1c2432" />
+    <rect x={-w / 2} y={-9} width={w} height={15} rx={7} fill="#2b3850" />
+    <line x1={-w / 2 + 8} y1={-8} x2={w / 2 - 8} y2={-8} stroke="#9fc4e8" strokeWidth={3.4} opacity={0.55} strokeLinecap="round" />
+    {[-0.36, -0.2, 0.24, 0.38].map((fx, i) => (
+      <ellipse key={i} cx={fx * w} cy={-3} rx={15 - i * 2} ry={3.4} fill="#cfe6f4" opacity={0.4} />
+    ))}
   </g>
 );
 
@@ -816,7 +872,7 @@ const Shot: React.FC<{ln: number; g: number}> = ({ln, g}) => {
   const speaking = g >= STARTS[ln] && g <= STARTS[ln] + DURS[ln];
   const talk = speaking && SPEAKER[ln] ? 0.45 + 0.55 * Math.abs(Math.sin(g * 0.55)) : 0;
   const talkOf = (name: string) => (SPEAKER[ln] === name ? talk : 0);
-  const scroll = ln === 2 ? local * 7 : ln === 3 ? local * 9.5 : ln === 13 ? Math.max(0, local - dur * 0.55) * 8 : ln === 25 ? local * 6 : 0;
+  const scroll = ln === 2 ? local * 7 : ln === 3 ? local * 9.5 : ln === 13 ? Math.max(0, local - 152) * 8 : ln === 25 ? local * 6 : 0;
   const G = 1400;
 
   const lapakScene = (opts: {lit?: boolean; folded?: boolean; pan?: 'dry'|'bloom'|'money'|null;
@@ -844,6 +900,28 @@ const Shot: React.FC<{ln: number; g: number}> = ({ln, g}) => {
     </g>
   );
 
+  /* lengan Mbok menjangkau DI ATAS meja + kantong di sisi pelanggan:
+     digambar sesudah LapakFront agar genggaman tidak tertutup meja/tumpukan */
+  const mbokArmOverlay = (shoulder: Pt, elbow: Pt, hand: Pt, bagAt: Pt | null) => (
+    <g>
+      {bagAt && <Kantong x={bagAt[0]} y={bagAt[1] + 4} s={0.89} bloom={0.88} frame={g} glow={0.5} />}
+      <path fill="#1d1628" d={limb(shoulder, elbow, 24, 18)} />
+      <path fill="#06080d" d={limb(elbow, hand, 14, 10)} />
+      <circle cx={hand[0]} cy={hand[1]} r={13} fill="#06080d" />
+      {bagAt && (
+        <g fill="none" strokeLinecap="round">
+          {[-9, -3, 3, 9].map(dx => (
+            <path key={dx} d={`M ${hand[0] + dx} ${hand[1] - 11} Q ${hand[0] + dx * 1.25} ${hand[1] + 3} ${hand[0] + dx * 0.8} ${hand[1] + 13}`}
+              stroke="#06080d" strokeWidth={6.4} />
+          ))}
+          {[-9, -3, 3, 9].map(dx => (
+            <path key={`r${dx}`} d={`M ${hand[0] + dx} ${hand[1] - 11} Q ${hand[0] + dx * 1.25} ${hand[1] + 3} ${hand[0] + dx * 0.8} ${hand[1] + 13}`}
+              stroke="#f2c979" strokeWidth={1.7} opacity={0.75} />
+          ))}
+        </g>
+      )}
+    </g>
+  );
   let content: React.ReactNode = null;
   switch (ln) {
     case 1: {
@@ -955,29 +1033,87 @@ const Shot: React.FC<{ln: number; g: number}> = ({ln, g}) => {
         <Figure who="bayu" x={470} ground={1650} scale={1.5} dir={1} frame={g} arm="gesture"
           talk={talkOf('BAYU')} nod={Math.sin(local * 0.16) * 4.5} />
       </g>); break;
-    case 12:
+    case 12: {
+      /* QC fix: kantong diangkat DI ATAS papan meja (tangan dunia ±(716,1058),
+         papan meja y≈1083) agar genggaman + jari terbaca; tangan jauh memasukkan
+         kembang ke mulut kantong. Kantong tak pernah lepas dari tangan Mbok. */
+      const bob12 = Math.sin(local * 0.09) * 4;
+      const H12: Pt = [700, 1035 + bob12];
       content = (<g>
         {lapakScene()}
         <Figure who="mbok" x={806} ground={G} scale={0.94} dir={-1} frame={g} arm="bagging"
-          talk={talkOf('MBOK WARTI')} bag={0.88} nod={3} />
+          talk={talkOf('MBOK WARTI')} nod={3} hideNearArm
+          handFar={[-83 + Math.sin(local * 0.16) * 15, -429 + bob12 + Math.cos(local * 0.16) * 11]} />
         {lapakFront()}
+        {mbokArmOverlay([768, 932], [762, 1008 + bob12], [H12[0] + 10, H12[1] - 2], H12)}
         <Figure who="bayu" x={332} ground={G + 18} scale={0.97} dir={1} frame={g} arm="hold" nod={6} />
       </g>); break;
+    }
     case 13: {
-      const payAt = dur * 0.3, bagAt = dur * 0.52, walkAt = dur * 0.58;
+      /* QC fix serah-terima frame-exact (R64), semua titik dalam koordinat dunia:
+         uang: tangan Bayu (tepi kiri) -> kedua tangan di titik temu f52-62 ->
+         tangan Mbok meletakkannya rata di piring timbangan f92 (pan='money').
+         kantong: gagang H di tangan Mbok -> kedua tangan menggenggam gagang
+         yang sama f118-138 -> Bayu membawa pergi. Tak ada frame melayang:
+         prop selalu nempel minimal satu tangan, tukar pemilik di titik sama. */
+      const lp = (a: Pt, b: Pt, t: number): Pt => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+      const walkAt = 152, swapAt = 130;
       const walking = local > walkAt;
-      const bx = walking ? lerp(332, 860, seg(local, walkAt, dur)) : 332;
+      const bx = walking ? lerp(380, 860, seg(local, walkAt, dur)) : 380;
+      // pusat uang
+      const moneyC: Pt = local < 52 ? lp([475, 1005], [560, 982], seg(local, 8, 52))
+        : local < 62 ? [560, 982]
+        : lp([560, 982], [600, 954], seg(local, 62, 92));
+      const flat = seg(local, 62, 92);
+      // gagang kantong
+      const H: Pt = local < 78 ? [702, 1040]
+        : local < 118 ? lp([702, 1040], [565, 1020], seg(local, 78, 118))
+        : local < swapAt ? [565, 1020]
+        : lp([565, 1020], [472, 1118], seg(local, swapAt, walkAt));
+      // tangan dekat Bayu (dunia)
+      const bayuHand: Pt = local < 62 ? [moneyC[0] - 40, moneyC[1] + 8]
+        : local < 82 ? lp([520, 990], [492, 1052], seg(local, 62, 82))
+        : local < 118 ? lp([492, 1052], [551, 1018], seg(local, 82, 118))
+        : local < swapAt ? [551, 1018]
+        : [H[0] + lerp(-14, 0, seg(local, swapAt, walkAt)), H[1] + lerp(-2, 0, seg(local, swapAt, walkAt))];
+      // tangan dekat Mbok (dunia): menggenggam gagang sampai f138, lalu lepas mundur
+      const h138 = lp([565, 1020], [472, 1118], seg(138, swapAt, walkAt));
+      const mbokHand: Pt = local < 138 ? [H[0] + 14, H[1] - 2]
+        : lp([h138[0] + 14, h138[1] - 2], [690, 1062], seg(local, 138, 162));
+      // tangan jauh Mbok (dunia): menerima uang lalu meletakkan di piring
+      const mbokFar: Pt = local < 52 ? lp([742, 1082], [598, 990], seg(local, 14, 52))
+        : local < 62 ? [598, 990]
+        : local < 92 ? [moneyC[0] + 40, moneyC[1] + 8]
+        : lp([640, 962], [742, 1082], seg(local, 92, 120));
+      const toMbok = (p: Pt): Pt => [(p[0] - 760) / 0.92, (p[1] - G) / 0.92];
+      const toBayu = (p: Pt): Pt => [(p[0] - 380) / 0.97, (p[1] - (G + 18)) / 0.97];
       content = (<g>
         {lapakScene({x: 600, s: 0.9})}
-        <Figure who="mbok" x={786} ground={G} scale={0.92} dir={-1} frame={g}
-          arm={local < bagAt ? 'bagging' : 'hold'}
-          bag={local < bagAt ? 0.88 : -1}
-          money={local >= payAt && local < dur * 0.56} nod={4} />
-        {lapakFront({x: 600, s: 0.9})}
-        <Figure who="bayu" x={bx} ground={G + 18} scale={0.97} dir={1} frame={g}
-          arm={walking ? 'holdbag' : local < payAt ? 'pay' : 'holdbag'}
-          money={local < payAt} bag={local >= bagAt ? 0.88 : -1}
-          walkPhase={walking ? (bx - 332) / 54 : 0} walkAmt={walking ? 1 : 0} />
+        <Figure who="mbok" x={760} ground={G} scale={0.92} dir={-1} frame={g} arm="hold"
+          nod={4} hideNearArm handFar={toMbok(mbokFar)} />
+        {lapakFront({x: 600, s: 0.9, pan: local >= 92 ? 'money' : null})}
+        {mbokArmOverlay([722, 929], [728, 1006], mbokHand, local < swapAt ? H : null)}
+        <Figure who="bayu" x={bx} ground={G + 18} scale={0.97} dir={1} frame={g} arm="holdbag"
+          bag={local >= swapAt ? 0.88 : -1} grip={local >= 112 && !walking}
+          handNear={walking ? undefined : toBayu(bayuHand)}
+          bagOffset={walking ? [0, 0]
+            : [(H[0] - bayuHand[0]) / 0.97, (H[1] - bayuHand[1]) / 0.97 - 4]}
+          walkPhase={walking ? (bx - 380) / 54 : 0} walkAmt={walking ? 1 : 0} />
+        {local < 92 && (
+          <g>
+            <Uang x={moneyC[0]} y={moneyC[1]} dir={1} s={lerp(1.02, 1.06, flat)}
+              rot={lerp(-9, -2, flat)} sy={lerp(1, 0.42, flat)} />
+            {/* jari di tepi uang yang sedang dipegang */}
+            {local < 66 && [-7, 0, 7].map(dy => (
+              <path key={`l${dy}`} d={`M ${moneyC[0] - 42} ${moneyC[1] + dy - 6} Q ${moneyC[0] - 33} ${moneyC[1] + dy} ${moneyC[0] - 41} ${moneyC[1] + dy + 7}`}
+                fill="none" stroke="#06080d" strokeWidth={5.4} strokeLinecap="round" />
+            ))}
+            {local >= 48 && [-7, 0, 7].map(dy => (
+              <path key={`r${dy}`} d={`M ${moneyC[0] + 42} ${moneyC[1] + dy - 6} Q ${moneyC[0] + 33} ${moneyC[1] + dy} ${moneyC[0] + 41} ${moneyC[1] + dy + 7}`}
+                fill="none" stroke="#06080d" strokeWidth={5.4} strokeLinecap="round" />
+            ))}
+          </g>
+        )}
       </g>); break;
     }
     case 14:
@@ -1055,6 +1191,7 @@ const Shot: React.FC<{ln: number; g: number}> = ({ln, g}) => {
     case 21:
       content = (<g>
         <ellipse cx={540} cy={820} rx={500} ry={420} fill="url(#pinkGlow)" opacity={0.32} />
+        <MejaLipatECU x={540} y={1340} w={800} />
         <Timbangan x={540} y={1340} s={2.1} needle={38} pan="money" dark />
         <Figure who="bayu" x={96} ground={G + 30} scale={0.9} dir={1} frame={g} arm="holdbag" bag={0.96}
           freeze rim="#9fc4e8" />
@@ -1062,6 +1199,7 @@ const Shot: React.FC<{ln: number; g: number}> = ({ln, g}) => {
     case 22:
       content = (<g>
         <Gate x={872} ground={G} s={0.6} opacity={0.9} />
+        <MejaLipatECU x={410} y={1346} w={820} />
         <Timbangan x={410} y={1346} s={2.25} needle={52} pan="money" dark />
         <Figure who="bayu" x={104} ground={G + 36} scale={0.92} dir={1} frame={g} arm="holdbag" bag={0.96}
           nod={seg(local, dur * 0.4, dur * 0.8) * 5} rim="#9fc4e8" />
