@@ -86,7 +86,20 @@ const Head: React.FC<{who: Who; dir: 1 | -1; talk?: number; nod?: number; scale?
             <path fill={fill} d="M -31 -29 Q -38 -27 -39 -23 Q -34 -19 -27 -21 Q -24 -26 -31 -29 Z" />
           </g>
         )}
-        <path d="M -20 -34 Q -8 -30 -2 -18 Q -10 -9 -20 -12 Q -25 -22 -20 -34 Z" fill="#000" opacity={0.3} />
+        {/* facial planes sinematik (amendemen R82): bayangan halus + tepi rim,
+            TANPA titik mata/kurva telinga kartun/mulut putih/coretan alis */}
+        <path d="M -24 -62 Q -12 -66 -4 -58 Q -6 -44 -14 -36 Q -24 -40 -26 -52 Z" fill="#1c2942" opacity={0.42} />
+        <ellipse cx={-17} cy={-51} rx={7.5} ry={5} fill="#000" opacity={0.5} transform="rotate(-8 -17 -51)" />
+        <path d="M -26 -59 Q -17 -63 -8 -60" fill="none" stroke={rim} strokeWidth={1.9} strokeLinecap="round" opacity={0.55} />
+        <path d="M -25 -57 Q -30 -47 -35 -40" fill="none" stroke={rim} strokeWidth={1.7} strokeLinecap="round" opacity={0.5} />
+        <path d="M -21 -38 Q -10 -36 -5 -27 Q -12 -16 -22 -15 Q -27 -26 -21 -38 Z" fill="#16223a" opacity={0.46} />
+        <path d="M -28 -22.5 Q -24 -21 -20.5 -21.5" fill="none" stroke="#000" strokeWidth={2.1} strokeLinecap="round" opacity={0.85} />
+        <path d="M -26 -18.5 Q -22 -17.5 -19 -18.5" fill="none" stroke={rim} strokeWidth={1.5} strokeLinecap="round" opacity={0.4} />
+        <path d="M -23 -11 Q -10 -4.5 4 -8" fill="none" stroke={rim} strokeWidth={2} strokeLinecap="round" opacity={0.5} />
+        <path d="M -2 -50 Q 5 -46 4 -38 Q 2 -32 -3 -31 Q 1 -40 -2 -50 Z" fill="#000" opacity={0.42} />
+        <path d="M -2 -50 Q 5 -46 4 -38" fill="none" stroke={rim} strokeWidth={1.6} strokeLinecap="round" opacity={0.42} />
+        <path d="M -14 -80 Q -2 -84 8 -78 M -18 -73 Q -5 -78 6 -72" fill="none" stroke="#46587a" strokeWidth={1.7} strokeLinecap="round" opacity={0.55} />
+        <path d="M -20 -34 Q -8 -30 -2 -18 Q -10 -9 -20 -12 Q -25 -22 -20 -34 Z" fill="#000" opacity={0.22} />
         {talk > 0.04 && (
           <path d={`M -27.5 -25 Q -22 ${-24.5 - talk * 1.2} -20.5 -22.5 Q -22 ${-18.5 + talk * 2.4} -26.5 -17.5 Q -28.5 -21 -27.5 -25 Z`}
             fill="#000" opacity={0.95} />
