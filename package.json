@@ -9,11 +9,11 @@
     "@types/react": "^18.3.0",
     "typescript": "^5.5.0"
   },
-  "name": "remotion-kembang",
+  "name": "remotion-becak",
   "private": true,
   "scripts": {
-    "render": "remotion render src/index.tsx Kembang out/video.mp4 --codec=h264",
-    "still": "remotion still src/index.tsx Kembang out/still.png"
+    "render": "remotion render src/index.tsx Becak out/video.mp4 --codec=h264",
+    "still": "remotion still src/index.tsx Becak out/still.png"
   },
   "version": "1.0.0"
 }
