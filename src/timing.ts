@@ -1,4 +1,4 @@
-export const TOTAL_FRAMES = 5011;
-export const SCENES = {opening: {from: 0, dur: 195}, s1: {from: 195, dur: 251}, s2: {from: 446, dur: 876}, s3: {from: 1322, dur: 781}, s4: {from: 2103, dur: 974}, s5: {from: 3077, dur: 865}, s6: {from: 3942, dur: 1018}, closing: {from: 4960, dur: 51}};
-export const EVENTS = {gapit_knock_1: 48, blencong_3: 467, gapit_drop_5: 802, kelir_sway_7: 1102, gapit_knock_9: 1483, gapit_tremble_11: 1920, blencong_flare_13: 2292, gong_15: 2682, gapit_knock_18: 3252, steps_stiff_20: 3565, hush: 3906, birds_morning: 3963, gong_24: 4383, endcard: 4683};
-export const STARTS: Record<number, number> = {0: 18, 1: 201, 2: 452, 3: 653, 4: 787, 5: 951, 6: 1087, 7: 1328, 8: 1468, 9: 1652, 10: 1905, 11: 2109, 12: 2277, 13: 2485, 14: 2667, 15: 2890, 16: 3083, 17: 3237, 18: 3467, 19: 3550, 20: 3776, 21: 3948, 22: 4210, 23: 4368, 24: 4565, 25: 4692};
+export const TOTAL_FRAMES = 4586;
+export const SCENES = {opening: {from: 0, dur: 248}, s1: {from: 248, dur: 581}, s2: {from: 829, dur: 317}, s3: {from: 1146, dur: 539}, s4: {from: 1685, dur: 603}, s5: {from: 2288, dur: 560}, s6: {from: 2848, dur: 285}, s7: {from: 3133, dur: 724}, s8: {from: 3857, dur: 678}, closing: {from: 4535, dur: 51}};
+export const EVENTS = {gesek_9: 1566, jantung_17: 2869, pintu_20: 3148, reveal_23: 3788, reveal_drop_start: 3780, gong_25: 3954, hush: 3609, endcard: 4178};
+export const STARTS: Record<number, number> = {0: 18, 1: 254, 2: 480, 3: 656, 4: 835, 5: 1000, 6: 1152, 7: 1330, 8: 1530, 9: 1691, 10: 1810, 11: 1925, 12: 2052, 13: 2294, 14: 2498, 15: 2641, 16: 2854, 17: 3020, 18: 3086, 19: 3139, 20: 3348, 21: 3469, 22: 3651, 23: 3863, 24: 3939, 25: 4187};

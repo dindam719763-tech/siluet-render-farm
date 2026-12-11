@@ -2,24 +2,31 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {SUBS} from './subs';
 import {SCENES, EVENTS, STARTS} from './timing';
-import {AmberRays, Dust, Fog, KelirGlow} from './atmosphere';
-import {Sastro} from './characters/Sastro';
-import {ContactShadow, FogBank, PendapaSet, TitleCard, WayangTrioClose} from './sets';
+import {Dust, Fog} from './atmosphere';
+import {Yuni} from './characters/Yuni';
+import {Darno} from './characters/Darno';
+import {PakRT} from './characters/PakRT';
+import {BabiSiluet, BaskomLilin, BayanganBabi, ContactShadow, FogBank, GangKampungSet, JejakLumpur, JokoTidur, KainHitam, Obor, RuangTengahSet, TitleCard, UangPerhiasan} from './sets';
 
-/* STORYBOARD: ~/workspace/remotion-wayang-dalang/docs/storyboard.md
-   26 shot, 8 Sequence, 5011 frame. Kamera = scale/translate pada canvas
-   1080x1920; cut antar-shot DALAM scene = hard cut (ganti transform di
-   batas frame shot, tanpa crossfade — R69). Geometri DIKUNCI: kelir
-   x=200-800 y=560-1460, Sastro duduk x=760 (lebar 260), kotak wayang KIRI
-   x=30-250, tanah y=1460, blencong (500,470). */
+/* STORYBOARD: ~/workspace/remotion-lilin-yang-menjaga-babi/docs/storyboard.md
+   26 shot = 26 baris naskah, 11 Sequence (dari timeline.json), 4586 frame.
+   Kamera = scale/translate pada canvas 1080x1920; hard cut antar-shot
+   DALAM scene (ganti transform di batas frame shot, tanpa crossfade — R69).
+   Geometri DIKUNCI: lantai y=1460, baskom x=440-640, pintu x=390-690,
+   lampu minyak x=880, kamar sebelah x=40-300, rumah Pak RT x=40-420.
+   Ancaman (babi) TIDAK PERNAH figur utuh: hanya jejak lumpur (Shot 04),
+   siluet rendah dalam gelap (Shot 09), bayangan berkepala babi (Shot 23).
+   R73: wajah/ekspresi/gender terbaca sekali lirik, rim light diperkuat,
+   objek kunci (lilin/baskom, kain hitam, uang) BESAR, satu titik fokus
+   per shot, subjek paling terang. R77: kain hitam SATU wujud per shot.
+   Shot dirender dari helper per-shot (dipakai ulang di Sequence
+   tetangga bila satu shot menyeberang batas Sequence). */
 
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 const ramp = (g: number, a: number, b: number, c: number, d: number) =>
   interpolate(g, [a, b, c, d], [0, 1, 1, 0], CL);
 
-/* Kamera per shot: scale + push-in di dalam shot + (opsional) pan translateX.
-   Hard cut antar-shot: transform berganti seketika di batas frame. */
 type CamSpec = {from: number; to: number; scale: number; push: number; ox: number; oy: number; tx?: number; txTo?: number};
 const camFor = (g: number, shots: CamSpec[]) => {
   const s = shots.find((sh) => g >= sh.from && g < sh.to) ?? shots[shots.length - 1];
@@ -37,321 +44,568 @@ const Cam: React.FC<{g: number; shots: CamSpec[]; children: React.ReactNode}> = 
   );
 };
 
-/* Gapit tergeletak di tikar (setelah jatuh, sebelum diambil lagi) — PropLayer SVG. */
-const FloorGapit: React.FC<{opacity: number}> = ({opacity}) => (
-  <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none'}}>
-    <g opacity={opacity}>
-      <path d="M840 1408 L940 1400" stroke="#6b4a22" strokeWidth="9" strokeLinecap="round" />
-      <path d="M840 1408 L940 1400" stroke="rgba(255,225,160,0.35)" strokeWidth="2" strokeDasharray="8 10" />
-    </g>
-  </svg>
+/* Glow amber lembut di belakang karakter (R73: jangan hitam-di-atas-hitam). */
+const BackGlow: React.FC<{left: number; top: number; w?: number; h?: number; opacity?: number}> = ({left, top, w = 420, h = 560, opacity = 0.22}) => (
+  <div style={{position: 'absolute', left, top, width: w, height: h, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(255,196,92,0.22) 0%, rgba(255,196,92,0) 70%)', filter: 'blur(12px)', pointerEvents: 'none', opacity: opacity / 0.22}} />
 );
 
-/* ---------------- OPENING: SHOT 01 — EWS pendapa + kartu judul (baris 1) ---------------- */
-const Opening: React.FC = () => {
-  const frame = useCurrentFrame();
-  const g = frame;
-  const show = interpolate(frame, [0, 24], [0, 1], CL);
-  // Ketuk gapit pelan di 1,6 dtk (frame 48): getar kecil di tangan.
-  const knock = ramp(g, 40, 48, 56, 64) * 0.3;
+/* ================= SHOT 01 (baris 1) — hook: Yuni menjaga lilin, simetris Shot 26 =================
+   Kartu judul TIDAK dipakai di sini — header persisten "LILIN YANG
+   MENJAGA BABI" + watermark sudah jadi judul kecil (judul ganda = cacat). */
+const Shot01: React.FC<{g: number}> = ({g}) => {
   return (
     <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={[{from: 0, to: 195, scale: 1, push: 1.1, ox: 540, oy: 1056}]}>
-        <PendapaSet frame={frame} time="malam" fog={0.45} kelirGlow={1} dance={0.35} />
-        <KelirGlow frame={frame} strength={0.55} />
-        <AmberRays frame={frame} x={50} y={8} opacity={0.2} />
-        <ContactShadow x={890} opacity={0.5} />
-        <Sastro frame={frame} g={g} x={760} flip pose="sitFloor" sitFloorAmt={1} gapit={1} tremble={knock} />
-        <Dust frame={frame} />
-        <Fog frame={frame} opacity={0.4} />
+      <Cam g={g} shots={[{from: 18, to: 254, scale: 1, push: 1.03, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} moonShow={0.5} fog={0.5} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        <BackGlow left={180} top={880} />
+        <ContactShadow x={320} opacity={0.5} />
+        <Yuni frame={g} g={g} x={180} pose="sitFloor" headTurn={0.15} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.35} />
       </Cam>
-      <TitleCard frame={frame} lines={['WAYANG YANG MEMAINKAN', 'DALANGNYA']} small="SILUET MALAM STORIES" show={show} />
     </AbsoluteFill>
   );
 };
 
-/* ---------------- S1: SHOT 02 — Medium Sastro memainkan wayang (baris 2) ---------------- */
+/* ================= SHOT 02 (baris 2) — Yuni menjaga lilin, medium ================= */
+const Shot02: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 254, to: 480, scale: 1.25, push: 1.04, ox: 540, oy: 1200}]}>
+        <RuangTengahSet frame={g} moonShow={0.4} fog={0.4} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        <BackGlow left={220} top={880} />
+        <ContactShadow x={360} opacity={0.5} />
+        <Yuni frame={g} g={g} x={220} pose="sitFloor" shield={0.6} headTurn={0.15} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.3} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 03 (baris 3) — gang kampung, rumah-rumah terkunci ================= */
+const Shot03: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 480, to: 656, scale: 1, push: 1.03, ox: 540, oy: 1056}]}>
+        <GangKampungSet frame={g} fog={0.6} moonShow={0.6} />
+        {/* SATU pintu terbuka sedikit di kejauhan (rumah kanan) */}
+        <div style={{position: 'absolute', left: 884, top: 1080, width: 22, height: 380, background: '#05070f', borderRight: '3px solid rgba(255,214,130,0.55)'}} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.4} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 04 (baris 4) — close-up JEJAK LUMPUR di dinding ================= */
+const Shot04: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#1c1206'}}>
+      <Cam g={g} shots={[{from: 656, to: 829, scale: 1.7, push: 1.02, ox: 540, oy: 800}]}>
+        {/* dinding bata rumah Pak RT */}
+        <div style={{position: 'absolute', inset: 0, background: '#241708'}} />
+        <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, transparent 0 138px, rgba(0,0,0,0.4) 138px 142px)'}} />
+        <JejakLumpur frame={g} x={540} y={800} scale={1.6} />
+        {/* cahaya obor samar dari samping kiri (di dalam frame) */}
+        <Obor frame={g} x={260} y={1150} scale={1} />
+        <Fog frame={g} opacity={0.2} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 05 (baris 5) — Darno berpesan, kain terlipat di tangan ================= */
+const Shot05: React.FC<{g: number}> = ({g}) => {
+  const point = ramp(g, STARTS[4] + 5, STARTS[4] + 30, STARTS[4] + 130, STARTS[4] + 155);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 835, to: 1000, scale: 1.1, push: 1.02, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} moonShow={0.4} fog={0.4} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        <BackGlow left={180} top={880} />
+        <ContactShadow x={320} opacity={0.5} />
+        <Yuni frame={g} g={g} x={180} pose="sitFloor" headTurn={0.4} />
+        <BackGlow left={640} top={880} />
+        <ContactShadow x={790} opacity={0.5} />
+        {/* R77: kain HANYA di tangan Darno (terlipat, tangan belakang) */}
+        <Darno frame={g} g={g} x={640} flip point={point} headTurn={0.15} />
+        <KainHitam frame={g} x={826} y={1214} scale={0.9} open={0} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.3} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 06 (baris 6) — Yuni menjawab, Darno membalik pergi ================= */
+const Shot06: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1000, to: 1152, scale: 1.2, push: 1.02, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} moonShow={0.4} fog={0.4} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        <BackGlow left={300} top={880} />
+        <ContactShadow x={450} opacity={0.5} />
+        <Yuni frame={g} g={g} x={300} pose="sitFloor" headTurn={0.3} headNod={0.4} />
+        <ContactShadow x={850} opacity={0.5} />
+        <Darno frame={g} g={g} x={700} flip headNod={0.5} headTurn={0.2} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 07 (baris 7) — Darno membungkus kain hitam ================= */
+const Shot07: React.FC<{g: number}> = ({g}) => {
+  const wrap = interpolate(g, [STARTS[6] + 10, STARTS[6] + 90], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1152, to: 1330, scale: 1.15, push: 1.02, ox: 600, oy: 1056}]}>
+        <RuangTengahSet frame={g} moonShow={0.4} fog={0.4} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        {/* bayangan MANUSIA Darno di dinding (motif simetris Shot 23) */}
+        <BayanganBabi frame={g} reveal={0} x={800} scale={0.8} />
+        <BackGlow left={180} top={880} />
+        <ContactShadow x={320} opacity={0.5} />
+        <Yuni frame={g} g={g} x={180} pose="sitFloor" headTurn={0.4} />
+        <BackGlow left={620} top={880} />
+        <ContactShadow x={770} opacity={0.5} />
+        {/* R69: wrapKain crossfade 0->1, tanpa hard threshold */}
+        <Darno frame={g} g={g} x={620} flip wrapKain={wrap} headDown={0.2} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.3} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 08 (baris 8) — Darno berjalan menjauh ke gang gelap ================= */
+const Shot08: React.FC<{g: number}> = ({g}) => {
+  const walkX = interpolate(g, [STARTS[7], STARTS[7] + 140], [360, 520], CL);
+  const walkAmt = interpolate(g, [STARTS[7], STARTS[7] + 12, STARTS[7] + 128, STARTS[7] + 140], [0, 1, 1, 0], CL);
+  const walkPhase = (walkX - 360) / 53;
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1330, to: 1530, scale: 1.05, push: 1.03, ox: 540, oy: 1056}]}>
+        <GangKampungSet frame={g} fog={0.5} moonShow={0.6} />
+        <BackGlow left={walkX} top={880} opacity={0.15} />
+        <ContactShadow x={walkX + 155} opacity={0.5} />
+        <Darno frame={g} g={g} x={walkX} walkAmt={walkAmt} walkPhase={walkPhase} wrapKain={1} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.35} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 09 (baris 9) — SILUET BABI menggesek dinding Pak RT ================= */
+const Shot09: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1530, to: 1691, scale: 1.4, push: 1.02, ox: 400, oy: 1250}]}>
+        <GangKampungSet frame={g} fog={0.4} moonShow={0.5} />
+        {/* babi RENDAH dalam gelap (scale kecil — bukan monster raksasa),
+            menempel dinding rumah Pak RT di atas pagar bambu */}
+        <BabiSiluet frame={g} x={300} y={1280} scale={0.6} rub={1} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.3} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 10 (baris 10) — Pak RT berteriak + menunjuk, obor di tangan ================= */
+const Shot10: React.FC<{g: number}> = ({g}) => {
+  const point = ramp(g, STARTS[9] + 5, STARTS[9] + 25, STARTS[9] + 70, STARTS[9] + 90);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1691, to: 1810, scale: 1.25, push: 1.02, ox: 540, oy: 1056}]}>
+        <GangKampungSet frame={g} fog={0.4} moonShow={0.5} />
+        <BackGlow left={430} top={880} />
+        <ContactShadow x={570} opacity={0.5} />
+        {/* R77: obor SATU di tangan belakang (point di tangan depan) */}
+        <PakRT frame={g} g={g} x={430} flip point={point} torch={1} headTurn={0.2} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.3} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 11 (baris 11) — close-up LILIN BERGOYANG ================= */
+const Shot11: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1810, to: 1925, scale: 2.0, push: 1.02, ox: 540, oy: 1330}]}>
+        <RuangTengahSet frame={g} moonShow={0.3} fog={0.3} />
+        <BaskomLilin frame={g} flame={1} sway={14} />
+        {/* wajah Yuni SAMAR di latar belakang, mata ke api — kecil +
+            redup + ke tepi supaya lilin tetap fokus utama */}
+        <div style={{opacity: 0.3}}>
+          <Yuni frame={g} g={g} x={200} width={340} leanIn={0.6} headTurn={0.1} />
+        </div>
+        <Fog frame={g} opacity={0.2} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 12 (baris 12) — Yuni cemas menatap lilin bergoyang ================= */
+const Shot12: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 1925, to: 2052, scale: 1.35, push: 1.03, ox: 540, oy: 1100}]}>
+        <RuangTengahSet frame={g} moonShow={0.4} fog={0.3} />
+        <BaskomLilin frame={g} flame={1} sway={10} />
+        <BackGlow left={380} top={880} />
+        <ContactShadow x={520} opacity={0.5} />
+        <Yuni frame={g} g={g} x={380} pose="sitFloor" shield={0.5} tremble={0.15} headTurn={0.15} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 13 (baris 13) — Yuni hampir meniup, lalu menahan diri ================= */
+const Shot13: React.FC<{g: number}> = ({g}) => {
+  const holdBack = interpolate(g, [STARTS[12] + 10, STARTS[12] + 60, STARTS[12] + 140, STARTS[12] + 190], [0, 1, 1, 0], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 2052, to: 2294, scale: 1.3, push: 1.02, ox: 540, oy: 1100}]}>
+        <RuangTengahSet frame={g} moonShow={0.4} fog={0.3} />
+        <BaskomLilin frame={g} flame={1} sway={6} />
+        <BackGlow left={380} top={880} />
+        <ContactShadow x={520} opacity={0.5} />
+        <Yuni frame={g} g={g} x={380} pose="sitFloor" holdBack={holdBack} headTurn={0.3} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 14 (baris 14) — warga berlari mengejar dengan obor ================= */
+const Shot14: React.FC<{g: number}> = ({g}) => {
+  // Warga berlari mendekat dari ujung gang: x + lebar membesar (perspektif),
+  // siklus langkah cepat (fase x2 jarak) + badan condong (runLean).
+  const runX1 = interpolate(g, [STARTS[13], STARTS[13] + 180], [780, 580], CL);
+  const runW1 = interpolate(g, [STARTS[13], STARTS[13] + 180], [170, 250], CL);
+  const runAmt = interpolate(g, [STARTS[13], STARTS[13] + 15, STARTS[13] + 165, STARTS[13] + 180], [0, 1, 1, 0], CL);
+  const runPhase1 = ((780 - runX1) / 53) * 2;
+  const runX2 = interpolate(g, [STARTS[13] + 20, STARTS[13] + 180], [860, 700], CL);
+  const runW2 = interpolate(g, [STARTS[13] + 20, STARTS[13] + 180], [150, 220], CL);
+  const runPhase2 = ((860 - runX2) / 53) * 2 + 1.5;
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 2294, to: 2498, scale: 1.05, push: 1.03, ox: 540, oy: 1056}]}>
+        <GangKampungSet frame={g} fog={0.5} moonShow={0.6} />
+        <ContactShadow x={runX2 + 110} opacity={0.4} />
+        <PakRT frame={g} g={g} x={runX2} width={runW2} walkAmt={runAmt} walkPhase={runPhase2} runLean={0.9} torch={1} />
+        <ContactShadow x={runX1 + 125} opacity={0.5} />
+        <Darno frame={g} g={g} x={runX1} width={runW1} walkAmt={runAmt} walkPhase={runPhase1} runLean={0.9} torch={1} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.35} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 15 (baris 15) — close-up Yuni berbisik "demi Joko" ================= */
+const Shot15: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 2498, to: 2641, scale: 1.9, push: 1.02, ox: 540, oy: 1000}]}>
+        <RuangTengahSet frame={g} moonShow={0.3} fog={0.3} />
+        <BaskomLilin frame={g} flame={0.7} sway={3} />
+        <BackGlow left={340} top={700} w={500} h={600} />
+        <Yuni frame={g} g={g} x={340} width={420} headDown={0.3} headTurn={0.25} />
+        <Fog frame={g} opacity={0.2} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 16 (baris 16) — close-up LILIN MENGECIL + tangan terangkat ================= */
+const Shot16: React.FC<{g: number}> = ({g}) => {
+  const flame = interpolate(g, [STARTS[15], STARTS[15] + 170], [1, 0.4], CL);
+  const holdBack = interpolate(g, [STARTS[15] + 20, STARTS[15] + 70, STARTS[15] + 150, STARTS[15] + 180], [0, 1, 1, 0.6], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 2641, to: 2854, scale: 1.7, push: 1.02, ox: 540, oy: 1350}]}>
+        <RuangTengahSet frame={g} moonShow={0.3} fog={0.3} />
+        <BaskomLilin frame={g} flame={flame} sway={4} />
+        {/* tangan Yuni masuk dari tepi kiri, terangkat tapi tidak meniup */}
+        <Yuni frame={g} g={g} x={120} pose="sitFloor" holdBack={holdBack} />
+        <Fog frame={g} opacity={0.2} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 17 (baris 17) — extreme close-up PANTULAN API di air ================= */
+const Shot17: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 2854, to: 3020, scale: 2.0, push: 1.02, ox: 540, oy: 1412}]}>
+        <div style={{position: 'absolute', inset: 0, background: '#0d1a24'}} />
+        <BaskomLilin frame={g} flame={1} sway={10} />
+        <Fog frame={g} opacity={0.15} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 18 (baris 18) — LILIN PADAM (hentakan pendek) ================= */
+const Shot18: React.FC<{g: number}> = ({g}) => {
+  const flame = interpolate(g, [STARTS[17], STARTS[17] + 12], [0.4, 0], CL);
+  const dark = interpolate(g, [STARTS[17], STARTS[17] + 30], [0, 0.35], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3020, to: 3086, scale: 1.8, push: 1, ox: 540, oy: 1350}]}>
+        <RuangTengahSet frame={g} moonShow={0.3} fog={0.2} />
+        <BaskomLilin frame={g} flame={flame} sway={2} />
+      </Cam>
+      <div style={{position: 'absolute', inset: 0, background: '#000', opacity: dark, pointerEvents: 'none'}} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 19 (baris 19) — Yuni dalam gelap memanggil "Mas Darno...?" ================= */
+const Shot19: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3086, to: 3139, scale: 1.3, push: 1, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} moonShow={0.5} fog={0.2} />
+        <BaskomLilin frame={g} flame={0} sway={0} />
+        <BackGlow left={380} top={880} opacity={0.1} />
+        <ContactShadow x={520} opacity={0.4} />
+        <Yuni frame={g} g={g} x={380} pose="sitFloor" headTurn={0.5} leanIn={0.5} />
+      </Cam>
+      <div style={{position: 'absolute', inset: 0, background: '#000', opacity: 0.45, pointerEvents: 'none'}} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 20 (baris 20) — pintu terbuka, Darno di ambang berkain hitam ================= */
+const Shot20: React.FC<{g: number}> = ({g}) => {
+  const doorOpen = interpolate(g, [STARTS[19], STARTS[19] + 30], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3139, to: 3348, scale: 1.05, push: 1.02, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} doorOpen={doorOpen} moonShow={0.5} fog={0.3} />
+        <BaskomLilin frame={g} flame={0} sway={0} />
+        <BackGlow left={180} top={880} opacity={0.15} />
+        <ContactShadow x={320} opacity={0.4} />
+        <Yuni frame={g} g={g} x={180} coverMouth={0.5} headTurn={0.3} />
+        <ContactShadow x={545} opacity={0.5} />
+        <Darno frame={g} g={g} x={390} wrapKain={1} freeze={0.6} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 21 (baris 21) — Darno: "kainnya penuh lho" ================= */
+const Shot21: React.FC<{g: number}> = ({g}) => {
+  const walkX = interpolate(g, [STARTS[20], STARTS[20] + 60], [200, 260], CL);
+  const walkAmt = interpolate(g, [STARTS[20], STARTS[20] + 12, STARTS[20] + 48, STARTS[20] + 60], [0, 1, 1, 0], CL);
+  const walkPhase = (walkX - 200) / 53;
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3348, to: 3469, scale: 1.25, push: 1.03, ox: 600, oy: 1056}]}>
+        <RuangTengahSet frame={g} doorOpen={1} moonShow={0.5} fog={0.3} />
+        <BaskomLilin frame={g} flame={0} sway={0} />
+        <ContactShadow x={walkX + 145} opacity={0.5} />
+        <Yuni frame={g} g={g} x={walkX} walkAmt={walkAmt} walkPhase={walkPhase} headTurn={0.3} />
+        <BackGlow left={520} top={880} />
+        <ContactShadow x={675} opacity={0.5} />
+        <Darno frame={g} g={g} x={520} wrapKain={1} wrapBulge={1} grip={0.7} headTurn={0.15} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 22 (baris 22) — Yuni membuka kain: uang + perhiasan ================= */
+const Shot22: React.FC<{g: number}> = ({g}) => {
+  const open = interpolate(g, [STARTS[21] + 5, STARTS[21] + 60], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3469, to: 3651, scale: 1.35, push: 1.05, ox: 540, oy: 1200}]}>
+        <RuangTengahSet frame={g} doorOpen={1} moonShow={0.5} fog={0.3} />
+        <BackGlow left={340} top={900} />
+        <ContactShadow x={485} opacity={0.5} />
+        {/* R77: kain HANYA di tangan Yuni — Darno TANPA kain */}
+        <Yuni frame={g} g={g} x={340} holdKain={open} headDown={0.25} />
+        <div style={{opacity: open}}>
+          <UangPerhiasan frame={g} x={568} y={1210} scale={1.1} />
+        </div>
+        <ContactShadow x={825} opacity={0.5} />
+        <Darno frame={g} g={g} x={620} headTurn={0.2} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 23 (baris 23) — PAYOFF: bayangan berkepala babi (R76) =================
+   Reveal DITAHAN: lampu menyala (0-2 dtk) -> bayangan muncul ->
+   kata "berkepala" (f3788) -> kepala berubah manusia->babi (crossfade
+   30 frame) + BOOM di mix -> tahan sampai akhir shot. */
+const Shot23: React.FC<{g: number}> = ({g}) => {
+  const lampLit = interpolate(g, [STARTS[22], STARTS[22] + 60], [0, 1], CL);
+  const reveal = interpolate(g, [EVENTS.reveal_23 - 15, EVENTS.reveal_23 + 15], [0, 1], CL);
+  const react = interpolate(g, [EVENTS.reveal_23, EVENTS.reveal_23 + 30], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3651, to: 3857, scale: 1.1, push: 1.04, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} doorOpen={1} lampLit={lampLit} moonShow={0.4} fog={0.3} />
+        {/* BAYANGAN BESAR di dinding — subjek paling terang */}
+        <BayanganBabi frame={g} reveal={reveal} x={420} scale={1.3} />
+        <ContactShadow x={455} opacity={0.5} />
+        <Darno frame={g} g={g} x={300} headTurn={0.1} />
+        <BackGlow left={600} top={880} />
+        <ContactShadow x={745} opacity={0.5} />
+        <Yuni frame={g} g={g} x={600} grip={1} headTurn={0.6 * react} freeze={0.7 * react} />
+        <Dust frame={g} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 24 (baris 24) — Yuni syok: "Mas... bayanganmu..." ================= */
+const Shot24: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3863, to: 3939, scale: 1.9, push: 1, ox: 540, oy: 1000}]}>
+        <RuangTengahSet frame={g} doorOpen={1} lampLit={1} moonShow={0.3} fog={0.2} />
+        <div style={{opacity: 0.5}}>
+          <BayanganBabi frame={g} reveal={1} x={540} scale={0.8} />
+        </div>
+        <BackGlow left={330} top={700} w={500} h={600} />
+        <Yuni frame={g} g={g} x={330} width={430} coverMouth={1} tremble={0.5} freeze={0.6} />
+        <Fog frame={g} opacity={0.2} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 25 (baris 25) — malam berikutnya: lilin menyala lagi, Joko tidur ================= */
+const Shot25: React.FC<{g: number}> = ({g}) => {
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 3939, to: 4187, scale: 1.05, push: 1.02, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} kamarOpen={0.75} moonShow={0.5} fog={0.5} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        {/* Joko tidur lewat pintu kamar yang terbuka sedikit */}
+        <JokoTidur frame={g} x={45} y={1355} scale={0.85} />
+        <BackGlow left={180} top={880} />
+        <ContactShadow x={320} opacity={0.5} />
+        <Yuni frame={g} g={g} x={180} pose="sitFloor" headTurn={0.15} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.35} />
+      </Cam>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SHOT 26 (baris 26) — PENUTUP: komposisi Shot 01 + kartu penutup =================
+   Kartu penutup HANYA di 2 detik terakhir (closing scene f4535-4586) —
+   BUKAN sejak EVENTS.endcard (f4178, sebelum shot ini mulai). */
+const Shot26: React.FC<{g: number}> = ({g}) => {
+  const cardIn = interpolate(g, [SCENES.closing.from, SCENES.closing.from + 30], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{background: '#05070f'}}>
+      <Cam g={g} shots={[{from: 4187, to: 4586, scale: 1, push: 1.02, ox: 540, oy: 1056}]}>
+        <RuangTengahSet frame={g} moonShow={0.5} fog={0.5} />
+        <BaskomLilin frame={g} flame={1} sway={3} />
+        <BackGlow left={180} top={880} />
+        <ContactShadow x={320} opacity={0.5} />
+        <Yuni frame={g} g={g} x={180} pose="sitFloor" headTurn={0.15} />
+        <Dust frame={g} />
+        <Fog frame={g} opacity={0.35} />
+      </Cam>
+      <TitleCard frame={g} lines={['LILIN YANG MENJAGA BABI', '— TAMAT']} small="SILUET MALAM STORIES" show={cardIn} size={54} top="30%" />
+    </AbsoluteFill>
+  );
+};
+
+/* ================= SCENE WRAPPERS (Sequence = scene timeline.json) ================= */
+const pick = (g: number, table: [number, number, React.FC<{g: number}>][]) => {
+  const hit = table.find(([a, b]) => g >= a && g < b);
+  return hit ? hit[2] : table[table.length - 1][2];
+};
+
+const Opening: React.FC = () => {
+  const frame = useCurrentFrame();
+  const g = SCENES.opening.from + frame;
+  const C = pick(g, [[0, 254, Shot01]]);
+  return <C g={g} />;
+};
 const Scene1: React.FC = () => {
   const frame = useCurrentFrame();
   const g = SCENES.s1.from + frame;
-  // Tangan menggerakkan gapit naik-turun pelan (pullRope berosilasi).
-  const pull = 0.3 + 0.2 * Math.sin(g * 0.08);
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={[{from: 195, to: 446, scale: 1.5, push: 1.08, ox: 950, oy: 1150}]}>
-        <PendapaSet frame={frame} time="malam" fog={0.5} kelirGlow={1} dance={0.6} />
-        <KelirGlow frame={frame} strength={0.5} />
-        <AmberRays frame={frame} x={50} y={8} opacity={0.18} />
-        <ContactShadow x={890} opacity={0.5} />
-        <Sastro frame={frame} g={g} x={760} flip pose="sitFloor" sitFloorAmt={1} gapit={1} pullRope={pull} />
-        <Dust frame={frame} />
-        <Fog frame={frame} opacity={0.45} />
-      </Cam>
-    </AbsoluteFill>
-  );
+  const C = pick(g, [[248, 254, Shot01], [254, 480, Shot02], [480, 656, Shot03], [656, 829, Shot04]]);
+  return <C g={g} />;
 };
-
-/* ---------------- S2: SHOT 03-07 — tertidur, wayang bergerak sendiri (baris 3-7) ---------------- */
 const Scene2: React.FC = () => {
   const frame = useCurrentFrame();
   const g = SCENES.s2.from + frame;
-  // SHOT 04: kepala menunduk + mata mengantuk (baris 4).
-  const headDownSleepy = interpolate(g, [STARTS[3] + 10, STARTS[3] + 90], [0, 0.6], CL);
-  const sleepIn = interpolate(g, [STARTS[3] + 20, STARTS[3] + 80], [0, 1], CL);
-  // SHOT 05: gapit jatuh di frame 802 (event gapit_drop_5) — di tangan
-  // sampai 802, lalu tergeletak di tikar.
-  const gapitInHand = interpolate(g, [EVENTS.gapit_drop_5 - 2, EVENTS.gapit_drop_5 + 2], [1, 0], CL);
-  const floorGapit = interpolate(g, [EVENTS.gapit_drop_5, EVENTS.gapit_drop_5 + 6], [0, 1], CL);
-  // SHOT 06: terbangun (baris 6) — tidur 1->0, kepala terangkat.
-  const wakeUp = interpolate(g, [STARTS[5] + 5, STARTS[5] + 45], [1, 0], CL);
-  const headUpWake = interpolate(g, [STARTS[5] + 5, STARTS[5] + 45], [0.8, 0], CL);
-  // SHOT 07: dalang kecil muncul di layar (baris 7) + kelir bergoyang.
-  const littleDalang = interpolate(g, [STARTS[6] + 10, STARTS[6] + 60], [0, 1], CL);
-  const kelirSway = interpolate(g, [EVENTS.kelir_sway_7, EVENTS.kelir_sway_7 + 30], [0, 0.5], CL);
-  const shots: CamSpec[] = [
-    {from: 446, to: 648, scale: 1.6, push: 1.06, ox: 500, oy: 1200}, // SHOT 03 CU kelir
-    // SHOT 04/06 CU wajah duduk: wajah di (900,1150) — kamera (2.3, 1177,
-    // 1381) menaruh wajah di tengah-atas frame, di atas subtitle.
-    {from: 648, to: 780, scale: 2.3, push: 1.04, ox: 1177, oy: 1381}, // SHOT 04 CU wajah mengantuk
-    {from: 780, to: 945, scale: 1.5, push: 1, ox: 950, oy: 1300}, // SHOT 05 MS tertidur (oy 1300: gapit di tikar di atas subtitle)
-    {from: 945, to: 1080, scale: 2.3, push: 1, ox: 1177, oy: 1381}, // SHOT 06 CU terbangun
-    {from: 1080, to: 1322, scale: 1.6, push: 1.06, ox: 500, oy: 1200}, // SHOT 07 CU kelir + dalang kecil
-  ];
-  const inKelirShot = (g >= 446 && g < 648) || (g >= 1080 && g < 1322);
-  // Wayang TERUS menari selama Sastro tertidur/terbangun (baris 5-6) —
-  // dance TIDAK boleh 0 di SHOT 06 (baris 6: "Arjuna masih menari di layar").
-  const dance = g < 648 ? 0.7 : g < 1080 ? 0.6 : 0.5;
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={shots}>
-        <PendapaSet frame={frame} time="malam" fog={0.55} kelirGlow={1} dance={dance} littleDalang={littleDalang} kelirSway={kelirSway} />
-        <KelirGlow frame={frame} strength={0.45} />
-        {!inKelirShot && (
-          <>
-            <ContactShadow x={890} opacity={0.5} />
-            <Sastro
-              frame={frame} g={g} x={760} flip pose="sitFloor" sitFloorAmt={1}
-              gapit={gapitInHand} sleep={g < 945 ? sleepIn : wakeUp}
-              headDown={g < 945 ? (g < 780 ? headDownSleepy : 0.8) : headUpWake}
-              reachDown={g >= 945 && g < 1080 ? 0.5 : 0}
-            />
-            <FloorGapit opacity={floorGapit} />
-          </>
-        )}
-        <Fog frame={frame} opacity={0.5} />
-      </Cam>
-    </AbsoluteFill>
-  );
+  const C = pick(g, [[829, 835, Shot04], [835, 1000, Shot05], [1000, 1146, Shot06]]);
+  return <C g={g} />;
 };
-
-/* ---------------- S3: SHOT 08-11 — tiga perkara, gapit bergetar (baris 8-11) ---------------- */
 const Scene3: React.FC = () => {
   const frame = useCurrentFrame();
   const g = SCENES.s3.from + frame;
-  // SHOT 08: Sastro mengambil lagi gapit yang jatuh (baris 8, off-camera
-  // di CU wajah — swap tak terlihat): gapit tangan 0->1, lantai 1->0.
-  const gapitBack = interpolate(g, [STARTS[7] + 10, STARTS[7] + 40], [0, 1], CL);
-  const floorGapit = interpolate(g, [STARTS[7] + 10, STARTS[7] + 40], [1, 0], CL);
-  // SHOT 08: menggeleng pelan (baris 8). SHOT 10: menghitung tiga (baris 10).
-  const headShake = ramp(g, STARTS[7] + 20, STARTS[7] + 40, STARTS[7] + 90, STARTS[7] + 120) * 0.5;
-  const countThree = interpolate(g, [STARTS[9] + 10, STARTS[9] + 90, STARTS[9] + 220, STARTS[9] + 260], [0, 1, 1, 0], CL);
-  const trembleCount = countThree * 0.3;
-  // SHOT 11: gapit bergetar sendiri (baris 11, event 1920).
-  const trembleGapit = interpolate(g, [EVENTS.gapit_tremble_11 - 10, EVENTS.gapit_tremble_11 + 20, STARTS[10] + 150, STARTS[10] + 200], [0, 0.8, 0.8, 0.4], CL);
-  const shots: CamSpec[] = [
-    {from: 1322, to: 1461, scale: 2.3, push: 1, ox: 1177, oy: 1381}, // SHOT 08 CU bingung
-    {from: 1461, to: 1647, scale: 1.6, push: 1, ox: 500, oy: 1200}, // SHOT 09 CU kelir menunjuk
-    // SHOT 10: wajah (900,1150) + tangan menghitung (828,1276) — kamera
-    // (1.9, 1224, 1561) menaruh keduanya di frame, di atas subtitle.
-    {from: 1647, to: 1899, scale: 1.9, push: 1, ox: 1224, oy: 1561}, // SHOT 10 CU menghitung tiga
-    // SHOT 11 ECU tangan: tangan grip di (798,1374) — kamera (2.6, 959,
-    // 1670) menaruh tangan di tengah frame; ujung gapit di atas subtitle.
-    {from: 1899, to: 2103, scale: 2.6, push: 1, ox: 959, oy: 1670}, // SHOT 11 ECU tangan + gapit
-  ];
-  const inKelirShot = g >= 1461 && g < 1647;
-  const dance = inKelirShot ? 0.8 : 0.4;
-  const tremble = g >= 1899 ? trembleGapit : trembleCount;
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={shots}>
-        <PendapaSet frame={frame} time="malam" fog={0.6} kelirGlow={1} dance={dance} littleDalang={1} />
-        <KelirGlow frame={frame} strength={0.45} />
-        {!inKelirShot && (
-          <>
-            <ContactShadow x={890} opacity={0.5} />
-            <Sastro
-              frame={frame} g={g} x={760} flip pose="sitFloor" sitFloorAmt={1}
-              gapit={gapitBack} headShake={headShake} countThree={countThree}
-              tremble={tremble} grip={g >= 1899 ? 1 : 0}
-            />
-            <FloorGapit opacity={floorGapit} />
-          </>
-        )}
-        <Fog frame={frame} opacity={0.55} />
-      </Cam>
-    </AbsoluteFill>
-  );
+  const C = pick(g, [[1146, 1152, Shot06], [1152, 1330, Shot07], [1330, 1530, Shot08], [1530, 1685, Shot09]]);
+  return <C g={g} />;
 };
-
-/* ---------------- S4: SHOT 12-16 — melawan, lakon selesai (baris 12-16) ---------------- */
 const Scene4: React.FC = () => {
   const frame = useCurrentFrame();
   const g = SCENES.s4.from + frame;
-  // SHOT 12: duduk -> berdiri dalam 15 frame (sitFloorAmt 1->0, tanpa pop).
-  const sitFloorAmt = interpolate(g, [STARTS[11], STARTS[11] + 15], [1, 0], CL);
-  const point = ramp(g, STARTS[11] + 5, STARTS[11] + 35, STARTS[11] + 130, STARTS[11] + 160);
-  // SHOT 13: blencong meredup lalu menyala lebih terang (event 2292).
-  const lampDim = ramp(g, EVENTS.blencong_flare_13, EVENTS.blencong_flare_13 + 48, EVENTS.blencong_flare_13 + 108, EVENTS.blencong_flare_13 + 178) * 0.7;
-  const flare = ramp(g, EVENTS.blencong_flare_13, EVENTS.blencong_flare_13 + 48, EVENTS.blencong_flare_13 + 108, EVENTS.blencong_flare_13 + 178);
-  // SHOT 14: anggukan mantap (baris 14).
-  const headNod = ramp(g, STARTS[13] + 20, STARTS[13] + 40, STARTS[13] + 75, STARTS[13] + 105);
-  // SHOT 15: Arjuna + Semar menunduk hormat (gong 2682).
-  const bow = interpolate(g, [EVENTS.gong_15, EVENTS.gong_15 + 45], [0, 1], CL);
-  const shots: CamSpec[] = [
-    {from: 2103, to: 2271, scale: 1.5, push: 1, ox: 950, oy: 1150}, // SHOT 12 MS berdiri menunjuk
-    {from: 2271, to: 2478, scale: 1.1, push: 1.05, ox: 500, oy: 1000}, // SHOT 13 WS flare
-    {from: 2478, to: 2661, scale: 1.5, push: 1.07, ox: 950, oy: 1150}, // SHOT 14 MS tegak
-    {from: 2661, to: 2883, scale: 1.6, push: 1, ox: 500, oy: 1200}, // SHOT 15 CU hormat
-    // SHOT 16: oy 1500 menaruh dalang kecil (pusat ~1276) di tengah frame,
-    // kakinya di atas subtitle (oy 1100 lama: kaki di balik subtitle).
-    {from: 2883, to: 3077, scale: 1.6, push: 1.25, ox: 500, oy: 1500}, // SHOT 16 CU dalang kecil
-  ];
-  const inKelirShot = (g >= 2661 && g < 3077);
-  const standing = g >= 2271;
-  const dance = inKelirShot ? 0.2 : 0.4;
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={shots}>
-        <PendapaSet frame={frame} time="malam" fog={0.6} kelirGlow={1 + flare * 0.3} lampDim={lampDim} dance={dance} littleDalang={1} bow={bow} />
-        <KelirGlow frame={frame} strength={0.4 + flare * 0.25} />
-        {!inKelirShot && (
-          <>
-            <ContactShadow x={890} opacity={0.55} />
-            <Sastro
-              frame={frame} g={g} x={760} flip
-              pose={standing ? 'stand' : 'sitFloor'} sitFloorAmt={standing ? 0 : sitFloorAmt}
-              gapit={1} point={g < 2271 ? point : 0} headNod={headNod} freeze={g >= 2271 && g < 2478 ? 0.5 : 0}
-            />
-          </>
-        )}
-        <FogBank frame={frame} x={540} y={1050} w={820} h={360} opacity={0.5} />
-        <Fog frame={frame} opacity={0.55} />
-      </Cam>
-    </AbsoluteFill>
-  );
+  const C = pick(g, [[1685, 1691, Shot09], [1691, 1810, Shot10], [1810, 1925, Shot11], [1925, 2052, Shot12], [2052, 2288, Shot13]]);
+  return <C g={g} />;
 };
-
-/* ---------------- S5: SHOT 17-21 — klimaks, Sastro digerakkan seperti wayang (baris 17-21) ---------------- */
 const Scene5: React.FC = () => {
   const frame = useCurrentFrame();
   const g = SCENES.s5.from + frame;
-  // SHOT 17: tangan terangkat sendiri (baris 17).
-  const holdUp17 = interpolate(g, [STARTS[16], STARTS[16] + 45], [0, 1], CL);
-  // SHOT 20: hormat lalu melangkah KAKU ke kotak wayang (760 -> 320).
-  const bow20 = ramp(g, STARTS[19] + 5, STARTS[19] + 25, STARTS[19] + 30, STARTS[19] + 55) * 0.6;
-  const walkX = interpolate(g, [STARTS[19] + 30, STARTS[19] + 120], [760, 320], CL);
-  const walkAmt = interpolate(g, [STARTS[19] + 30, STARTS[19] + 42, STARTS[19] + 108, STARTS[19] + 120], [0, 1, 1, 0], CL);
-  const walking = g >= STARTS[19] + 30 && g < STARTS[19] + 120;
-  const sastroX = g < STARTS[19] + 30 ? 760 : walking ? walkX : 320;
-  const walkPhase = (760 - sastroX) / 53; // walkPhase jarak-tempuh (R: kaki menapak ~0)
-  // SHOT 21: blencong padam, kelir bergoyang, Sastro hilang dalam gelap.
-  const lampDim = interpolate(g, [STARTS[20], STARTS[20] + 80], [0, 1], CL);
-  const kelirGlow = interpolate(g, [STARTS[20], STARTS[20] + 80], [1, 0.15], CL);
-  const sastroFade = interpolate(g, [STARTS[20] + 34, STARTS[20] + 124], [1, 0], CL);
-  const shots: CamSpec[] = [
-    // SHOT 17 ECU tangan terangkat: tangan naik (902,1230)->(862,1080);
-    // kamera (2.6, 1063, 1192) menaruh tangan di tengah frame di akhir
-    // gerakan naik; wajah di atas-tengah frame.
-    {from: 3077, to: 3231, scale: 2.6, push: 1, ox: 1063, oy: 1192}, // SHOT 17 ECU tangan terangkat
-    {from: 3231, to: 3462, scale: 1.5, push: 1, ox: 950, oy: 1150}, // SHOT 18 MS kaku
-    // SHOT 19 CU wajah datar berdiri: wajah di (900,1012).
-    {from: 3462, to: 3543, scale: 2.3, push: 1, ox: 1177, oy: 1137}, // SHOT 19 CU wajah datar
-    {from: 3543, to: 3771, scale: 1, push: 1, ox: 540, oy: 1150, tx: 0, txTo: -180}, // SHOT 20 WS jalan kaku + pan kiri
-    {from: 3771, to: 3942, scale: 1, push: 1, ox: 540, oy: 1150}, // SHOT 21 WS gelap
-  ];
-  const dance = g >= 3771 ? 0 : 0.3;
-  const kelirSway = g >= 3771 ? interpolate(g, [STARTS[20], STARTS[20] + 40], [0, 0.7], CL) : 0;
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={shots}>
-        <PendapaSet frame={frame} time="malam" fog={0.65} kelirGlow={kelirGlow} lampDim={lampDim} dance={dance} littleDalang={1} kelirSway={kelirSway} />
-        <KelirGlow frame={frame} strength={0.4 * kelirGlow} />
-        <ContactShadow x={sastroX + 130} opacity={0.55 * (g >= 3771 ? sastroFade : 1)} />
-        <div style={{opacity: g >= 3771 ? sastroFade : 1}}>
-          <Sastro
-            frame={frame} g={g} x={sastroX} flip pose="stand"
-            gapit={1}
-            holdUp={g < 3231 ? holdUp17 : g < 3543 ? 1 : walking ? 0.7 : 0.7}
-            crouchAmt={g >= 3231 && g < 3543 ? 0.5 : 0}
-            tremble={g >= 3231 && g < 3462 ? 0.4 : g < 3231 ? 0.2 : 0}
-            headDown={g >= 3231 && g < 3462 ? 0.2 : g >= 3462 && g < 3543 ? interpolate(g, [STARTS[18] + 53, STARTS[18] + 76], [0, 0.5], CL) : bow20}
-            freeze={g >= 3462 && g < 3543 ? 1 : 0}
-            walkAmt={walking ? walkAmt : 0} walkPhase={walkPhase} walkSwing={10} walkKnee={8}
-          />
-        </div>
-        <FogBank frame={frame} x={540} y={1100} w={860} h={380} opacity={g >= 3771 ? 0.7 : 0.5} />
-        <Fog frame={frame} opacity={0.65} />
-      </Cam>
-    </AbsoluteFill>
-  );
+  const C = pick(g, [[2288, 2294, Shot13], [2294, 2498, Shot14], [2498, 2641, Shot15], [2641, 2848, Shot16]]);
+  return <C g={g} />;
 };
-
-/* ---------------- S6: SHOT 22-25 — pagi + twist melingkar (baris 22-26) ---------------- */
 const Scene6: React.FC = () => {
   const frame = useCurrentFrame();
   const g = SCENES.s6.from + frame;
-  const inTrio = g >= 4362 && g < 4560; // SHOT 24: close-up trio wayang (payoff)
-  const cardIn = interpolate(g, [EVENTS.endcard, EVENTS.endcard + 60], [0, 1], CL);
-  const shots: CamSpec[] = [
-    {from: 3942, to: 4203, scale: 1, push: 1.05, ox: 540, oy: 1056}, // SHOT 22 WS pagi kosong
-    // SHOT 23 CU kotak: wayang tergantung membentang y 937-1172 + kotak
-    // y 1340-1460 — oy 1543 menaruh keduanya di frame (oy 1851 lama:
-    // wayang terpotong tepi atas, kotak terlalu besar, lantai kosong).
-    {from: 4203, to: 4362, scale: 2.4, push: 1.05, ox: 0, oy: 1543}, // SHOT 23 CU kotak
-    {from: 4362, to: 4560, scale: 1, push: 1, ox: 540, oy: 960}, // SHOT 24 trio (full-frame)
-    {from: 4560, to: 4960, scale: 1, push: 1.08, ox: 540, oy: 1056}, // SHOT 25 WS simetris ulang
-  ];
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <Cam g={g} shots={shots}>
-        {inTrio ? (
-          <WayangTrioClose frame={frame} show={1} />
-        ) : (
-          <>
-            <PendapaSet frame={frame} time="pagi" fog={0.3} kelirGlow={0.5} dance={0} shadows={0} boxOpen={1} sastroPuppet={1} />
-            <KelirGlow frame={frame} strength={0.25} />
-            <FogBank frame={frame} x={780} y={1100} w={600} h={300} opacity={0.3} />
-            <Fog frame={frame} opacity={0.3} />
-          </>
-        )}
-      </Cam>
-      <TitleCard frame={frame} lines={['SATU VIDEO,', 'SATU LARANGAN.']} small="SILUET MALAM STORIES" show={cardIn} />
-    </AbsoluteFill>
-  );
+  const C = pick(g, [[2848, 2854, Shot16], [2854, 3020, Shot17], [3020, 3086, Shot18], [3086, 3133, Shot19]]);
+  return <C g={g} />;
 };
-
-/* ---------------- CLOSING: SHOT 26 — kartu penutup (1,7 dtk) ---------------- */
+const Scene7: React.FC = () => {
+  const frame = useCurrentFrame();
+  const g = SCENES.s7.from + frame;
+  const C = pick(g, [[3133, 3139, Shot19], [3139, 3348, Shot20], [3348, 3469, Shot21], [3469, 3651, Shot22], [3651, 3857, Shot23]]);
+  return <C g={g} />;
+};
+const Scene8: React.FC = () => {
+  const frame = useCurrentFrame();
+  const g = SCENES.s8.from + frame;
+  const C = pick(g, [[3857, 3863, Shot23], [3863, 3939, Shot24], [3939, 4187, Shot25], [4187, 4535, Shot26]]);
+  return <C g={g} />;
+};
 const Closing: React.FC = () => {
   const frame = useCurrentFrame();
-  const show = interpolate(frame, [0, 20], [0, 1], CL);
-  return (
-    <AbsoluteFill style={{background: '#05070f'}}>
-      <PendapaSet frame={frame} time="pagi" fog={0.4} kelirGlow={0.5} dance={0} shadows={0} boxOpen={1} sastroPuppet={1} />
-      <KelirGlow frame={frame} strength={0.5} />
-      <Dust frame={frame} />
-      <TitleCard frame={frame} lines={['SATU VIDEO,', 'SATU LARANGAN.']} small="SILUET MALAM STORIES" show={show} />
-      <Fog frame={frame} opacity={0.4} />
-    </AbsoluteFill>
-  );
+  const g = SCENES.closing.from + frame;
+  const C = pick(g, [[4535, 4586, Shot26]]);
+  return <C g={g} />;
 };
 
-/* ---------------- subtitle (pola Tumbal: overlay global, teks = naskah persis) ---------------- */
+/* ---------------- subtitle (pola Wayang/Memotret: overlay global, teks = naskah persis) ---------------- */
 const Subtitles: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <>
       <div style={{position: 'absolute', top: 64, left: 0, right: 0, textAlign: 'center', fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 800, fontSize: 26, letterSpacing: 3, color: 'rgba(255,255,255,0.88)', textShadow: '0 2px 0 #000, 0 0 14px rgba(0,0,0,0.9)'}}>
-        WAYANG YANG MEMAINKAN DALANGNYA
+        LILIN YANG MENJAGA BABI
       </div>
       {SUBS.map((sub, i) => {
         const local = frame - sub.from;
@@ -364,7 +618,9 @@ const Subtitles: React.FC = () => {
         return (
           <div key={i} style={{position: 'absolute', bottom: 200, left: 60, right: 60, textAlign: 'center', opacity}}>
             <div style={{display: 'inline-block', background: 'rgba(0,0,0,0.52)', borderRadius: 18, padding: '12px 26px 16px', maxWidth: '100%'}}>
-              <div style={{fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 800, fontSize: 32, color: '#FFD600', letterSpacing: 4, textShadow: '0 2px 0 #000, 0 0 14px rgba(0,0,0,0.95)', marginBottom: 8}}>{sub.speaker}</div>
+              {!isNarration && (
+                <div style={{fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 800, fontSize: 32, color: '#FFD600', letterSpacing: 4, textShadow: '0 2px 0 #000, 0 0 14px rgba(0,0,0,0.95)', marginBottom: 8}}>{sub.speaker}</div>
+              )}
               <div style={{fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 800, fontSize: 52, lineHeight: 1.25, color: isNarration ? 'white' : '#FFD600', textShadow: '0 3px 0 #000, 0 0 18px rgba(0,0,0,0.95)'}}>{sub.text}</div>
             </div>
           </div>
@@ -377,7 +633,7 @@ const Subtitles: React.FC = () => {
   );
 };
 
-export const WayangDalangVideo: React.FC = () => {
+export const LilinYangMenjagaBabiVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <Sequence from={SCENES.opening.from} durationInFrames={SCENES.opening.dur}><Opening /></Sequence>
@@ -387,6 +643,8 @@ export const WayangDalangVideo: React.FC = () => {
       <Sequence from={SCENES.s4.from} durationInFrames={SCENES.s4.dur}><Scene4 /></Sequence>
       <Sequence from={SCENES.s5.from} durationInFrames={SCENES.s5.dur}><Scene5 /></Sequence>
       <Sequence from={SCENES.s6.from} durationInFrames={SCENES.s6.dur}><Scene6 /></Sequence>
+      <Sequence from={SCENES.s7.from} durationInFrames={SCENES.s7.dur}><Scene7 /></Sequence>
+      <Sequence from={SCENES.s8.from} durationInFrames={SCENES.s8.dur}><Scene8 /></Sequence>
       <Sequence from={SCENES.closing.from} durationInFrames={SCENES.closing.dur}><Closing /></Sequence>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 82% 60% at 50% 44%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.36) 74%, rgba(0,0,0,0.72) 100%)', pointerEvents: 'none'}} />
       <Subtitles />

@@ -3,18 +3,13 @@ import {CharacterStage} from './Figure';
 import type {Sub} from '../subs';
 import type {PoseName} from './rig';
 
-/* SASTRO — dalang, 52 tahun, Solo (PROTAGONIS + satu-satunya manusia).
-   Beskap Jawa gelap lengan panjang (kerah tegak + 2 kancing amber + lurik
-   halus) + sarung batik gelap sampai mata kaki. Blangkon R66 (lipatan
-   depan tinggi + simpul belakang + garis amber tipis, TANPA rambut putih
-   — lebih muda dari Mbah Wiryo). Duduk bersila di tikar (sitFloor) di
-   sebagian besar episode; berdiri tegak saat melawan; berdiri KAKU
-   seperti wayang di klimaks (lutut menekuk, tangan terangkat).
-   Signature props: GAPIT kayu wayang (di tangan — dipegang, bergetar
-   sendiri, ditarik dari layar; R64: gapit WAJIB nempel di genggaman).
-   Pose baru: gapit, puppetWalk (jalan kaku seperti wayang).
-   Suara Proud Garden (vd3_vd2_grand_teakettle) — BELUM PERNAH dipakai. */
-export type SastroProps = {
+/* YUNI — istri Darno ~28 thn, penjaga lilin (PROTAGONIS).
+   Kepang panjang + jepit bulat + kebaya + selendang bahu kiri.
+   Wajah R74: kepala r43/cy115, mata besar bulat rx4,2/ry5,4, hidung +12,
+   alis tipis melengkung. Signature props: baskom + lilin (set, bukan
+   dipegang), KAIN HITAM (holdKain Shot 22 — R77: kain HANYA di tangan
+   Yuni di shot itu). */
+export type YuniProps = {
   frame: number; g: number; x: number; ground?: number; flip?: boolean;
   subs?: Sub[];
   pose?: PoseName; sitAmt?: number; crouchAmt?: number; sitFloorAmt?: number;
@@ -31,9 +26,13 @@ export type SastroProps = {
   pullRope?: number; pullBoth?: number; tieRope?: number; pour?: number;
   stepBack?: number; jawSet?: number; rope?: number; bucket?: number; pail?: number;
   gapit?: number;
-  width?: number; // lebar wrapper (default 300; siluet jauh lebih kecil)
+  leanIn?: number; holdLetter?: number; hugChild?: number; coverMouth?: number; doll?: number;
+  holdCamera?: number; holdRoll?: number; holdPhoto?: number;
+  holdPhotoKind?: 'jendela' | 'dariDalam' | 'kosong';
+  wrapKain?: number; holdKain?: number; wrapBulge?: number; torch?: number;
+  width?: number;
 };
 
-export const Sastro: React.FC<SastroProps> = (props) => (
-  <CharacterStage {...props} variant="sastro" speaker="SASTRO" width={props.width ?? 300} />
+export const Yuni: React.FC<YuniProps> = (props) => (
+  <CharacterStage {...props} variant="yuni" speaker="YUNI" width={props.width ?? 290} />
 );
