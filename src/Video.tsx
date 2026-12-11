@@ -197,7 +197,10 @@ const Figure: React.FC<{
     const swing = Math.sin(ph) * 0.47 * walkAmt;
     const lift = Math.max(0, Math.cos(ph)) * 46 * walkAmt;
     const foot: Pt = [dir * (Math.sin(swing) * 252 + (far ? -15 : 17) * (1 - walkAmt)), (far ? -2 : 0) - lift];
-    const knee = ik([hip[0] + (far ? -8 : 8), hipY + 6], foot, 172, 172, dir === 1 ? 1 : -1);
+    // ATURAN KAKI MANUSIA (Paduka 2026-12-12): lutut menekuk ke DEPAN.
+    // bend IK: dir=1 (hadap kanan) -> -1; segmen 164/164 agar berdiri
+    // nyaris lurus (offset lutut ~25px), bukan hock hewan.
+    const knee = ik([hip[0] + (far ? -8 : 8), hipY + 6], foot, 164, 164, dir === 1 ? -1 : 1);
     return {foot, knee};
   };
   const legFar = leg(walkPhase + Math.PI, true);
