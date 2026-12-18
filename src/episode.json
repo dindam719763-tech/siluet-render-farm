@@ -1,0 +1,874 @@
+{
+ "title": "LILIN YANG MENJAGA BABI",
+ "region": "Kampung Jawa",
+ "handle": "@siluetmalamstories",
+ "hook": "Jangan biarkan lilin itu padam sebelum subuh",
+ "audio": "narasi.m4a",
+ "scenes": [
+  {
+   "background": "interior-kamar",
+   "camera": "kamera-masuk",
+   "bgOptions": {
+    "lit": 0.75
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 400,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 590,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 0.8
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 590,
+     "y": 1528.0,
+     "s": 0.9,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 490,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 8.471
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "push-in",
+   "bgOptions": {
+    "lit": 0.85
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 360,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 550,
+     "y": 1580,
+     "s": 1.18,
+     "state": {
+      "ripple": 0.8
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 550,
+     "y": 1518.64,
+     "s": 1.062,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 450,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 7.535
+  },
+  {
+   "background": "gang-kampung",
+   "camera": "pan",
+   "bgOptions": {
+    "lit": 0.8,
+    "windowFigure": 0
+   },
+   "characters": [
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 780,
+     "pose": "menunjuk",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "jejak-lumpur",
+     "x": 430,
+     "y": 1606,
+     "s": 1.1,
+     "state": {
+      "n": 6,
+      "dir": 1
+     }
+    },
+    {
+     "id": "street-lamp",
+     "x": 150,
+     "s": 0.85
+    }
+   ],
+   "durationSec": 11.812
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "push-in",
+   "bgOptions": {
+    "lit": 0.8
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 340,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    },
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 790,
+     "pose": "berdiri",
+     "action": "memanggil",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 530,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 0.7
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 530,
+     "y": 1528,
+     "s": 0.9,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 430,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 10.385
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "kamera-keluar",
+   "bgOptions": {
+    "lit": 0.7,
+    "doorOpen": 0.85
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 330,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    },
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 720,
+     "pose": "bawa"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 510,
+     "y": 1580,
+     "s": 0.95,
+     "state": {
+      "ripple": 0.6
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 510,
+     "y": 1531,
+     "s": 0.85,
+     "state": {
+      "level": 0.9
+     }
+    },
+    {
+     "id": "bundel-kain",
+     "x": 0,
+     "attach": "tangan-dekat",
+     "attachTo": 1,
+     "s": 0.95,
+     "state": {
+      "spread": 0.15
+     }
+    },
+    {
+     "id": "sesaji",
+     "x": 920,
+     "y": 1580,
+     "s": 0.9
+    }
+   ],
+   "durationSec": 12.809
+  },
+  {
+   "background": "gang-kampung",
+   "camera": "tracking",
+   "bgOptions": {
+    "lit": 0.85
+   },
+   "characters": [
+    {
+     "variant": "pakde",
+     "headStyle": "kopiah",
+     "outfit": "sarung",
+     "x": 360,
+     "pose": "menunjuk"
+    }
+   ],
+   "props": [
+    {
+     "id": "obor",
+     "x": 0,
+     "attach": "tangan-jauh",
+     "attachTo": 0,
+     "s": 0.9,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "babi",
+     "x": 760,
+     "y": 1580,
+     "s": 0.95,
+     "flip": true,
+     "state": {
+      "walk": 1
+     }
+    },
+    {
+     "id": "jejak-lumpur",
+     "x": 640,
+     "y": 1606,
+     "s": 1.0,
+     "state": {
+      "n": 5,
+      "dir": -1
+     }
+    }
+   ],
+   "durationSec": 9.331
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "kamera-masuk",
+   "bgOptions": {
+    "lit": 0.65
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 390,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 580,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 1.0
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 580,
+     "y": 1528.0,
+     "s": 0.9,
+     "state": {
+      "level": 0.55
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 480,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 15.915
+  },
+  {
+   "background": "gang-kampung",
+   "camera": "pan",
+   "bgOptions": {
+    "lit": 0.9
+   },
+   "characters": [
+    {
+     "variant": "pakde",
+     "headStyle": "kopiah",
+     "outfit": "sarung",
+     "x": 330,
+     "pose": "bawa",
+     "action": "jalan"
+    },
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 560,
+     "pose": "bawa",
+     "action": "jalan"
+    }
+   ],
+   "props": [
+    {
+     "id": "obor",
+     "x": 0,
+     "attach": "tangan-dekat",
+     "attachTo": 0,
+     "s": 0.9,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "obor",
+     "x": 0,
+     "attach": "tangan-dekat",
+     "attachTo": 1,
+     "s": 0.85,
+     "state": {
+      "level": 0.9
+     }
+    },
+    {
+     "id": "babi",
+     "x": 880,
+     "y": 1580,
+     "s": 0.85,
+     "state": {
+      "walk": 1
+     }
+    }
+   ],
+   "durationSec": 11.781
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "push-in",
+   "bgOptions": {
+    "lit": 0.45
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 400,
+     "pose": "duduk-bersila",
+     "handMode": "open"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 590,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 1.0
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 590,
+     "y": 1528.0,
+     "s": 0.9,
+     "state": {
+      "level": 0.22
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 490,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 12.632
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "diam",
+   "bgOptions": {
+    "lit": 0.16
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 400,
+     "pose": "duduk-bersila",
+     "handMode": "open"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 590,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 0.25
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 590,
+     "y": 1528.0,
+     "s": 0.9,
+     "state": {
+      "level": 0
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 490,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 3.95
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "kamera-masuk",
+   "bgOptions": {
+    "lit": 0.55,
+    "doorOpen": 1
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 330,
+     "pose": "duduk-bersila",
+     "handMode": "free"
+    },
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 740,
+     "pose": "bawa",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 510,
+     "y": 1580,
+     "s": 0.95,
+     "state": {
+      "ripple": 0.3
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 510,
+     "y": 1531,
+     "s": 0.85,
+     "state": {
+      "level": 0
+     }
+    },
+    {
+     "id": "bundel-kain",
+     "x": 0,
+     "attach": "tangan-dekat",
+     "attachTo": 1,
+     "s": 1.0,
+     "state": {
+      "spread": 0.35
+     }
+    }
+   ],
+   "durationSec": 11.018
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "kamera-masuk",
+   "bgOptions": {
+    "lit": 0.8
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 350,
+     "pose": "menunjuk"
+    },
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 790,
+     "pose": "berdiri",
+     "flip": true,
+     "shadow": "berbeda"
+    }
+   ],
+   "props": [
+    {
+     "id": "bundel-kain",
+     "x": 570,
+     "y": 1580,
+     "s": 1.1,
+     "state": {
+      "spread": 1
+     }
+    },
+    {
+     "id": "money",
+     "x": 570,
+     "y": 1490,
+     "s": 1.0
+    },
+    {
+     "id": "oil-lamp",
+     "x": 930,
+     "y": 1580,
+     "s": 1.0
+    },
+    {
+     "id": "baskom",
+     "x": 180,
+     "y": 1580,
+     "s": 0.85,
+     "state": {
+      "ripple": 0.4
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 180,
+     "y": 1536,
+     "s": 0.75,
+     "state": {
+      "level": 0
+     }
+    }
+   ],
+   "durationSec": 12.923
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "push-in",
+   "bgOptions": {
+    "lit": 0.7
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 380,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    },
+    {
+     "variant": "laki",
+     "headStyle": "kopiah",
+     "outfit": "celana",
+     "x": 830,
+     "pose": "berdiri",
+     "flip": true,
+     "shadow": "berbeda"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 570,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 0.8
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 570,
+     "y": 1528,
+     "s": 0.9,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 470,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "durationSec": 10.995
+  },
+  {
+   "background": "interior-kamar",
+   "camera": "kamera-keluar",
+   "bgOptions": {
+    "lit": 0.6
+   },
+   "characters": [
+    {
+     "variant": "perempuan",
+     "headStyle": "sanggul",
+     "outfit": "sinjang",
+     "x": 400,
+     "pose": "duduk-bersila",
+     "handMode": "protect"
+    }
+   ],
+   "props": [
+    {
+     "id": "baskom",
+     "x": 590,
+     "y": 1580,
+     "s": 1.0,
+     "state": {
+      "ripple": 0.8
+     }
+    },
+    {
+     "id": "lilin",
+     "x": 590,
+     "y": 1528.0,
+     "s": 0.9,
+     "state": {
+      "level": 1
+     }
+    },
+    {
+     "id": "tikar",
+     "x": 490,
+     "y": 1592,
+     "s": 1.0
+    }
+   ],
+   "threats": [
+    {
+     "x": 890,
+     "opacity": 0.42,
+     "scale": 0.95,
+     "eyes": false,
+     "longHair": false
+    }
+   ],
+   "durationSec": 13.3097
+  }
+ ],
+ "subtitles": [
+  {
+   "speaker": "NARATOR",
+   "text": "Jangan biarkan lilin itu padam sebelum subuh.",
+   "fromSec": 0.6,
+   "durationSec": 7.271
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Setiap malam, Yuni duduk di samping baskom air, menjaga sebatang lilin tetap menyala.",
+   "fromSec": 8.471,
+   "durationSec": 7.235
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Di kampung itu, uang hilang dari rumah-rumah yang pintunya terkunci rapat.",
+   "fromSec": 16.006,
+   "durationSec": 5.544
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Tidak ada yang tahu siapa yang mengambilnya — hanya ada jejak lumpur di dinding.",
+   "fromSec": 21.85,
+   "durationSec": 5.368
+  },
+  {
+   "speaker": "DARNO",
+   "text": "Jaga apinya, Yun. Kalau bergoyang, tiup saja. Jangan tunggu aku.",
+   "fromSec": 27.818,
+   "durationSec": 4.95
+  },
+  {
+   "speaker": "YUNI",
+   "text": "Iya, Mas. Aku tidak akan tidur. Joko juga sudah tidur.",
+   "fromSec": 33.318,
+   "durationSec": 4.485
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Darno membungkus tubuhnya dengan kain hitam, lalu pergi sebelum tengah malam.",
+   "fromSec": 38.403,
+   "durationSec": 5.617
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Perjanjian di Gunung Kawi itu jelas: kekayaan dibayar dengan anak yang paling disayang.",
+   "fromSec": 44.32,
+   "durationSec": 6.392
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Di luar, seekor babi menggesekkan badannya ke dinding rumah Pak RT.",
+   "fromSec": 51.012,
+   "durationSec": 4.756
+  },
+  {
+   "speaker": "PAK RT",
+   "text": "Babi! Ada babi di kampung! Kejar!",
+   "fromSec": 56.368,
+   "durationSec": 3.425
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Di dalam rumah, nyala lilin itu bergoyang.",
+   "fromSec": 60.343,
+   "durationSec": 3.27
+  },
+  {
+   "speaker": "YUNI",
+   "text": "Mas... apinya bergoyang. Mas dalam bahaya.",
+   "fromSec": 64.163,
+   "durationSec": 3.697
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Yuni menatap lilin itu. Satu tiupan, dan Darno pulang selamat — tapi malam ini belum selesai.",
+   "fromSec": 68.41,
+   "durationSec": 7.448
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Di luar, obor-obor menyala. Suara orang mengejar semakin dekat dari ujung gang.",
+   "fromSec": 76.458,
+   "durationSec": 6.266
+  },
+  {
+   "speaker": "YUNI",
+   "text": "Satu rumah lagi, Mas. Satu rumah lagi, demi Joko.",
+   "fromSec": 83.274,
+   "durationSec": 4.215
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Nyala lilin mengecil, hampir padam. Yuni mengangkat tangan, tapi tidak jadi meniupnya.",
+   "fromSec": 88.039,
+   "durationSec": 6.506
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Di air baskom, pantulan api itu bergetar seperti jantung yang ketakutan.",
+   "fromSec": 95.145,
+   "durationSec": 5.226
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Lilin itu padam sendiri.",
+   "fromSec": 100.671,
+   "durationSec": 1.637
+  },
+  {
+   "speaker": "YUNI",
+   "text": "Mas Darno...?",
+   "fromSec": 102.858,
+   "durationSec": 1.163
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Pintu terbuka. Darno berdiri di ambang pintu, tubuhnya masih dibungkus kain hitam.",
+   "fromSec": 104.621,
+   "durationSec": 6.42
+  },
+  {
+   "speaker": "DARNO",
+   "text": "Aku pulang, Yun. Lihat, kainnya penuh lho.",
+   "fromSec": 111.591,
+   "durationSec": 3.498
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Yuni membuka kain itu. Uang dan perhiasan menumpuk di dalamnya.",
+   "fromSec": 115.639,
+   "durationSec": 4.876
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Ia menyalakan lampu minyak di sudut ruangan. Bayangan Darno jatuh ke dinding — berkepala babi.",
+   "fromSec": 121.715,
+   "durationSec": 6.447
+  },
+  {
+   "speaker": "YUNI",
+   "text": "Mas... bayanganmu...",
+   "fromSec": 128.762,
+   "durationSec": 1.979
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Malam berikutnya, lilin itu menyala lagi. Perjanjian itu belum lunas, dan Joko masih tidur di kamar sebelah.",
+   "fromSec": 131.291,
+   "durationSec": 7.966
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Jangan biarkan lilin itu padam sebelum subuh... sebab yang pulang mungkin bukan lagi suamimu. Follow Siluet Malam Stories — satu video, satu larangan.",
+   "fromSec": 139.557,
+   "durationSec": 11.621
+  }
+ ]
+}
