@@ -230,7 +230,7 @@
      "x": 0,
      "attach": "tangan-dekat",
      "attachTo": 1,
-     "s": 0.95,
+     "s": 0.8,
      "state": {
       "spread": 0.15
      }
@@ -531,7 +531,7 @@
      "x": 0,
      "attach": "tangan-dekat",
      "attachTo": 1,
-     "s": 1.0,
+     "s": 0.85,
      "state": {
       "spread": 0.35
      }
@@ -568,7 +568,7 @@
      "id": "bundel-kain",
      "x": 570,
      "y": 1580,
-     "s": 1.1,
+     "s": 0.9,
      "state": {
       "spread": 1
      }
@@ -576,8 +576,8 @@
     {
      "id": "money",
      "x": 570,
-     "y": 1490,
-     "s": 1.0
+     "y": 1520,
+     "s": 0.55
     },
     {
      "id": "oil-lamp",
