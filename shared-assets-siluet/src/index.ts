@@ -8,8 +8,9 @@ export type {Pose, PoseProps} from './rig/poses';
 export {Character, VARIANT_KIND, VARIANT_HEIGHT} from './characters/index';
 export {PX_PER_M, LARAS_SPEC, PAK_DARMA_SPEC, CHARACTER_SPECS, CHARACTER_SPEC_IDS, specHeightPx} from './characters/spec';
 export type {CharacterSpec} from './characters/spec';
-export {SpecFigure, SpecWalk, SPEC_POSES, computeSkeleton, walkPhaseFromDistance, specHandWorld} from './rig/rig2';
-export type {SpecPose, Skeleton} from './rig/rig2';
+export {SpecFigure, SpecWalk, SPEC_POSES, SPEC_ACTIONS, computeSkeleton,
+  blendSkeleton, walkPhaseFromDistance, specHandWorld} from './rig/rig2';
+export type {SpecPose, SpecAction, ActionState, Skeleton} from './rig/rig2';
 export type {CharacterVariant} from './characters/index';
 export {Sky, Fog, Fireflies, Ground, GROUND, PPM, KelirGlow, AmberRays, Vignette, ForegroundLeaves} from './fx/index';
 export {House, Tree, Fence, Gate, Warung, Well, Bucket, Basket, Lantern, OilLamp,
@@ -22,6 +23,14 @@ export {WayangPuppet, KelirScreen, BlencongLamp, WayangBox, PendapaPillar, Floor
   Torch, ClothBundle, Tombstone, GraveMound, FrangipaniTree, BigTree, FlowerBasket,
   CemeteryFence, GroundFog, ShadowFigure, PapanNama, BambuRumpun, ArenTree,
   GamelanSet, EtalaseFoto} from './props/remake';
+export {KeretaGerbong, RelKereta, SinyalKereta, KanopiStasiun, PapanStasiun,
+  JamStasiun, LoketStasiun, BangkuPeron, Peron, TiangLampuPeron,
+  Mobil, Becak, Perahu, Sepeda,
+  RumahKampung, Sekolah, Masjid, PosRonda, GerbangKampung, Jembatan,
+  Beringin, Sawah, Sungai, KebunTeh, Pantai,
+  Dapur, Loteng, Tangga, JendelaTerali, CerminBesar, Lemari,
+  Payung, Karcis, Keris, Topeng, Boneka, TeleponKabel, Kendi, SapuLidi, Cangkul,
+  PilarForeground, DaunPisangForeground, TiangListrik, SemakForeground} from './props/komponen';
 export {Background, BgRumahJalanMalam, BgKampungWarung, BgSumurKebun,
   BgPendapaKelir, BgInteriorKamar, BgGangKampung, BgKuburanKamboja, BgKebunPohon,
   BACKGROUND_IDS, BG_OPTION_KEYS, BG_WAKTU, BG_ATAP, BG_DINDING, BG_LANTAI,

@@ -32,18 +32,19 @@ export type WallKind = 'papan' | 'anyaman' | 'bata' | 'batu';
    anyaman silang, bata berbaris, batu tak beraturan. Warna tetap siluet. */
 export const WallPattern: React.FC<{x: number; y: number; w: number; h: number; kind: WallKind}> =
 ({x, y, w, h, kind}) => {
+  const clipId = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const stroke = 'rgba(160,175,220,0.13)';
   if (kind === 'papan') return (<g stroke={stroke} strokeWidth="6">
     {Array.from({length: Math.floor(w / 64)}, (_, i) => (
       <path key={i} d={`M${x + 32 + i * 64} ${y} V${y + h}`} />))}
     <path d={`M${x} ${y + h * 0.34} H${x + w} M${x} ${y + h * 0.7} H${x + w}`} strokeWidth="9" />
   </g>);
-  if (kind === 'anyaman') return (<g stroke="rgba(160,175,220,0.07)" strokeWidth="5">
+  if (kind === 'anyaman') return (<g><defs><clipPath id={clipId}><rect x={x} y={y} width={w} height={h} /></clipPath></defs><g clipPath={`url(#${clipId})`} stroke="rgba(160,175,220,0.07)" strokeWidth="5">
     {Array.from({length: Math.floor(w / 72) + Math.floor(h / 72)}, (_, i) => (
       <path key={`a${i}`} d={`M${x - h + i * 72} ${y + h} L${x - h + i * 72 + h} ${y}`} />))}
     {Array.from({length: Math.floor(w / 72) + Math.floor(h / 72)}, (_, i) => (
       <path key={`b${i}`} d={`M${x - h + i * 72} ${y} L${x - h + i * 72 + h} ${y + h}`} />))}
-  </g>);
+  </g></g>);
   if (kind === 'bata') return (<g stroke={stroke} strokeWidth="5">
     {Array.from({length: Math.floor(h / 56)}, (_, r) => (
       <path key={r} d={`M${x} ${y + 56 * (r + 1)} H${x + w}`} />))}

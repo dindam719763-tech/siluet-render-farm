@@ -10,6 +10,13 @@ import {KelirScreen, WayangPuppet, BlencongLamp, WayangBox, PendapaPillar, Floor
   PhotoPrint, Safelight, PhotoLine, WaterBasin, RitualCandle, PigSilhouette, MudTracks,
   Torch, ClothBundle, Tombstone, GraveMound, FrangipaniTree, BigTree, FlowerBasket,
   CemeteryFence, GroundFog, ShadowFigure} from '../props/remake';
+import {KeretaGerbong, RelKereta, SinyalKereta, KanopiStasiun, PapanStasiun,
+  JamStasiun, LoketStasiun, BangkuPeron, Peron, TiangLampuPeron, Mobil, Becak,
+  Perahu, Sepeda, RumahKampung, Sekolah, Masjid, PosRonda, GerbangKampung,
+  Jembatan, Beringin, Sawah, Sungai, KebunTeh, Pantai, Dapur, Loteng, Tangga,
+  JendelaTerali, CerminBesar, Lemari, Payung, Karcis, Keris, Topeng, Boneka,
+  TeleponKabel, Kendi, SapuLidi, Cangkul, PilarForeground,
+  DaunPisangForeground, TiangListrik, SemakForeground} from '../props/komponen';
 import {CharacterShadow, poseHandWorld, Pose} from '../rig/poses';
 import {CHARACTER_SPECS, specHeightPx, PX_PER_M} from '../characters/spec';
 import {SpecFigure, SpecPose, specHandWorld, walkPhaseFromDistance} from '../rig/rig2';
@@ -28,6 +35,17 @@ const ATTACH_OFFSET: Record<string, {x: number; y: number}> = {
   'baskom': {x: 0, y: 58}, 'tas': {x: 0, y: 128}, 'bucket': {x: 0, y: 140},
   'wayang': {x: 0, y: 0}, 'obor': {x: 0, y: 10},
 };
+
+/* Gerak terinterpolasi 2026-12-20: nilai bergerak selama scene dengan
+   jendela progres + profil ease. Tanpa field *End = diam (lama). */
+export const moveProg = (progress: number, from = 0, to = 1,
+  ease: 'linear' | 'in' | 'out' | 'inout' = 'inout') => {
+  const p = Math.max(0, Math.min(1, (progress - from) / Math.max(0.0001, to - from)));
+  return ease === 'linear' ? p : ease === 'in' ? p * p
+    : ease === 'out' ? 1 - (1 - p) * (1 - p) : p * p * (3 - 2 * p);
+};
+const lerpN = (a: number, b: number | undefined, p: number) =>
+  b === undefined ? a : a + (b - a) * p;
 
 const num = (v: unknown, d: number) => (typeof v === 'number' ? v : d);
 const str = <T extends string>(v: unknown, d: T): T => (typeof v === 'string' ? v as T : d);
@@ -67,11 +85,18 @@ export const isSpecWalking = (c: EpisodeCharacter) =>
   specPoseOf(c) === 'jalan' || (specPoseOf(c) === 'bawa' && c.action === 'jalan');
 
 const Prop: React.FC<{p: EpisodeProp; frame: number; chars: EpisodeCharacter[];
-  charXs?: number[]; travels?: {x: number; walkPhase: number; walking: boolean}[]}> =
-({p, frame, chars, charXs, travels}) => {
-  const st = p.state ?? {};
-  let x = p.x, y = p.y ?? THEME.groundY;
-  const s = p.s ?? 1;
+  charXs?: number[]; travels?: {x: number; walkPhase: number; walking: boolean}[];
+  progress?: number; charYs?: number[]; charScales?: number[]}> =
+({p: p0, frame, chars, charXs, travels, progress = 0, charYs, charScales}) => {
+  const mp = moveProg(progress, p0.moveFrom ?? 0, p0.moveTo ?? 1, p0.ease ?? 'inout');
+  const st: Record<string, number | string | boolean> = {...(p0.state ?? {})};
+  for (const [k, v] of Object.entries(p0.stateEnd ?? {}))
+    st[k] = lerpN(typeof st[k] === 'number' ? st[k] as number : 0, v, mp);
+  const p: EpisodeProp = {...p0, state: st,
+    rot: p0.rot === undefined && p0.rotEnd === undefined ? undefined
+      : lerpN(p0.rot ?? 0, p0.rotEnd, mp)};
+  let x = lerpN(p.x, p.xEnd, mp), y = lerpN(p.y ?? THEME.groundY, p.yEnd, mp);
+  const s = lerpN(p.s ?? 1, p.sEnd, mp);
   if (p.attach) {
     const c = chars[p.attachTo ?? 0];
     if (c) {
@@ -79,11 +104,18 @@ const Prop: React.FC<{p: EpisodeProp; frame: number; chars: EpisodeCharacter[];
       const cx = charXs?.[p.attachTo ?? 0] ?? c.x;
       const anchor = c.spec && CHARACTER_SPECS[c.spec]
         ? specHandWorld(CHARACTER_SPECS[c.spec], specPoseOf(c), which,
-            {x: cx, groundY: c.y ?? THEME.groundY, cameraScale: c.cameraScale ?? 1,
+            {x: cx, groundY: charYs?.[p.attachTo ?? 0] ?? c.y ?? THEME.groundY,
+             cameraScale: charScales?.[p.attachTo ?? 0] ?? c.cameraScale ?? 1,
              flip: c.flip ?? (c.xEnd !== undefined && c.xEnd < c.x),
-             walkPhase: travels?.[p.attachTo ?? 0]?.walkPhase ?? 0, frame})
+             walkPhase: travels?.[p.attachTo ?? 0]?.walkPhase ?? 0, frame,
+             action: c.specAction ? {action: c.specAction as never,
+               progress: c.actionProgressFrom !== undefined || c.actionProgressTo !== undefined
+                 ? lerpN(c.actionProgressFrom ?? 0, c.actionProgressTo ?? 1, progress)
+                 : c.actionProgress ?? progress,
+               phase: travels?.[p.attachTo ?? 0]?.walkPhase ?? 0,
+               amplitude: c.amplitude} : undefined})
         : poseHandWorld(poseOf(c), which,
-            {x: cx, groundY: c.y ?? THEME.groundY, h: charHeight(c), flip: c.flip});
+            {x: cx, groundY: charYs?.[p.attachTo ?? 0] ?? c.y ?? THEME.groundY, h: charHeight(c), flip: c.flip});
       const off = ATTACH_OFFSET[p.id] ?? {x: 0, y: 0};
       x = anchor.x + off.x * s * (c.flip ? -1 : 1);
       y = anchor.y + off.y * s;
@@ -167,6 +199,98 @@ const Prop: React.FC<{p: EpisodeProp; frame: number; chars: EpisodeCharacter[];
     case 'sosok-ancaman': return <ShadowFigure x={x} y={y} frame={frame} s={s}
       opacity={num(st.opacity, 0.72)} hover={num(st.hover, 26)}
       eyes={bool(st.eyes, false)} longHair={bool(st.longHair, true)} flip={flip} />;
+    case 'kereta-gerbong': return <KeretaGerbong x={x} y={y} frame={frame} s={s} flip={flip}
+      lengthM={num(st.lengthM, 6)} doorOpen={num(st.doorOpen, 0)} lit={num(st.lit, 1)}
+      passenger={bool(st.passenger, false)} moving={num(st.moving, 0)}
+      headlamp={bool(st.headlamp, false)} nomor={typeof st.nomor === 'string' ? st.nomor : undefined}
+      pantograph={bool(st.pantograph, false)} />;
+    case 'rel-kereta': return <RelKereta x={x} y={y} s={s} flip={flip} wM={num(st.wM, 6)}
+      variant={str(st.variant, 'samping')} />;
+    case 'sinyal-kereta': return <SinyalKereta x={x} y={y} frame={frame} s={s} flip={flip}
+      lampu={str(st.lampu, 'merah')} kedip={bool(st.kedip, false)} />;
+    case 'kanopi-stasiun': return <KanopiStasiun x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 6)} lit={num(st.lit, 1)} tiang={num(st.tiang, 3)} />;
+    case 'papan-stasiun': return <PapanStasiun x={x} y={y} s={s} flip={flip}
+      text={typeof st.text === 'string' ? st.text : 'STASIUN'}
+      sub={typeof st.sub === 'string' ? st.sub : undefined} lit={num(st.lit, 1)} />;
+    case 'jam-stasiun': return <JamStasiun x={x} y={y} s={s} flip={flip}
+      hour={num(st.hour, 23)} minute={num(st.minute, 57)} lit={num(st.lit, 1)} />;
+    case 'loket-stasiun': return <LoketStasiun x={x} y={y} frame={frame} s={s} flip={flip}
+      lit={num(st.lit, 1)} petugas={bool(st.petugas, false)} tutup={num(st.tutup, 0)}
+      text={typeof st.text === 'string' ? st.text : 'LOKET'} />;
+    case 'bangku-peron': return <BangkuPeron x={x} y={y} s={s} flip={flip} wM={num(st.wM, 1.8)} />;
+    case 'peron': return <Peron x={x} y={y} s={s} flip={flip} wM={num(st.wM, 6)} basah={num(st.basah, 0)} />;
+    case 'tiang-lampu-peron': return <TiangLampuPeron x={x} y={y} frame={frame} s={s} flip={flip}
+      lit={num(st.lit, 1)} kedip={bool(st.kedip, false)} />;
+    case 'mobil': return <Mobil x={x} y={y} frame={frame} s={s} flip={flip}
+      variant={str(st.variant, 'sedan')} lampOn={bool(st.lampOn, true)}
+      moving={num(st.moving, 0)} penumpang={bool(st.penumpang, false)}
+      text={typeof st.text === 'string' ? st.text : undefined} />;
+    case 'becak': return <Becak x={x} y={y} frame={frame} s={s} flip={flip}
+      moving={num(st.moving, 0)} penumpang={bool(st.penumpang, false)} atap={num(st.atap, 1)} />;
+    case 'perahu': return <Perahu x={x} y={y} frame={frame} s={s} flip={flip}
+      layar={num(st.layar, 0.6)} lentera={bool(st.lentera, false)}
+      ombak={num(st.ombak, 1)} nelayan={bool(st.nelayan, false)} />;
+    case 'sepeda': return <Sepeda x={x} y={y} frame={frame} s={s} flip={flip} moving={num(st.moving, 0)} />;
+    case 'rumah-kampung': return <RumahKampung x={x} y={y} s={s} flip={flip} wM={num(st.wM, 5)}
+      lit={bool(st.lit, true)} atap={str(st.atap, 'limasan')} dinding={str(st.dinding, 'papan')}
+      panggung={num(st.panggung, 0.9)} />;
+    case 'sekolah': return <Sekolah x={x} y={y} frame={frame} s={s} flip={flip} wM={num(st.wM, 7)}
+      lit={num(st.lit, 0.4)} text={typeof st.text === 'string' ? st.text : 'SEKOLAH'}
+      bendera={num(st.bendera, 1)} />;
+    case 'masjid': return <Masjid x={x} y={y} s={s} flip={flip} wM={num(st.wM, 5.5)}
+      lit={num(st.lit, 0.8)} menara={bool(st.menara, true)} />;
+    case 'pos-ronda': return <PosRonda x={x} y={y} frame={frame} s={s} flip={flip}
+      lit={num(st.lit, 1)} kentongan={bool(st.kentongan, true)} />;
+    case 'gerbang-kampung': return <GerbangKampung x={x} y={y} s={s} flip={flip}
+      text={typeof st.text === 'string' ? st.text : 'DESA'} wM={num(st.wM, 4.6)} lit={num(st.lit, 0.7)} />;
+    case 'jembatan': return <Jembatan x={x} y={y} s={s} flip={flip} wM={num(st.wM, 6)}
+      variant={str(st.variant, 'kayu')} />;
+    case 'beringin': return <Beringin x={x} y={y} frame={frame} s={s} flip={flip} hM={num(st.hM, 7)} />;
+    case 'sawah': return <Sawah x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 6)} teras={num(st.teras, 3)} />;
+    case 'sungai': return <Sungai x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 6)} arus={num(st.arus, 1)} />;
+    case 'kebun-teh': return <KebunTeh x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 6)} baris={num(st.baris, 4)} />;
+    case 'pantai': return <Pantai x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 6)} kelapa={bool(st.kelapa, true)} />;
+    case 'dapur': return <Dapur x={x} y={y} frame={frame} s={s} flip={flip}
+      api={num(st.api, 1)} panci={bool(st.panci, true)} />;
+    case 'loteng': return <Loteng x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 5)} lit={num(st.lit, 0.5)} />;
+    case 'tangga': return <Tangga x={x} y={y} s={s} flip={flip} langkah={num(st.langkah, 8)} />;
+    case 'jendela-terali': return <JendelaTerali x={x} y={y} s={s} flip={flip}
+      lit={num(st.lit, 0.7)} sosok={num(st.sosok, 0)} wM={num(st.wM, 1.1)} hM={num(st.hM, 1.5)} />;
+    case 'cermin-besar': return <CerminBesar x={x} y={y} s={s} flip={flip}
+      pantulan={num(st.pantulan, 0)} retak={num(st.retak, 0)} />;
+    case 'lemari': return <Lemari x={x} y={y} s={s} flip={flip}
+      buka={num(st.buka, 0)} lit={num(st.lit, 0.4)} />;
+    case 'payung': return <Payung x={x} y={y} frame={frame} s={s} flip={flip}
+      buka={num(st.buka, 1)} hujan={bool(st.hujan, false)} />;
+    case 'karcis': return <Karcis x={x} y={y} s={s} flip={flip}
+      text={typeof st.text === 'string' ? st.text : 'MANGGARAI'}
+      sub={typeof st.sub === 'string' ? st.sub : '23.57'}
+      stempel={bool(st.stempel, false)} rot={p.rot ?? num(st.rot, -6)} />;
+    case 'keris': return <Keris x={x} y={y} frame={frame} s={s} flip={flip}
+      kilau={num(st.kilau, 0.5)} rot={p.rot ?? num(st.rot, 0)} />;
+    case 'topeng': return <Topeng x={x} y={y} s={s} flip={flip}
+      variant={str(st.variant, 'seram')} rot={p.rot ?? num(st.rot, 0)} />;
+    case 'boneka': return <Boneka x={x} y={y} s={s} flip={flip}
+      miring={num(st.miring, 0)} mata={str(st.mata, 'kancing')} />;
+    case 'telepon-kabel': return <TeleponKabel x={x} y={y} frame={frame} s={s} flip={flip}
+      dering={bool(st.dering, false)} gagangNaik={num(st.gagangNaik, 0)} />;
+    case 'kendi': return <Kendi x={x} y={y} s={s} flip={flip} retak={num(st.retak, 0)} />;
+    case 'sapu-lidi': return <SapuLidi x={x} y={y} s={s} flip={flip} rot={p.rot ?? num(st.rot, 12)} />;
+    case 'cangkul': return <Cangkul x={x} y={y} s={s} flip={flip} rot={p.rot ?? num(st.rot, 18)} />;
+    case 'pilar-foreground': return <PilarForeground x={x} y={y} s={s} flip={flip}
+      hM={num(st.hM, 4.2)} blur={num(st.blur, 0)} />;
+    case 'daun-pisang-foreground': return <DaunPisangForeground x={x} y={y} frame={frame} s={s} flip={flip}
+      blur={num(st.blur, 3)} n={num(st.n, 4)} />;
+    case 'tiang-listrik': return <TiangListrik x={x} y={y} s={s} flip={flip}
+      hM={num(st.hM, 7)} kabelM={num(st.kabelM, 5)} />;
+    case 'semak-foreground': return <SemakForeground x={x} y={y} frame={frame} s={s} flip={flip}
+      wM={num(st.wM, 2.4)} blur={num(st.blur, 2)} />;
     default: return null;
   }
 };
@@ -179,8 +303,12 @@ export const charTravel = (c: EpisodeCharacter, progress: number) => {
   const p = Math.max(0, Math.min(1, progress));
   const eased = p * p * (3 - 2 * p) * 0.35 + p * 0.65; // mostly constant, soft ends
   if (c.spec && CHARACTER_SPECS[c.spec]) {
-    // rig berspek: fase langkah dari jarak tempuh meter (telapak menapak)
-    const walking = isSpecWalking(c);
+    // rig berspek: fase langkah dari jarak tempuh meter (telapak menapak);
+    // xEnd juga menggerakkan specAction lokomosi (lari/jinjit/dll).
+    const locomotion = ['jalan', 'lari', 'jinjit', 'menyeret-kaki',
+      'terkejut-mundur', 'merangkak', 'naik-tangga', 'melayang']
+      .includes(c.specAction ?? '');
+    const walking = isSpecWalking(c) || locomotion;
     if (!walking || c.xEnd === undefined || c.xEnd === c.x)
       return {x: c.x, walkPhase: walking ? progress * 20 : 0, walking};
     const dist = (c.xEnd - c.x) * eased;
@@ -212,19 +340,27 @@ export const EpisodeFromJson: React.FC<{episode: EpisodeJson}> = ({episode}) => 
         const local = frame - from;
         if (local < 0 || local >= dur) return null;
         const chars = scene.characters ?? [];
-        const travels = chars.map((c) => charTravel(c, dur ? local / dur : 0));
+        const prog = dur ? local / dur : 0;
+        const travels = chars.map((c) => charTravel(c, prog));
         const charXs = travels.map((t) => t.x);
+        const charYs = chars.map((c) => lerpN(c.y ?? THEME.groundY, c.yEnd, prog));
+        const charScales = chars.map((c) => lerpN(c.cameraScale ?? 1, c.cameraScaleEnd, prog));
         return (
           <Background key={i} id={scene.background} frame={frame}
-            camera={scene.camera ?? 'push-in'} progress={dur ? local / dur : 0}
+            camera={scene.camera ?? 'push-in'} progress={prog}
             options={scene.bgOptions} cameraOptions={scene.cameraOptions}>
             {(scene.props ?? []).filter((p) => !p.attach)
-              .map((p, j) => <Prop key={`p${j}`} p={p} frame={frame} chars={chars} charXs={charXs} travels={travels} />)}
-            {(scene.threats ?? []).map((th, j) => (
-              <ShadowFigure key={`t${j}`} x={th.x} y={th.y ?? THEME.groundY} frame={frame}
-                s={th.scale ?? 1} flip={th.flip} opacity={th.opacity ?? 0.72}
+              .map((p, j) => <Prop key={`p${j}`} p={p} frame={frame} chars={chars} charXs={charXs} travels={travels} progress={prog} charYs={charYs} charScales={charScales} />)}
+            {(scene.threats ?? []).map((th, j) => {
+              const tp = moveProg(prog, th.moveFrom ?? 0, th.moveTo ?? 1, th.ease ?? 'inout');
+              return (
+              <ShadowFigure key={`t${j}`} x={lerpN(th.x, th.xEnd, tp)}
+                y={lerpN(th.y ?? THEME.groundY, th.yEnd, tp)} frame={frame}
+                s={lerpN(th.scale ?? 1, th.scaleEnd, tp)} flip={th.flip}
+                opacity={lerpN(th.opacity ?? 0.72, th.opacityEnd, tp)}
                 hover={th.hover ?? 26} eyes={th.eyes} longHair={th.longHair ?? true} />
-            ))}
+              );
+            })}
             {chars.map((c, j) => c.shadow && c.shadow !== 'normal' ? (
               <CharacterShadow key={`s${j}`} x={charXs[j]} groundY={c.y ?? THEME.groundY}
                 h={charHeight(c)} flip={c.flip} mode={c.shadow} frame={frame} />
@@ -236,11 +372,19 @@ export const EpisodeFromJson: React.FC<{episode: EpisodeJson}> = ({episode}) => 
                 // arah jalan x->xEnd menentukan hadap.
                 return (
                   <SpecFigure key={`c${j}`} spec={CHARACTER_SPECS[c.spec]}
-                    x={charXs[j]} groundY={c.y ?? THEME.groundY}
-                    cameraScale={c.cameraScale ?? 1}
+                    x={charXs[j]} groundY={charYs[j]}
+                    cameraScale={charScales[j]}
                     flip={c.flip ?? (c.xEnd !== undefined && c.xEnd < c.x)}
                     pose={isSpecWalking(c) && specPoseOf(c) === 'bawa' ? 'jalan' : specPoseOf(c)}
-                    walkPhase={travels[j].walkPhase} frame={frame} />
+                    walkPhase={travels[j].walkPhase} frame={frame}
+                    action={c.specAction as never}
+                    actionProgress={c.actionProgressFrom !== undefined || c.actionProgressTo !== undefined
+                      ? lerpN(c.actionProgressFrom ?? 0, c.actionProgressTo ?? 1, prog)
+                      : c.actionProgress ?? prog}
+                    amplitude={c.amplitude}
+                    actionFrom={c.actionFrom as never}
+                    actionBlend={c.actionBlend === undefined && c.actionBlendEnd === undefined
+                      ? undefined : lerpN(c.actionBlend ?? 0, c.actionBlendEnd, prog)} />
                 );
               }
               const pose = poseOf(c);
@@ -257,7 +401,7 @@ export const EpisodeFromJson: React.FC<{episode: EpisodeJson}> = ({episode}) => 
               );
             })}
             {(scene.props ?? []).filter((p) => p.attach)
-              .map((p, j) => <Prop key={`a${j}`} p={p} frame={frame} chars={chars} charXs={charXs} travels={travels} />)}
+              .map((p, j) => <Prop key={`a${j}`} p={p} frame={frame} chars={chars} charXs={charXs} travels={travels} progress={prog} charYs={charYs} charScales={charScales} />)}
           </Background>
         );
       })}
