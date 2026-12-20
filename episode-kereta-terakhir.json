@@ -555,7 +555,7 @@
    "characters": [
     {
      "spec": "laras",
-     "x": 500,
+     "x": 340,
      "y": 1620,
      "cameraScale": 1.12,
      "pose": "berdiri",
@@ -616,9 +616,9 @@
     },
     {
      "id": "karcis",
-     "x": 540,
-     "y": 1240,
-     "s": 1.7,
+     "x": 730,
+     "y": 1180,
+     "s": 1.55,
      "state": {
       "text": "LARAS",
       "sub": "PERON 3"
