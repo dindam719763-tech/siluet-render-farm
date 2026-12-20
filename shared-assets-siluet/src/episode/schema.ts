@@ -20,7 +20,8 @@ export type PropId = 'oil-lamp' | 'lantern' | 'basket' | 'bucket' | 'motor' | 'h
   | 'kamera-analog' | 'kilat' | 'rol-film' | 'foto-cetak' | 'safelight' | 'tali-foto'
   | 'baskom' | 'lilin' | 'babi' | 'jejak-lumpur' | 'obor' | 'bundel-kain'
   | 'nisan' | 'gundukan' | 'kamboja' | 'pohon-besar' | 'keranjang-bunga'
-  | 'pagar-makam' | 'kabut-tanah' | 'sosok-ancaman';
+  | 'pagar-makam' | 'kabut-tanah' | 'sosok-ancaman'
+  | 'kereta-gerbong' | 'pintu-gerbong' | 'rel-kereta' | 'sinyal-kereta' | 'kanopi-stasiun' | 'papan-stasiun' | 'jam-stasiun' | 'loket-stasiun' | 'bangku-peron' | 'peron' | 'tiang-lampu-peron' | 'mobil' | 'becak' | 'perahu' | 'sepeda' | 'rumah-kampung' | 'sekolah' | 'masjid' | 'pos-ronda' | 'gerbang-kampung' | 'jembatan' | 'beringin' | 'sawah' | 'sungai' | 'kebun-teh' | 'pantai' | 'dapur' | 'loteng' | 'tangga' | 'jendela-terali' | 'cermin-besar' | 'lemari' | 'payung' | 'karcis' | 'keris' | 'topeng' | 'boneka' | 'telepon-kabel' | 'kendi' | 'sapu-lidi' | 'cangkul' | 'pilar-foreground' | 'daun-pisang-foreground' | 'tiang-listrik' | 'semak-foreground';
 export const PROP_IDS: PropId[] = ['oil-lamp', 'lantern', 'basket', 'bucket', 'motor',
   'helmet', 'phone', 'money', 'fence', 'gate', 'tree', 'house', 'well', 'warung', 'street-lamp',
   'kelir', 'wayang', 'blencong', 'kotak-wayang', 'tiang-pendapa', 'tikar',
@@ -30,7 +31,8 @@ export const PROP_IDS: PropId[] = ['oil-lamp', 'lantern', 'basket', 'bucket', 'm
   'kamera-analog', 'kilat', 'rol-film', 'foto-cetak', 'safelight', 'tali-foto',
   'baskom', 'lilin', 'babi', 'jejak-lumpur', 'obor', 'bundel-kain',
   'nisan', 'gundukan', 'kamboja', 'pohon-besar', 'keranjang-bunga',
-  'pagar-makam', 'kabut-tanah', 'sosok-ancaman'];
+  'pagar-makam', 'kabut-tanah', 'sosok-ancaman',
+  'kereta-gerbong', 'pintu-gerbong', 'rel-kereta', 'sinyal-kereta', 'kanopi-stasiun', 'papan-stasiun', 'jam-stasiun', 'loket-stasiun', 'bangku-peron', 'peron', 'tiang-lampu-peron', 'mobil', 'becak', 'perahu', 'sepeda', 'rumah-kampung', 'sekolah', 'masjid', 'pos-ronda', 'gerbang-kampung', 'jembatan', 'beringin', 'sawah', 'sungai', 'kebun-teh', 'pantai', 'dapur', 'loteng', 'tangga', 'jendela-terali', 'cermin-besar', 'lemari', 'payung', 'karcis', 'keris', 'topeng', 'boneka', 'telepon-kabel', 'kendi', 'sapu-lidi', 'cangkul', 'pilar-foreground', 'daun-pisang-foreground', 'tiang-listrik', 'semak-foreground'];
 
 export type CharacterAction = 'diam' | 'jalan' | 'menunjuk' | 'memanggil'
   | 'melindungi-api' | 'memegang' | 'membawa' | 'menggendong' | 'menarik';
@@ -61,6 +63,20 @@ export interface EpisodeCharacter {
   handMode?: 'grip' | 'open' | 'free' | 'point' | 'protect';
   blanket?: boolean;
   walk?: boolean; armNear?: ArmMode; armFar?: ArmMode; headTilt?: number; look?: number;
+  /** library action rig berspek (SPEC_ACTIONS): gerakan parameterized.
+      actionProgress 0..1 dihitung renderer dari progres scene bila kosong;
+      actionFrom+actionBlend = transisi halus antar-action. */
+  specAction?: string; actionProgress?: number; amplitude?: number;
+  actionFrom?: string; actionBlend?: number;
+  /** GERAK TERINTERPOLASI 2026-12-20 (kritik Paduka: adegan tanpa action):
+      yEnd/cameraScaleEnd = nilai akhir scene; actionBlendEnd = blend akhir
+      (blend bergerak actionBlend->actionBlendEnd selama scene);
+      actionProgressFrom/To = rentang progres action selama scene
+      (mis. 0->1 action satu-kali, atau 0.3->0.8 mulai di tengah).
+      xEnd berlaku juga untuk specAction lokomosi (jalan/lari/jinjit/
+      menyeret-kaki/terkejut-mundur/merangkak/naik-tangga/melayang). */
+  yEnd?: number; cameraScaleEnd?: number; actionBlendEnd?: number;
+  actionProgressFrom?: number; actionProgressTo?: number;
   lean?: number;
 }
 export interface EpisodeProp {
@@ -72,10 +88,25 @@ export interface EpisodeProp {
       posisi x/y diabaikan, anchor dihitung dari pose karakter. */
   attach?: 'tangan-dekat' | 'tangan-jauh' | 'dua-tangan';
   attachTo?: number;
+  /** GERAK PROP TERINTERPOLASI 2026-12-20: prop benar-benar berpindah/
+      membesar/berubah state selama scene (kereta mendekat & mengerem,
+      pintu geser membuka, lampu menjauh). xEnd/yEnd/sEnd/rotEnd = nilai
+      akhir; stateEnd = state numerik akhir (diinterpolasi per kunci);
+      moveFrom/moveTo = jendela progres scene 0..1 tempat gerak terjadi
+      (default 0..1); ease = profil kecepatan gerak. Tanpa field ini prop
+      diam persis seperti sebelumnya (backward compatible). */
+  xEnd?: number; yEnd?: number; sEnd?: number; rotEnd?: number;
+  stateEnd?: Record<string, number>;
+  moveFrom?: number; moveTo?: number;
+  ease?: 'linear' | 'in' | 'out' | 'inout';
 }
 export interface EpisodeThreat {
   x: number; y?: number; scale?: number; flip?: boolean;
   opacity?: number; hover?: number; eyes?: boolean; longHair?: boolean;
+  /** gerak terinterpolasi sosok (penumpang turun/naik, sosok mendekat) */
+  xEnd?: number; yEnd?: number; scaleEnd?: number; opacityEnd?: number;
+  moveFrom?: number; moveTo?: number;
+  ease?: 'linear' | 'in' | 'out' | 'inout';
 }
 export interface EpisodeScene {
   background: BackgroundId; camera?: CameraMode; durationSec: number;
@@ -329,6 +360,18 @@ export const validateEpisode = (ep: unknown): string[] => {
         errs.push(`scene ${i} prop ${j}: attachTo harus index karakter yang ada`);
       if (p.state && Object.values(p.state).some((v) => !['number', 'string', 'boolean'].includes(typeof v)))
         errs.push(`scene ${i} prop ${j}: state hanya number|string|boolean`);
+      for (const k of ['xEnd', 'yEnd', 'sEnd', 'rotEnd'] as const)
+        if (p[k] !== undefined && typeof p[k] !== 'number')
+          errs.push(`scene ${i} prop ${j}: ${k} wajib angka`);
+      if (p.stateEnd && Object.values(p.stateEnd).some((v) => typeof v !== 'number'))
+        errs.push(`scene ${i} prop ${j}: stateEnd hanya angka (yang diinterpolasi)`);
+      for (const k of ['moveFrom', 'moveTo'] as const)
+        if (p[k] !== undefined && !(p[k]! >= 0 && p[k]! <= 1))
+          errs.push(`scene ${i} prop ${j}: ${k} di luar 0-1`);
+      if (p.moveFrom !== undefined && p.moveTo !== undefined && p.moveTo <= p.moveFrom)
+        errs.push(`scene ${i} prop ${j}: moveTo harus > moveFrom`);
+      if (p.ease && !['linear', 'in', 'out', 'inout'].includes(p.ease))
+        errs.push(`scene ${i} prop ${j}: ease tidak dikenal "${p.ease}"`);
     });
     (s.threats ?? []).forEach((th, j) => {
       if (typeof th.x !== 'number') errs.push(`scene ${i} ancaman ${j}: x wajib angka`);

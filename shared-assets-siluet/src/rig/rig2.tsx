@@ -37,14 +37,280 @@ const POSE_ANGLES: Record<Exclude<SpecPose, 'jalan'>, PoseAngles> = {
   'pegang-dua': {leanDeg: 4, nearUpper: 52, nearFore: 66, farUpper: 38, farFore: 58, nearHand: 'grip', farHand: 'grip', headTiltDeg: 3},
 };
 
+
+/* ===== LIBRARY ACTION 2026-12-20 (perintah Paduka "library action juga") =====
+   Pose+gerakan parameterized di rig berspek: pivot/panjang tetap, kaki
+   manusia, cloth ikut lutut. progress 0..1 = awal->akhir action satu kali;
+   phase = fase siklus (radian, dari jarak tempuh untuk jalan/lari);
+   amplitude = pengali besar gerakan. Transisi: actionFrom+actionBlend. */
+export type SpecAction =
+  | 'jalan' | 'lari' | 'berhenti-mendadak' | 'duduk' | 'berdiri-dari-duduk'
+  | 'jongkok' | 'menoleh-kiri' | 'menoleh-kanan' | 'menoleh-belakang'
+  | 'mendongak' | 'menunduk' | 'meraih' | 'menggenggam' | 'melepas'
+  | 'menunjuk' | 'melambai' | 'berdoa' | 'membungkuk-hormat' | 'jatuh'
+  | 'merangkak' | 'naik-tangga' | 'membuka-pintu' | 'menutup-pintu'
+  | 'menggendong' | 'mengendarai-motor' | 'mengayuh-sepeda' | 'mendayung-perahu'
+  | 'memotret' | 'menelepon' | 'menangis' | 'terkejut-mundur' | 'jinjit'
+  | 'menyeret-kaki' | 'sosok-diam-menatap' | 'melayang'
+  | 'merayap-dinding' | 'merayap-langit-langit';
+export const SPEC_ACTIONS: SpecAction[] = [
+  'jalan', 'lari', 'berhenti-mendadak', 'duduk', 'berdiri-dari-duduk',
+  'jongkok', 'menoleh-kiri', 'menoleh-kanan', 'menoleh-belakang',
+  'mendongak', 'menunduk', 'meraih', 'menggenggam', 'melepas',
+  'menunjuk', 'melambai', 'berdoa', 'membungkuk-hormat', 'jatuh',
+  'merangkak', 'naik-tangga', 'membuka-pintu', 'menutup-pintu',
+  'menggendong', 'mengendarai-motor', 'mengayuh-sepeda', 'mendayung-perahu',
+  'memotret', 'menelepon', 'menangis', 'terkejut-mundur', 'jinjit',
+  'menyeret-kaki', 'sosok-diam-menatap', 'melayang',
+  'merayap-dinding', 'merayap-langit-langit'];
+export interface ActionState {
+  action: SpecAction;
+  /** 0..1 progres action satu kali (jatuh, buka pintu, berdiri, dll) */
+  progress?: number;
+  /** fase siklus radian; jalan/lari dari walkPhaseFromDistance */
+  phase?: number;
+  /** pengali amplitudo gerakan (default 1) */
+  amplitude?: number;
+}
+interface ActionResolved {
+  angles: Partial<PoseAngles>;
+  hipDy: number; hipDx: number;
+  nearAnkle?: V; farAnkle?: V; nearRoll: number; farRoll: number;
+  rootRot: number; rootDy: number; headScaleX: number;
+  walkStrideScale: number; walkLiftScale: number; armSwing: number;
+}
+const actBase = (): ActionResolved => ({
+  angles: {}, hipDy: 0, hipDx: 0, nearRoll: 0, farRoll: 0,
+  rootRot: 0, rootDy: 0, headScaleX: 1, walkStrideScale: 0, walkLiftScale: 1, armSwing: 0,
+});
+
+const resolveAction = (spec: CharacterSpec, st: ActionState, frame: number): ActionResolved => {
+  const r = actBase();
+  const p = clamp01(st.progress ?? 1);
+  const e = easeIO(p);
+  const ph = st.phase ?? 0;
+  const amp = st.amplitude ?? 1;
+  const t = frame / 30;
+  const A = r.angles;
+  const ank = spec.ankleM;
+  switch (st.action) {
+    case 'jalan':
+      r.walkStrideScale = 1; r.armSwing = 26 * amp; A.leanDeg = 4; break;
+    case 'lari':
+      r.walkStrideScale = 1.65 * amp; r.walkLiftScale = 2.1; r.armSwing = 44 * amp;
+      A.leanDeg = 13; A.nearFore = 62; A.farFore = 62; A.headTiltDeg = -4;
+      r.hipDy = 0.03 + 0.035 * Math.abs(Math.sin(ph)); break;
+    case 'berhenti-mendadak': {
+      const k = Math.sin(Math.min(1, p * 1.15) * Math.PI * 0.5);
+      A.leanDeg = -13 * k * amp; A.nearUpper = 58 * k; A.nearFore = 66 * k;
+      A.farUpper = -52 * k; A.farFore = -44 * k;
+      A.nearHand = 'open'; A.farHand = 'open'; A.headTiltDeg = 7 * k;
+      r.hipDy = -0.07 * k; r.hipDx = -0.06 * k;
+      r.nearAnkle = {x: 0.3, y: ank}; r.farAnkle = {x: -0.24, y: ank};
+      r.nearRoll = -8 * k; break;
+    }
+    case 'duduk':
+      r.hipDy = -0.38; A.leanDeg = 6;
+      A.nearUpper = 34; A.nearFore = 48; A.farUpper = 26; A.farFore = 44;
+      A.nearHand = 'free'; A.farHand = 'free';
+      r.nearAnkle = {x: 0.34, y: ank}; r.farAnkle = {x: 0.26, y: ank}; break;
+    case 'berdiri-dari-duduk': {
+      const d = resolveAction(spec, {action: 'duduk'}, frame);
+      r.hipDy = d.hipDy * (1 - e); A.leanDeg = lerp(26, 0, e);
+      A.nearUpper = lerp(48, 17, e); A.nearFore = lerp(30, 22, e);
+      A.farUpper = lerp(40, -7, e); A.farFore = lerp(26, -2, e);
+      r.hipDx = lerp(0.1, 0, e) * Math.sin(Math.PI * Math.min(1, p * 1.2));
+      r.nearAnkle = {x: lerp(0.34, 0.07, e), y: ank};
+      r.farAnkle = {x: lerp(0.26, -0.09, e), y: ank}; break;
+    }
+    case 'jongkok':
+      r.hipDy = -0.52 * amp; A.leanDeg = 24;
+      A.nearUpper = 52; A.nearFore = 38; A.farUpper = 44; A.farFore = 32;
+      A.headTiltDeg = -8;
+      r.nearAnkle = {x: 0.16, y: ank}; r.farAnkle = {x: -0.14, y: ank};
+      r.nearRoll = 10; r.farRoll = 10; break;
+    case 'menoleh-kiri':
+      A.headTiltDeg = 4 * e; r.headScaleX = lerp(1, 0.45, e); A.leanDeg = -3 * e; break;
+    case 'menoleh-kanan':
+      A.headTiltDeg = -4 * e; r.headScaleX = lerp(1, 1.12, e); A.leanDeg = 4 * e;
+      A.nearUpper = 30 * e; break;
+    case 'menoleh-belakang':
+      A.headTiltDeg = 6 * e; r.headScaleX = lerp(1, -0.88, e); A.leanDeg = -6 * e;
+      A.nearUpper = -26 * e; A.farUpper = 22 * e; break;
+    case 'mendongak':
+      A.headTiltDeg = -26 * e * amp; A.leanDeg = -5 * e;
+      A.nearUpper = 24 * e; A.farUpper = 16 * e; break;
+    case 'menunduk':
+      A.headTiltDeg = 30 * e * amp; A.leanDeg = 12 * e;
+      A.nearUpper = 8; A.farUpper = -4; break;
+    case 'meraih':
+      A.leanDeg = 10 * e; A.nearUpper = lerp(17, 96, e); A.nearFore = lerp(22, 102, e);
+      A.nearHand = p > 0.82 ? 'grip' : 'open'; A.headTiltDeg = -6 * e;
+      r.hipDx = 0.07 * e; r.nearAnkle = {x: 0.2, y: ank}; r.farAnkle = {x: -0.16, y: ank}; break;
+    case 'menggenggam':
+      A.nearUpper = 56; A.nearFore = 72; A.nearHand = p > 0.45 ? 'grip' : 'open';
+      A.farUpper = 40; A.farFore = 60; A.farHand = p > 0.45 ? 'grip' : 'open';
+      A.leanDeg = 6; A.headTiltDeg = 8; break;
+    case 'melepas':
+      A.nearUpper = lerp(56, 20, e); A.nearFore = lerp(72, 26, e);
+      A.nearHand = p < 0.4 ? 'grip' : 'open';
+      A.farUpper = lerp(40, -6, e); A.farFore = lerp(60, -2, e);
+      A.farHand = p < 0.4 ? 'grip' : 'open'; A.headTiltDeg = lerp(8, 0, e); break;
+    case 'menunjuk':
+      Object.assign(A, POSE_ANGLES['menunjuk']);
+      r.nearAnkle = {x: 0.13, y: ank}; r.farAnkle = {x: -0.15, y: ank}; break;
+    case 'melambai': {
+      const w = Math.sin(ph || t * 7) * 26 * amp;
+      A.nearUpper = 148; A.nearFore = 158 + w; A.nearHand = 'open';
+      A.headTiltDeg = -5; A.leanDeg = -3; break;
+    }
+    case 'berdoa':
+      A.nearUpper = 30; A.nearFore = 126; A.farUpper = 22; A.farFore = 120;
+      A.nearHand = 'open'; A.farHand = 'open';
+      A.headTiltDeg = 16 * e; A.leanDeg = 7 * e; break;
+    case 'membungkuk-hormat':
+      A.leanDeg = 42 * e * amp; A.headTiltDeg = 18 * e;
+      A.nearUpper = 6; A.nearFore = 10; A.farUpper = -2; A.farFore = 2;
+      r.hipDx = -0.09 * e; break;
+    case 'jatuh': {
+      const k = Math.pow(e, 1.6);
+      r.rootRot = -82 * k; r.rootDy = 0.02 * k;
+      A.nearUpper = lerp(17, 118, Math.sin(Math.PI * Math.min(1, p * 1.3)));
+      A.farUpper = lerp(-7, -64, k); A.nearFore = 96; A.farFore = -40;
+      A.nearHand = 'open'; A.farHand = 'open'; A.headTiltDeg = -14 * k;
+      r.nearAnkle = {x: lerp(0.07, 0.24, k), y: ank};
+      r.farAnkle = {x: lerp(-0.09, -0.2, k), y: ank}; break;
+    }
+    case 'merangkak': {
+      const c = Math.sin(ph || t * 4.4);
+      r.rootRot = -68; r.rootDy = 0.34;
+      A.leanDeg = 8; A.headTiltDeg = -22;
+      A.nearUpper = 62 + c * 34 * amp; A.nearFore = 58 + c * 30 * amp;
+      A.farUpper = 62 - c * 34 * amp; A.farFore = 58 - c * 30 * amp;
+      A.nearHand = 'open'; A.farHand = 'open';
+      r.hipDy = -0.06 + Math.abs(c) * 0.03;
+      r.nearAnkle = {x: -0.34 + c * 0.16, y: ank + Math.max(0, c) * 0.07};
+      r.farAnkle = {x: -0.34 - c * 0.16, y: ank + Math.max(0, -c) * 0.07}; break;
+    }
+    case 'naik-tangga': {
+      const c = Math.sin(ph);
+      r.walkStrideScale = 0.72; r.walkLiftScale = 2.4; r.armSwing = 18 * amp;
+      A.leanDeg = 11; A.headTiltDeg = 6;
+      r.hipDy = 0.05 + 0.045 * Math.abs(c); break;
+    }
+    case 'membuka-pintu':
+    case 'menutup-pintu': {
+      const open = st.action === 'membuka-pintu' ? e : 1 - e;
+      A.nearUpper = lerp(72, 34, open); A.nearFore = lerp(78, 30, open);
+      A.nearHand = 'grip'; A.leanDeg = lerp(4, 9, open);
+      A.headTiltDeg = lerp(0, -7, open); r.hipDx = lerp(0, 0.1, open);
+      r.nearAnkle = {x: lerp(0.1, 0.26, open), y: ank};
+      r.farAnkle = {x: -0.14, y: ank}; break;
+    }
+    case 'menggendong':
+      A.nearUpper = 46; A.nearFore = 96; A.farUpper = 38; A.farFore = 92;
+      A.nearHand = 'grip'; A.farHand = 'grip';
+      A.leanDeg = -4 + Math.sin(t * 1.9) * 2.2 * amp; A.headTiltDeg = 12;
+      r.hipDy = Math.sin(t * 1.9) * 0.012; break;
+    case 'mengendarai-motor':
+      r.hipDy = -0.3; A.leanDeg = 12;
+      A.nearUpper = 58; A.nearFore = 66; A.farUpper = 50; A.farFore = 60;
+      A.nearHand = 'grip'; A.farHand = 'grip'; A.headTiltDeg = -4;
+      r.nearAnkle = {x: 0.3, y: ank + 0.16}; r.farAnkle = {x: 0.22, y: ank + 0.16};
+      r.nearRoll = -6; r.farRoll = -6; break;
+    case 'mengayuh-sepeda': {
+      r.hipDy = -0.26; A.leanDeg = 18;
+      A.nearUpper = 62; A.nearFore = 70; A.farUpper = 54; A.farFore = 64;
+      A.nearHand = 'grip'; A.farHand = 'grip';
+      const c = ph || t * 5.2;
+      r.nearAnkle = {x: 0.18 + Math.cos(c) * 0.17, y: ank + 0.2 + Math.sin(c) * 0.17};
+      r.farAnkle = {x: 0.18 - Math.cos(c) * 0.17, y: ank + 0.2 - Math.sin(c) * 0.17};
+      r.nearRoll = Math.cos(c) * 12; r.farRoll = -Math.cos(c) * 12; break;
+    }
+    case 'mendayung-perahu': {
+      const c = Math.sin(ph || t * 2.6);
+      r.hipDy = -0.34; A.leanDeg = 8 + c * 13 * amp;
+      A.nearUpper = 66 + c * 26; A.nearFore = 74 + c * 22;
+      A.farUpper = 58 + c * 26; A.farFore = 68 + c * 22;
+      A.nearHand = 'grip'; A.farHand = 'grip'; A.headTiltDeg = 4;
+      r.nearAnkle = {x: 0.42, y: ank + 0.05}; r.farAnkle = {x: 0.34, y: ank + 0.05}; break;
+    }
+    case 'memotret':
+      A.nearUpper = 58; A.nearFore = 148; A.farUpper = 50; A.farFore = 142;
+      A.nearHand = 'grip'; A.farHand = 'grip';
+      A.headTiltDeg = -3; A.leanDeg = 3;
+      r.nearAnkle = {x: 0.16, y: ank}; r.farAnkle = {x: -0.16, y: ank}; break;
+    case 'menelepon':
+      A.nearUpper = 24; A.nearFore = 164; A.nearHand = 'grip';
+      A.headTiltDeg = 9; A.leanDeg = 3 + Math.sin(t * 1.4) * 1.6;
+      A.farUpper = -8; A.farFore = -2; break;
+    case 'menangis': {
+      const shake = Math.sin(t * 13) * 2.4 * amp;
+      A.nearUpper = 44; A.nearFore = 152; A.farUpper = 36; A.farFore = 146;
+      A.nearHand = 'open'; A.farHand = 'open';
+      A.headTiltDeg = 26 + shake; A.leanDeg = 14;
+      r.hipDy = -0.03 + Math.abs(Math.sin(t * 6.5)) * 0.014; break;
+    }
+    case 'terkejut-mundur': {
+      const k = Math.sin(Math.min(1, p * 1.25) * Math.PI * 0.5);
+      A.leanDeg = -16 * k; A.nearUpper = 96 * k; A.nearFore = 118 * k;
+      A.farUpper = 84 * k; A.farFore = 108 * k;
+      A.nearHand = 'open'; A.farHand = 'open'; A.headTiltDeg = -12 * k;
+      r.hipDx = -0.16 * k; r.hipDy = -0.05 * k;
+      r.nearAnkle = {x: lerp(0.07, -0.05, k), y: ank};
+      r.farAnkle = {x: lerp(-0.09, -0.38, k), y: ank}; break;
+    }
+    case 'jinjit':
+      r.walkStrideScale = 0.55; r.walkLiftScale = 0.55; r.armSwing = 34 * amp;
+      A.leanDeg = 7; A.nearUpper = 38; A.farUpper = -34;
+      r.hipDy = 0.075; break;
+    case 'menyeret-kaki':
+      r.walkStrideScale = 0.62; r.walkLiftScale = 0.3; r.armSwing = 10;
+      A.leanDeg = 9; A.headTiltDeg = 14; r.hipDy = -0.035; break;
+    case 'sosok-diam-menatap':
+      A.nearUpper = 4; A.nearFore = 6; A.farUpper = -3; A.farFore = 0;
+      A.nearHand = 'free'; A.farHand = 'free';
+      A.headTiltDeg = -6 + Math.sin(t * 0.5) * 1.6; A.leanDeg = 1;
+      r.nearAnkle = {x: 0.05, y: ank}; r.farAnkle = {x: -0.06, y: ank}; break;
+    case 'melayang': {
+      r.rootDy = 0.34 * amp + Math.sin(t * 1.25) * 0.05;
+      A.nearUpper = 26 + Math.sin(t * 1.25) * 7; A.nearFore = 34;
+      A.farUpper = -18 - Math.sin(t * 1.25) * 7; A.farFore = -10;
+      A.headTiltDeg = 10; A.leanDeg = 3;
+      r.nearAnkle = {x: 0.1, y: ank + 0.06 + Math.sin(t * 1.7) * 0.03};
+      r.farAnkle = {x: -0.12, y: ank + 0.1 + Math.cos(t * 1.5) * 0.03};
+      r.nearRoll = 26; r.farRoll = 30; break;
+    }
+    case 'merayap-dinding': {
+      const c = Math.sin(ph || t * 3.4);
+      r.rootRot = 16; r.rootDy = 0.85;
+      A.nearUpper = 132 + c * 36 * amp; A.nearFore = 126 + c * 30 * amp;
+      A.farUpper = 132 - c * 36 * amp; A.farFore = 126 - c * 30 * amp;
+      A.nearHand = 'open'; A.farHand = 'open'; A.headTiltDeg = -18;
+      r.nearAnkle = {x: -0.3 + c * 0.18, y: ank + 0.12};
+      r.farAnkle = {x: -0.3 - c * 0.18, y: ank + 0.12}; break;
+    }
+    case 'merayap-langit-langit': {
+      const c = Math.sin(ph || t * 3.1);
+      r.rootRot = 178; r.rootDy = 1.62;
+      A.nearUpper = 128 + c * 38 * amp; A.nearFore = 120 + c * 32 * amp;
+      A.farUpper = 128 - c * 38 * amp; A.farFore = 120 - c * 32 * amp;
+      A.nearHand = 'open'; A.farHand = 'open'; A.headTiltDeg = 22;
+      r.nearAnkle = {x: -0.32 + c * 0.2, y: ank + 0.14};
+      r.farAnkle = {x: -0.32 - c * 0.2, y: ank + 0.14}; break;
+    }
+  }
+  return r;
+};
+
 /* Target kaki jalan meter: stance menapak mundur relatif badan (telapak
    tidak meluncur), swing terangkat. Fase dari jarak tempuh. */
 export const walkPhaseFromDistance = (distM: number, strideM = 0.62) =>
   (distM / strideM) * Math.PI; // satu langkah penuh (2 kaki) = 2 stride
 
-const footTargetM = (phase: number, leg: 0 | 1, strideM: number) => {
+const footTargetM = (phase: number, leg: 0 | 1, strideM: number, liftScale = 1) => {
   const s = (((phase / (2 * Math.PI) + leg * 0.5) % 1) + 1) % 1;
-  const lift = 0.09, stanceR = 0.58;
+  const lift = 0.09 * liftScale, stanceR = 0.58;
   let fx: number, fy = 0, roll = 0;
   if (s < stanceR) {
     const q = s / stanceR;
@@ -67,27 +333,31 @@ export interface Skeleton {
   nearHip: V; farHip: V; nearKnee: V; farKnee: V; nearAnkle: V; farAnkle: V;
   nearRoll: number; farRoll: number;
   angles: PoseAngles;
+  rootRot: number; rootDy: number; headScaleX: number;
 }
 
 export const computeSkeleton = (
   spec: CharacterSpec, pose: SpecPose, walkPhase = 0, frame = 0,
+  action?: ActionState,
 ): Skeleton => {
+  const act = action ? resolveAction(spec, action, frame) : null;
   const t = frame / 30;
   const hipY0 = spec.ankleM + spec.shinM + spec.thighM;
-  const walking = pose === 'jalan';
+  const walking = pose === 'jalan' || (act !== null && act.walkStrideScale > 0);
   const bob = walking ? 0.018 * (0.5 + 0.5 * Math.cos(2 * walkPhase)) : Math.sin(t * 1.7) * 0.004;
-  const hip: V = {x: walking ? 0.02 * Math.sin(walkPhase) : 0, y: hipY0 - 0.02 + bob};
+  const hip: V = {x: (walking ? 0.02 * Math.sin(walkPhase) : 0) + (act?.hipDx ?? 0), y: hipY0 - 0.02 + bob + (act?.hipDy ?? 0)};
   let angles: PoseAngles;
   if (walking) {
-    const sw = 26 * Math.sin(walkPhase);
+    const sw = (act && act.armSwing > 0 ? act.armSwing : 26) * Math.sin(walkPhase);
     angles = {
       leanDeg: 4, nearUpper: -sw, nearFore: -sw + 12,
       farUpper: sw, farFore: sw + 12,
       nearHand: 'free', farHand: 'free', headTiltDeg: 0,
     };
   } else {
-    angles = POSE_ANGLES[pose];
+    angles = {...POSE_ANGLES[pose]};
   }
+  if (act) angles = {...angles, ...act.angles};
   const lean = (spec.postureLeanDeg + angles.leanDeg) * D;
   const torsoLen = spec.heightM - spec.headHeightM - spec.neckM - hipY0 + 0.02;
   const shoulder: V = add(hip, {x: Math.sin(lean) * torsoLen, y: Math.cos(lean) * torsoLen});
@@ -102,9 +372,10 @@ export const computeSkeleton = (
   const farHip: V = add(hip, {x: -0.045, y: -0.01});
   let nearAnkle: V, farAnkle: V, nearRoll = 0, farRoll = 0;
   if (walking) {
-    const stride = 0.62 * (spec.heightM / 1.6);
-    const fn = footTargetM(walkPhase, 0, stride);
-    const ff = footTargetM(walkPhase, 1, stride);
+    const stride = 0.62 * (spec.heightM / 1.6) * (act && act.walkStrideScale > 0 ? act.walkStrideScale : 1);
+    const liftS = act ? act.walkLiftScale : 1;
+    const fn = footTargetM(walkPhase, 0, stride, liftS);
+    const ff = footTargetM(walkPhase, 1, stride, liftS);
     nearAnkle = {x: fn.x, y: spec.ankleM + fn.y};
     farAnkle = {x: ff.x, y: spec.ankleM + ff.y};
     nearRoll = fn.roll; farRoll = ff.roll;
@@ -113,6 +384,9 @@ export const computeSkeleton = (
   } else {
     nearAnkle = {x: 0.07, y: spec.ankleM}; farAnkle = {x: -0.09, y: spec.ankleM};
   }
+  if (act?.nearAnkle) { nearAnkle = act.nearAnkle; nearRoll = act.nearRoll; }
+  if (act?.farAnkle) { farAnkle = act.farAnkle; farRoll = act.farRoll; }
+  if (action?.action === 'jinjit') { nearRoll = 34; farRoll = 34; }
   // IK lutut ke depan satuan METER (ik() rig lama satuan px, clamp-nya
   // merusak skala meter — jangan dipakai di sini)
   const kneeOf = (hp: V, an: V): V => {
@@ -129,6 +403,37 @@ export const computeSkeleton = (
     hip, shoulder, neckTop, nearSh, farSh, nearElb, nearHandPt, farElb, farHandPt,
     nearHip, farHip, nearKnee: kneeOf(nearHip, nearAnkle), farKnee: kneeOf(farHip, farAnkle),
     nearAnkle, farAnkle, nearRoll, farRoll, angles,
+    rootRot: act?.rootRot ?? 0, rootDy: act?.rootDy ?? 0,
+    headScaleX: act?.headScaleX ?? 1,
+  };
+};
+
+/** Blend dua skeleton (transisi antar-action/pose halus, t 0..1). */
+export const blendSkeleton = (a: Skeleton, b: Skeleton, t: number): Skeleton => {
+  const k = easeIO(clamp01(t));
+  const lv = (u: V, v: V): V => ({x: lerp(u.x, v.x, k), y: lerp(u.y, v.y, k)});
+  const la = (x: number, y: number) => lerp(x, y, k);
+  return {
+    hip: lv(a.hip, b.hip), shoulder: lv(a.shoulder, b.shoulder), neckTop: lv(a.neckTop, b.neckTop),
+    nearSh: lv(a.nearSh, b.nearSh), farSh: lv(a.farSh, b.farSh),
+    nearElb: lv(a.nearElb, b.nearElb), nearHandPt: lv(a.nearHandPt, b.nearHandPt),
+    farElb: lv(a.farElb, b.farElb), farHandPt: lv(a.farHandPt, b.farHandPt),
+    nearHip: lv(a.nearHip, b.nearHip), farHip: lv(a.farHip, b.farHip),
+    nearKnee: lv(a.nearKnee, b.nearKnee), farKnee: lv(a.farKnee, b.farKnee),
+    nearAnkle: lv(a.nearAnkle, b.nearAnkle), farAnkle: lv(a.farAnkle, b.farAnkle),
+    nearRoll: la(a.nearRoll, b.nearRoll), farRoll: la(a.farRoll, b.farRoll),
+    angles: {
+      leanDeg: la(a.angles.leanDeg, b.angles.leanDeg),
+      nearUpper: la(a.angles.nearUpper, b.angles.nearUpper),
+      nearFore: la(a.angles.nearFore, b.angles.nearFore),
+      farUpper: la(a.angles.farUpper, b.angles.farUpper),
+      farFore: la(a.angles.farFore, b.angles.farFore),
+      nearHand: k < 0.5 ? a.angles.nearHand : b.angles.nearHand,
+      farHand: k < 0.5 ? a.angles.farHand : b.angles.farHand,
+      headTiltDeg: la(a.angles.headTiltDeg, b.angles.headTiltDeg),
+    },
+    rootRot: la(a.rootRot, b.rootRot), rootDy: la(a.rootDy, b.rootDy),
+    headScaleX: la(a.headScaleX, b.headScaleX),
   };
 };
 
@@ -229,11 +534,29 @@ export const SpecFigure: React.FC<{
   pose?: SpecPose;
   walkPhase?: number;
   frame?: number;
+  /** library action: gerakan parameterized (lihat SPEC_ACTIONS) */
+  action?: SpecAction;
+  actionProgress?: number;
+  actionPhase?: number;
+  amplitude?: number;
+  /** transisi halus: action asal + blend 0..1 menuju action */
+  actionFrom?: SpecAction;
+  actionBlend?: number;
   debug?: boolean;
   debugHideCloth?: boolean;
-}> = ({spec, x, groundY, cameraScale = 1, flip, pose = 'berdiri', walkPhase = 0, frame = 0, debug, debugHideCloth}) => {
+}> = ({spec, x, groundY, cameraScale = 1, flip, pose = 'berdiri', walkPhase = 0, frame = 0,
+  action, actionProgress, actionPhase, amplitude, actionFrom, actionBlend, debug, debugHideCloth}) => {
   const s = PX_PER_M * cameraScale;
-  const sk = computeSkeleton(spec, pose, walkPhase, frame);
+  const actState: ActionState | undefined = action
+    ? {action, progress: actionProgress, phase: actionPhase ?? walkPhase, amplitude}
+    : undefined;
+  const skBase = computeSkeleton(spec, pose, walkPhase, frame, actState);
+  const sk = actionFrom && actionBlend !== undefined && actionBlend < 1
+    ? blendSkeleton(
+        computeSkeleton(spec, pose, walkPhase, frame,
+          {action: actionFrom, progress: 1, phase: actionPhase ?? walkPhase, amplitude}),
+        skBase, actionBlend)
+    : skBase;
   const c = debug
     ? {torso: '#1e88e5', upper: '#43a047', fore: '#fdd835', thigh: '#d81b60', shin: '#00acc1', cloth: '#fb8c00', neck: '#eeeeee'}
     : {torso: INK, upper: INK, fore: INK, thigh: INK, shin: INK, cloth: INK, neck: INK};
@@ -269,7 +592,7 @@ export const SpecFigure: React.FC<{
   const thighW = spec.id === 'pak-darma' ? 0.135 : 0.115;
   const shinW = spec.id === 'pak-darma' ? 0.095 : 0.082;
   return (
-    <g transform={`translate(${x} ${groundY}) scale(${flip ? -s : s} ${-s})`}>
+    <g transform={`translate(${x} ${groundY - sk.rootDy * s}) rotate(${flip ? sk.rootRot : -sk.rootRot}) scale(${flip ? -s : s} ${-s})`}>
       {!debug && <ellipse cx={0.02} cy={0.012} rx={0.30} ry={0.035} fill="rgba(0,0,0,0.45)" />}
       {/* kaki jauh + dekat (paha di bawah kain, betis terbaca) */}
       <LimbM pts={[sk.farHip, sk.farKnee]} w={thighW} color={c.thigh} far />
@@ -311,8 +634,14 @@ export const SpecFigure: React.FC<{
         const topU = spec.id === 'laras' ? 1.06 : 1.10;
         const totalU = spec.id === 'laras' ? 1.06 : 1.34;
         const hs = spec.headHeightM / totalU;
+        // kepala ikut leher (duduk/jongkok/bungkuk tidak lepas); saat berdiri
+        // mahkota tepat di heightM.
+        const hipY0 = spec.ankleM + spec.shinM + spec.thighM;
+        const torsoLen = spec.heightM - spec.headHeightM - spec.neckM - hipY0 + 0.02;
+        const neckStandY = hipY0 - 0.02 + torsoLen + spec.neckM;
+        const headY = sk.neckTop.y + (spec.heightM - topU * hs - neckStandY);
         return (
-          <g transform={`translate(${sk.neckTop.x} ${spec.heightM - topU * hs}) rotate(${-sk.angles.headTiltDeg}) scale(${hs})`}>
+          <g transform={`translate(${sk.neckTop.x} ${headY}) rotate(${-sk.angles.headTiltDeg}) scale(${hs * sk.headScaleX} ${hs})`}>
             <HeadSpec spec={spec} debug={debug} />
           </g>
         );
@@ -330,9 +659,9 @@ export const SpecFigure: React.FC<{
 export const specHandWorld = (
   spec: CharacterSpec, pose: SpecPose, which: 'near' | 'far' | 'both',
   o: {x: number; groundY: number; cameraScale?: number; flip?: boolean;
-    walkPhase?: number; frame?: number},
+    walkPhase?: number; frame?: number; action?: ActionState},
 ): {x: number; y: number} => {
-  const sk = computeSkeleton(spec, pose, o.walkPhase ?? 0, o.frame ?? 0);
+  const sk = computeSkeleton(spec, pose, o.walkPhase ?? 0, o.frame ?? 0, o.action);
   const p = which === 'far' ? sk.farHandPt
     : which === 'both'
       ? {x: (sk.nearHandPt.x + sk.farHandPt.x) / 2, y: (sk.nearHandPt.y + sk.farHandPt.y) / 2}

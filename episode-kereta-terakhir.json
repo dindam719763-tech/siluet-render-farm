@@ -1,3603 +1,633 @@
 {
  "title": "JANGAN NAIK KERETA TERAKHIR",
- "region": "Stasiun Manggarai",
+ "region": "Peron Tiga",
  "handle": "@siluetmalamstories",
  "hook": "Jangan naik kereta terakhir itu",
  "audio": "mix.wav",
  "scenes": [
   {
-   "background": "gang-kampung",
-   "camera": "kamera-masuk",
+   "background": "kebun-pohon",
+   "camera": "push-in",
    "cameraOptions": {
-    "fromScale": 0.72,
-    "toScale": 1.32,
-    "focusX": 58,
+    "focusX": 50,
     "focusY": 66
    },
    "bgOptions": {
-    "lit": 0.35,
     "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan"
-    },
-    "gang": {
-     "lebar": "sempit",
-     "jemuran": false,
-     "etalaseFoto": false
-    },
+    "pohonUtama": "tanpa",
     "vegetasi": "tanpa",
-    "papanNama": "PERON 3",
-    "papanNamaPosisi": "kanan",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.72
-    }
+    "pagar": "tanpa",
+    "lit": 0
    },
    "characters": [
     {
      "spec": "laras",
-     "x": 700,
-     "y": 1635,
-     "pose": "pegang-dua",
-     "flip": true,
-     "cameraScale": 1.55
-    }
-   ],
-   "props": [
-    {
-     "id": "street-lamp",
-     "x": 870,
-     "s": 0.92
-    },
-    {
-     "id": "street-lamp",
-     "x": 650,
-     "s": 0.72
-    },
-    {
-     "id": "street-lamp",
-     "x": 460,
-     "s": 0.56
-    },
-    {
-     "id": "street-lamp",
-     "x": 300,
-     "s": 0.44
-    },
-    {
-     "id": "street-lamp",
-     "x": 175,
-     "s": 0.34
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 420,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 250,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 130,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 45,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "lantern",
-     "x": 300,
-     "y": 1305,
-     "s": 0.5
-    },
-    {
-     "id": "lantern",
-     "x": 385,
-     "y": 1338,
-     "s": 0.38
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1098,
-     "y": 1690,
-     "s": 1.9
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.65,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 2.616
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "tracking",
-   "cameraOptions": {
-    "fromScale": 1.32,
-    "toScale": 1.18,
-    "focusX": 46,
-    "focusY": 64,
-    "trackX": -159
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "kanan",
-     "gamelan": false,
-     "tiang": 2
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "kiri",
-    "layout": {
-     "geserX": 120,
-     "skala": 0.9
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 180,
-     "y": 1505,
+     "x": 280,
+     "y": 1620,
+     "cameraScale": 1.12,
      "pose": "jalan",
-     "action": "jalan",
-     "xEnd": 560,
-     "cameraScale": 0.95
+     "specAction": "jalan",
+     "xEnd": 500
     }
    ],
    "props": [
     {
-     "id": "tiang-pendapa",
-     "x": 660,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 830,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 950,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1035,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "street-lamp",
-     "x": 210,
-     "s": 0.92
-    },
-    {
-     "id": "street-lamp",
-     "x": 430,
-     "s": 0.72
-    },
-    {
-     "id": "street-lamp",
-     "x": 620,
-     "s": 0.56
-    },
-    {
-     "id": "street-lamp",
-     "x": 780,
-     "s": 0.44
-    },
-    {
-     "id": "street-lamp",
-     "x": 905,
-     "s": 0.34
-    },
-    {
-     "id": "meja-kursi",
-     "x": 150,
-     "y": 1705,
-     "s": 1.35,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 585,
-     "y": 1572,
-     "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 845,
-     "y": 1506,
+     "id": "rel-kereta",
+     "x": 540,
+     "y": 1610,
      "s": 0.62,
      "state": {
-      "variant": "meja-kursi"
+      "wM": 7.4
      }
     },
     {
-     "id": "tikar",
+     "id": "peron",
      "x": 540,
-     "y": 1478,
-     "s": 0.32,
+     "y": 1660,
+     "s": 0.72,
      "state": {
-      "w": 1500
+      "wM": 7.4,
+      "basah": 0.4
      }
     },
     {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
+     "id": "bangku-peron",
+     "x": 830,
+     "y": 1620,
+     "s": 0.62,
      "state": {
-      "w": 2100
+      "wM": 1.9
      }
     },
     {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
+     "id": "tiang-lampu-peron",
+     "x": 170,
+     "y": 1610,
+     "s": 0.58,
      "state": {
-      "w": 3000
+      "lit": 1,
+      "kedip": false
      }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
     },
     {
      "id": "tas",
      "x": 0,
-     "s": 0.95,
+     "s": 0.85,
      "attach": "tangan-jauh",
      "attachTo": 0
     }
    ],
-   "durationSec": 6.345
+   "threats": [],
+   "durationSec": 16.546
   },
   {
-   "background": "pendapa-kelir",
-   "camera": "kamera-masuk",
+   "background": "kebun-pohon",
+   "camera": "push-in",
    "cameraOptions": {
-    "fromScale": 1.18,
-    "toScale": 1.32,
-    "focusX": 38,
-    "focusY": 58,
-    "rackFocus": true
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "kiri",
-     "gamelan": false,
-     "tiang": 2
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "kanan",
-    "layout": {
-     "geserX": -140,
-     "skala": 0.88
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 790,
-     "y": 1495,
-     "pose": "berdiri",
-     "flip": true,
-     "cameraScale": 0.72
-    }
-   ],
-   "props": [
-    {
-     "id": "street-lamp",
-     "x": 870,
-     "s": 0.92
-    },
-    {
-     "id": "street-lamp",
-     "x": 650,
-     "s": 0.72
-    },
-    {
-     "id": "street-lamp",
-     "x": 460,
-     "s": 0.56
-    },
-    {
-     "id": "street-lamp",
-     "x": 300,
-     "s": 0.44
-    },
-    {
-     "id": "street-lamp",
-     "x": 175,
-     "s": 0.34
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "jam-dinding",
-     "x": 330,
-     "y": 860,
-     "s": 2.3,
-     "state": {
-      "hour": 23,
-      "minute": 57
-     }
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": -18,
-     "y": 1690,
-     "s": 1.6
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.036
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "kamera-masuk",
-   "cameraOptions": {
-    "fromScale": 0.68,
-    "toScale": 1.32,
-    "focusX": 42,
+    "focusX": 50,
     "focusY": 66
    },
    "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
     "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "tengah",
-     "gamelan": false,
-     "tiang": 4
-    },
+    "pohonUtama": "tanpa",
     "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "tengah",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.98
-    }
+    "pagar": "tanpa",
+    "lit": 0
    },
    "characters": [
     {
      "spec": "laras",
-     "x": 735,
-     "y": 1518,
+     "x": 660,
+     "y": 1620,
+     "cameraScale": 1.12,
      "pose": "berdiri",
-     "flip": true,
-     "cameraScale": 0.85
+     "specAction": "menoleh-kiri",
+     "flip": true
     },
     {
      "spec": "pak-darma",
-     "x": 330,
-     "y": 1638,
-     "pose": "bawa",
-     "cameraScale": 1.5
-    }
-   ],
-   "props": [
-    {
-     "id": "tiang-pendapa",
-     "x": 660,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 830,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 950,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1035,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "meja-kursi",
      "x": 150,
-     "y": 1705,
-     "s": 1.35,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 585,
-     "y": 1572,
-     "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 845,
-     "y": 1506,
-     "s": 0.62,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "jam-dinding",
-     "x": 560,
-     "y": 760,
-     "s": 1.15,
-     "state": {
-      "hour": 23,
-      "minute": 57
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    },
-    {
-     "id": "lantern",
-     "x": 0,
-     "s": 1.1,
-     "attach": "tangan-dekat",
-     "attachTo": 1
-    }
-   ],
-   "durationSec": 3.753
-  },
-  {
-   "background": "gang-kampung",
-   "camera": "kamera-masuk",
-   "cameraOptions": {
-    "fromScale": 0.68,
-    "toScale": 1.32,
-    "focusX": 60,
-    "focusY": 60,
-    "rackFocus": true
-   },
-   "bgOptions": {
-    "lit": 0.22,
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan"
-    },
-    "gang": {
-     "lebar": "sempit",
-     "jemuran": false,
-     "etalaseFoto": false
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "PERON 3",
-    "papanNamaPosisi": "kanan",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.72
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 265,
-     "y": 1625,
-     "pose": "berdiri",
-     "cameraScale": 1.35
-    }
-   ],
-   "props": [
-    {
-     "id": "tiang-pendapa",
-     "x": 660,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 830,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 950,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1035,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "lantern",
-     "x": 560,
-     "y": 1150,
-     "s": 1.65
-    },
-    {
-     "id": "lantern",
-     "x": 770,
-     "y": 1215,
-     "s": 1.35
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1330,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.4
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.261
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "kamera-keluar",
-   "cameraOptions": {
-    "fromScale": 1.32,
-    "toScale": 0.68,
-    "focusX": 44,
-    "focusY": 66
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "kanan",
-     "gamelan": false,
-     "tiang": 2
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "kiri",
-    "layout": {
-     "geserX": 100,
-     "skala": 0.9
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 520,
-     "y": 1545,
-     "pose": "berdiri",
-     "cameraScale": 0.95
-    },
-    {
-     "spec": "pak-darma",
-     "x": 235,
-     "y": 1645,
-     "pose": "menunjuk",
-     "cameraScale": 1.6
-    }
-   ],
-   "props": [
-    {
-     "id": "dinding-gang",
-     "x": 560,
-     "y": 1562,
-     "s": 0.66,
-     "state": {
-      "w": 1900,
-      "laundry": false
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 972,
-     "s": 0.6,
-     "state": {
-      "w": 2200
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1338,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1486,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "pintu",
-     "x": 300,
-     "y": 1588,
-     "s": 1.06,
-     "state": {
-      "open": 0,
-      "light": 0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 545,
-     "y": 1488,
-     "s": 0.72,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 745,
-     "y": 1466,
-     "s": 0.6,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 905,
-     "y": 1450,
-     "s": 0.5,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 1025,
-     "y": 1438,
-     "s": 0.42,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "fence",
-     "x": 60,
-     "s": 0.34,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1536,
-     "s": 0.45,
-     "state": {
-      "w": 2900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1602,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1636,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1582,
-     "s": 0.62,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1548,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.15
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1445,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.75
-     }
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1098,
-     "y": 1690,
-     "s": 1.7
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    },
-    {
-     "id": "lantern",
-     "x": 0,
-     "s": 1.0,
-     "attach": "tangan-jauh",
-     "attachTo": 1
-    }
-   ],
-   "durationSec": 3.479
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "kamera-masuk",
-   "cameraOptions": {
-    "fromScale": 0.68,
-    "toScale": 1.32,
-    "focusX": 40,
-    "focusY": 64
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "kanan",
-     "gamelan": false,
-     "tiang": 2
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "tengah",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.98
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 470,
-     "y": 1575,
-     "pose": "berdiri",
-     "flip": true,
-     "cameraScale": 1.05
-    }
-   ],
-   "props": [
-    {
-     "id": "dinding-gang",
-     "x": 560,
-     "y": 1562,
-     "s": 0.66,
-     "state": {
-      "w": 1900,
-      "laundry": false
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 972,
-     "s": 0.6,
-     "state": {
-      "w": 2200
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1338,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1486,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "pintu",
-     "x": 300,
-     "y": 1588,
-     "s": 1.06,
-     "state": {
-      "open": 0.92,
-      "light": 1
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 545,
-     "y": 1488,
-     "s": 0.72,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 745,
-     "y": 1466,
-     "s": 0.6,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 905,
-     "y": 1450,
-     "s": 0.5,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 1025,
-     "y": 1438,
-     "s": 0.42,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "fence",
-     "x": 60,
-     "s": 0.34,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1536,
-     "s": 0.45,
-     "state": {
-      "w": 2900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1602,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1636,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1582,
-     "s": 0.62,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1548,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.15
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1445,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.75
-     }
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1098,
-     "y": 1690,
-     "s": 1.85
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.462
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "tracking",
-   "cameraOptions": {
-    "fromScale": 1.32,
-    "toScale": 1.18,
-    "focusX": 42,
-    "focusY": 64,
-    "foreground": "bingkai-pintu",
-    "trackX": 86
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "kiri",
-     "gamelan": false,
-     "tiang": 2
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "tengah",
-    "layout": {
-     "geserX": -80,
-     "skala": 0.98
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 520,
-     "y": 1585,
+     "y": 1620,
+     "cameraScale": 1.12,
      "pose": "jalan",
-     "action": "jalan",
-     "flip": true,
-     "xEnd": 315,
-     "cameraScale": 1.15
+     "specAction": "jalan",
+     "xEnd": 400
     }
    ],
    "props": [
     {
-     "id": "dinding-gang",
-     "x": 560,
-     "y": 1562,
-     "s": 0.66,
+     "id": "rel-kereta",
+     "x": 540,
+     "y": 1610,
+     "s": 0.62,
      "state": {
-      "w": 1900,
-      "laundry": false
+      "wM": 7.4
      }
     },
     {
-     "id": "tikar",
-     "x": 560,
-     "y": 972,
-     "s": 0.6,
-     "state": {
-      "w": 2200
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1338,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1486,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "pintu",
-     "x": 300,
-     "y": 1588,
-     "s": 1.06,
-     "state": {
-      "open": 0.92,
-      "light": 1
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 545,
-     "y": 1488,
+     "id": "peron",
+     "x": 540,
+     "y": 1660,
      "s": 0.72,
      "state": {
-      "lit": 0.9,
-      "figure": 0.85
+      "wM": 7.4,
+      "basah": 0.4
      }
     },
     {
-     "id": "jendela",
-     "x": 745,
-     "y": 1466,
-     "s": 0.6,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 905,
-     "y": 1450,
-     "s": 0.5,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 1025,
-     "y": 1438,
-     "s": 0.42,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "fence",
-     "x": 60,
-     "s": 0.34,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1536,
-     "s": 0.45,
-     "state": {
-      "w": 2900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1602,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1636,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1582,
+     "id": "bangku-peron",
+     "x": 830,
+     "y": 1620,
      "s": 0.62,
      "state": {
-      "w": 2100
+      "wM": 1.9
      }
     },
     {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1548,
-     "s": 1.0,
+     "id": "tiang-lampu-peron",
+     "x": 170,
+     "y": 1610,
+     "s": 0.58,
      "state": {
-      "w": 1300,
-      "density": 1.15
+      "lit": 1,
+      "kedip": false
      }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1445,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.75
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 150,
-     "y": 1705,
-     "s": 1.35,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 585,
-     "y": 1572,
-     "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 845,
-     "y": 1506,
-     "s": 0.62,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
     },
     {
      "id": "tas",
      "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 6.556
-  },
-  {
-   "background": "interior-kamar",
-   "camera": "kamera-masuk",
-   "cameraOptions": {
-    "fromScale": 1.18,
-    "toScale": 1.68,
-    "focusX": 62,
-    "focusY": 66
-   },
-   "bgOptions": {
-    "lit": 0.7,
-    "waktu": "malam",
-    "arsitektur": {
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "interior": {
-     "ranjang": false,
-     "meja": false,
-     "foto": "tanpa",
-     "jam": false,
-     "sesaji": false,
-     "pintu": "tanpa",
-     "jendela": "tanpa",
-     "tirai": false,
-     "lampu": "tanpa",
-     "taliFoto": false
-    },
-    "papanNama": "TUJUAN: MANGGARAI",
-    "papanNamaPosisi": "tengah"
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 430,
-     "y": 1615,
-     "pose": "berdiri",
-     "cameraScale": 1.3
-    }
-   ],
-   "props": [
-    {
-     "id": "jendela",
-     "x": 185,
-     "y": 1490,
-     "s": 0.78,
-     "state": {
-      "lit": 0.35,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 480,
-     "y": 1462,
-     "s": 0.64,
-     "state": {
-      "lit": 0.35,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 730,
-     "y": 1442,
-     "s": 0.52,
-     "state": {
-      "lit": 0.35,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 925,
-     "y": 1428,
-     "s": 0.42,
-     "state": {
-      "lit": 0.35,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 190,
-     "y": 800,
-     "s": 0.95,
-     "state": {
-      "variant": "gantung",
-      "level": 0.9
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 460,
-     "y": 822,
-     "s": 0.8,
-     "state": {
-      "variant": "gantung",
-      "level": 0.8
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 700,
-     "y": 840,
-     "s": 0.66,
-     "state": {
-      "variant": "gantung",
-      "level": 0.65
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 900,
-     "y": 854,
-     "s": 0.54,
-     "state": {
-      "variant": "gantung",
-      "level": 0.5
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 300,
-     "y": 1568,
      "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 760,
-     "y": 1528,
-     "s": 0.66,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 985,
-     "y": 1745,
-     "s": 1.5,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 58,
-     "y": 1010,
-     "s": 1.25,
-     "state": {
-      "open": 0.25
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 1035,
-     "y": 1010,
-     "s": 1.05,
-     "state": {
-      "open": 0.35
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1598,
-     "s": 0.5,
-     "state": {
-      "w": 2400
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1672,
-     "s": 0.75,
-     "state": {
-      "w": 3200
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1498,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "pintu",
-     "x": 905,
-     "y": 1605,
-     "s": 1.05,
-     "state": {
-      "open": 0.14,
-      "light": 0.85
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.34
-  },
-  {
-   "background": "interior-kamar",
-   "camera": "kamera-keluar",
-   "cameraOptions": {
-    "fromScale": 1.68,
-    "toScale": 1.02,
-    "focusX": 58,
-    "focusY": 62
-   },
-   "bgOptions": {
-    "lit": 0.85,
-    "waktu": "malam",
-    "arsitektur": {
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "interior": {
-     "ranjang": false,
-     "meja": false,
-     "foto": "tanpa",
-     "jam": false,
-     "sesaji": false,
-     "pintu": "tanpa",
-     "jendela": "tanpa",
-     "tirai": false,
-     "lampu": "tanpa",
-     "taliFoto": false
-    },
-    "papanNama": "SEMUA NAMA: TERAKHIR",
-    "papanNamaPosisi": "tengah"
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 430,
-     "y": 1585,
-     "pose": "pegang-dua",
-     "cameraScale": 1.1
-    }
-   ],
-   "props": [
-    {
-     "id": "sosok-ancaman",
-     "x": 815,
-     "y": 1505,
-     "s": 0.5,
-     "state": {
-      "opacity": 0.88,
-      "hover": 0,
-      "eyes": false,
-      "longHair": false
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 185,
-     "y": 1490,
-     "s": 0.78,
-     "state": {
-      "lit": 0.45,
-      "figure": 0.6
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 480,
-     "y": 1462,
-     "s": 0.64,
-     "state": {
-      "lit": 0.45,
-      "figure": 0.6
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 730,
-     "y": 1442,
-     "s": 0.52,
-     "state": {
-      "lit": 0.45,
-      "figure": 0.6
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 925,
-     "y": 1428,
-     "s": 0.42,
-     "state": {
-      "lit": 0.45,
-      "figure": 0.6
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 190,
-     "y": 800,
-     "s": 0.95,
-     "state": {
-      "variant": "gantung",
-      "level": 1
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 460,
-     "y": 822,
-     "s": 0.8,
-     "state": {
-      "variant": "gantung",
-      "level": 0.85
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 700,
-     "y": 840,
-     "s": 0.66,
-     "state": {
-      "variant": "gantung",
-      "level": 0.7
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 900,
-     "y": 854,
-     "s": 0.54,
-     "state": {
-      "variant": "gantung",
-      "level": 0.55
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 300,
-     "y": 1568,
-     "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 760,
-     "y": 1528,
-     "s": 0.66,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 985,
-     "y": 1745,
-     "s": 1.5,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 58,
-     "y": 1010,
-     "s": 1.25,
-     "state": {
-      "open": 0.25
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 1035,
-     "y": 1010,
-     "s": 1.05,
-     "state": {
-      "open": 0.35
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1598,
-     "s": 0.5,
-     "state": {
-      "w": 2400
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1672,
-     "s": 0.75,
-     "state": {
-      "w": 3200
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1498,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "surat",
-     "x": 770,
-     "y": 1060,
-     "s": 1.8,
-     "rot": 2
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.55,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.145
-  },
-  {
-   "background": "interior-kamar",
-   "camera": "kamera-keluar",
-   "cameraOptions": {
-    "fromScale": 1.68,
-    "toScale": 1.02,
-    "focusX": 44,
-    "focusY": 64,
-    "foreground": "bingkai-jendela"
-   },
-   "bgOptions": {
-    "lit": 0.75,
-    "waktu": "malam",
-    "arsitektur": {
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "interior": {
-     "ranjang": false,
-     "meja": false,
-     "foto": "tanpa",
-     "jam": false,
-     "sesaji": false,
-     "pintu": "tanpa",
-     "jendela": "tanpa",
-     "tirai": false,
-     "lampu": "tanpa",
-     "taliFoto": false
-    },
-    "papanNama": "TUJUAN: MANGGARAI",
-    "papanNamaPosisi": "tengah"
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 565,
-     "y": 1595,
-     "pose": "berdiri",
-     "flip": true,
-     "cameraScale": 1.15
-    }
-   ],
-   "props": [
-    {
-     "id": "sosok-ancaman",
-     "x": 855,
-     "y": 1498,
-     "s": 0.48,
-     "state": {
-      "opacity": 0.88,
-      "hover": 0,
-      "eyes": false,
-      "longHair": false
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 185,
-     "y": 1490,
-     "s": 0.78,
-     "state": {
-      "lit": 0.3,
-      "figure": 0.55
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 480,
-     "y": 1462,
-     "s": 0.64,
-     "state": {
-      "lit": 0.3,
-      "figure": 0.55
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 730,
-     "y": 1442,
-     "s": 0.52,
-     "state": {
-      "lit": 0.3,
-      "figure": 0.55
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 925,
-     "y": 1428,
-     "s": 0.42,
-     "state": {
-      "lit": 0.3,
-      "figure": 0.55
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 190,
-     "y": 800,
-     "s": 0.95,
-     "state": {
-      "variant": "gantung",
-      "level": 1
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 460,
-     "y": 822,
-     "s": 0.8,
-     "state": {
-      "variant": "gantung",
-      "level": 0.85
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 700,
-     "y": 840,
-     "s": 0.66,
-     "state": {
-      "variant": "gantung",
-      "level": 0.7
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 900,
-     "y": 854,
-     "s": 0.54,
-     "state": {
-      "variant": "gantung",
-      "level": 0.55
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 300,
-     "y": 1568,
-     "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 760,
-     "y": 1528,
-     "s": 0.66,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 985,
-     "y": 1745,
-     "s": 1.5,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 58,
-     "y": 1010,
-     "s": 1.25,
-     "state": {
-      "open": 0.25
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 1035,
-     "y": 1010,
-     "s": 1.05,
-     "state": {
-      "open": 0.35
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1598,
-     "s": 0.5,
-     "state": {
-      "w": 2400
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1672,
-     "s": 0.75,
-     "state": {
-      "w": 3200
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1498,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "street-lamp",
-     "x": 150,
-     "s": 0.85
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.539
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "kamera-masuk",
-   "cameraOptions": {
-    "fromScale": 1.02,
-    "toScale": 1.32,
-    "focusX": 58,
-    "focusY": 66
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "kanan",
-     "gamelan": false,
-     "tiang": 2
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "tengah",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.98
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 345,
-     "y": 1595,
-     "pose": "pegang-dua",
-     "cameraScale": 1.2
-    },
-    {
-     "spec": "pak-darma",
-     "x": 700,
-     "y": 1630,
-     "pose": "menunjuk",
-     "flip": true,
-     "cameraScale": 1.45
-    }
-   ],
-   "props": [
-    {
-     "id": "dinding-gang",
-     "x": 560,
-     "y": 1562,
-     "s": 0.66,
-     "state": {
-      "w": 1900,
-      "laundry": false
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 972,
-     "s": 0.6,
-     "state": {
-      "w": 2200
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1338,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1486,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "pintu",
-     "x": 300,
-     "y": 1588,
-     "s": 1.06,
-     "state": {
-      "open": 0.92,
-      "light": 1
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 545,
-     "y": 1488,
-     "s": 0.72,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 745,
-     "y": 1466,
-     "s": 0.6,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 905,
-     "y": 1450,
-     "s": 0.5,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 1025,
-     "y": 1438,
-     "s": 0.42,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "fence",
-     "x": 60,
-     "s": 0.34,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1536,
-     "s": 0.45,
-     "state": {
-      "w": 2900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1602,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1636,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1582,
-     "s": 0.62,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1548,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.15
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1445,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.75
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.6,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
      "attach": "tangan-jauh",
      "attachTo": 0
     },
     {
      "id": "lantern",
      "x": 0,
-     "s": 1.05,
-     "attach": "tangan-jauh",
+     "s": 0.95,
+     "attach": "tangan-dekat",
      "attachTo": 1
     }
    ],
-   "durationSec": 4.441
+   "threats": [],
+   "durationSec": 9.364
   },
   {
-   "background": "interior-kamar",
-   "camera": "kamera-masuk",
+   "background": "kebun-pohon",
+   "camera": "push-in",
    "cameraOptions": {
-    "fromScale": 1.32,
-    "toScale": 1.68,
-    "focusX": 64,
+    "focusX": 50,
     "focusY": 66
    },
    "bgOptions": {
-    "lit": 0.7,
     "waktu": "malam",
-    "arsitektur": {
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "interior": {
-     "ranjang": false,
-     "meja": false,
-     "foto": "tanpa",
-     "jam": false,
-     "sesaji": false,
-     "pintu": "tanpa",
-     "jendela": "tanpa",
-     "tirai": false,
-     "lampu": "tanpa",
-     "taliFoto": false
-    },
-    "papanNama": "LARAS",
-    "papanNamaPosisi": "tengah"
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
    },
    "characters": [
     {
      "spec": "laras",
-     "x": 395,
-     "y": 1588,
+     "x": 430,
+     "y": 1620,
+     "cameraScale": 1.12,
      "pose": "berdiri",
-     "cameraScale": 1.12
+     "specAction": "jinjit"
+    },
+    {
+     "spec": "pak-darma",
+     "x": 300,
+     "y": 1620,
+     "cameraScale": 1.12,
+     "pose": "menunjuk",
+     "specAction": "menunjuk"
     }
    ],
    "props": [
     {
-     "id": "sosok-ancaman",
-     "x": 215,
-     "y": 1512,
-     "s": 0.52,
-     "state": {
-      "opacity": 0.88,
-      "hover": 0,
-      "eyes": false,
-      "longHair": false
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 185,
-     "y": 1490,
-     "s": 0.78,
-     "state": {
-      "lit": 0.4,
-      "figure": 0.5
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 480,
-     "y": 1462,
-     "s": 0.64,
-     "state": {
-      "lit": 0.4,
-      "figure": 0.5
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 730,
-     "y": 1442,
-     "s": 0.52,
-     "state": {
-      "lit": 0.4,
-      "figure": 0.5
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 925,
-     "y": 1428,
-     "s": 0.42,
-     "state": {
-      "lit": 0.4,
-      "figure": 0.5
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 190,
-     "y": 800,
-     "s": 0.95,
-     "state": {
-      "variant": "gantung",
-      "level": 0.85
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 460,
-     "y": 822,
-     "s": 0.8,
-     "state": {
-      "variant": "gantung",
-      "level": 0.75
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 700,
-     "y": 840,
-     "s": 0.66,
-     "state": {
-      "variant": "gantung",
-      "level": 0.6
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 900,
-     "y": 854,
-     "s": 0.54,
-     "state": {
-      "variant": "gantung",
-      "level": 0.45
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 300,
-     "y": 1568,
-     "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 760,
-     "y": 1528,
-     "s": 0.66,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 58,
-     "y": 1010,
-     "s": 1.25,
-     "state": {
-      "open": 0.25
-     }
-    },
-    {
-     "id": "tirai",
-     "x": 1035,
-     "y": 1010,
-     "s": 1.05,
-     "state": {
-      "open": 0.35
-     }
-    },
-    {
-     "id": "tikar",
+     "id": "rel-kereta",
      "x": 540,
-     "y": 1598,
-     "s": 0.5,
+     "y": 1610,
+     "s": 0.62,
      "state": {
-      "w": 2400
+      "wM": 7.4
      }
     },
     {
-     "id": "tikar",
+     "id": "peron",
      "x": 540,
-     "y": 1672,
-     "s": 0.75,
+     "y": 1660,
+     "s": 0.72,
      "state": {
-      "w": 3200
+      "wM": 7.4,
+      "basah": 0.4
      }
     },
     {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1498,
-     "s": 1.0,
+     "id": "tiang-lampu-peron",
+     "x": 170,
+     "y": 1610,
+     "s": 0.58,
      "state": {
-      "w": 1300,
-      "density": 0.8
+      "lit": 1,
+      "kedip": false
      }
     },
     {
-     "id": "meja-kursi",
-     "x": 765,
-     "y": 1635,
-     "s": 1.3,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "surat",
+     "id": "tas",
      "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
+     "s": 0.85,
+     "attach": "tangan-jauh",
      "attachTo": 0
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    },
+    {
+     "id": "kereta-gerbong",
+     "x": 1500,
+     "y": 1610,
+     "s": 0.34,
+     "state": {
+      "lengthM": 6.4,
+      "doorOpen": 0.0,
+      "lit": 0.95,
+      "passenger": false,
+      "moving": 1,
+      "headlamp": true,
+      "pantograph": false
+     },
+     "xEnd": 980,
+     "sEnd": 0.5,
+     "ease": "out"
     }
    ],
-   "durationSec": 5.004
+   "threats": [],
+   "durationSec": 7.428
   },
   {
-   "background": "interior-kamar",
-   "camera": "kamera-masuk",
+   "background": "kebun-pohon",
+   "camera": "push-in",
    "cameraOptions": {
-    "fromScale": 1.02,
-    "toScale": 1.68,
-    "focusX": 58,
-    "focusY": 64
+    "focusX": 50,
+    "focusY": 66
    },
    "bgOptions": {
-    "lit": 0.14,
     "waktu": "malam",
-    "arsitektur": {
-     "dinding": "papan",
-     "lantai": "semen"
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 380,
+     "y": 1620,
+     "cameraScale": 1.12,
+     "pose": "berdiri",
+     "specAction": "terkejut-mundur",
+     "xEnd": 340
     },
-    "interior": {
-     "ranjang": false,
-     "meja": false,
-     "foto": "tanpa",
-     "jam": false,
-     "sesaji": false,
-     "pintu": "tanpa",
-     "jendela": "tanpa",
-     "tirai": false,
-     "lampu": "tanpa",
-     "taliFoto": false
+    {
+     "spec": "pak-darma",
+     "x": 170,
+     "y": 1620,
+     "cameraScale": 1.12,
+     "pose": "berdiri",
+     "specAction": "sosok-diam-menatap"
+    }
+   ],
+   "props": [
+    {
+     "id": "rel-kereta",
+     "x": 540,
+     "y": 1610,
+     "s": 0.62,
+     "state": {
+      "wM": 7.4
+     }
     },
-    "papanNama": "TUJUAN: MANGGARAI",
-    "papanNamaPosisi": "tengah"
+    {
+     "id": "peron",
+     "x": 540,
+     "y": 1660,
+     "s": 0.72,
+     "state": {
+      "wM": 7.4,
+      "basah": 0.4
+     }
+    },
+    {
+     "id": "tiang-lampu-peron",
+     "x": 170,
+     "y": 1610,
+     "s": 0.58,
+     "state": {
+      "lit": 1,
+      "kedip": false
+     }
+    },
+    {
+     "id": "tas",
+     "x": 0,
+     "s": 0.85,
+     "attach": "tangan-jauh",
+     "attachTo": 0
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    },
+    {
+     "id": "kereta-gerbong",
+     "x": 880,
+     "y": 1610,
+     "s": 0.5,
+     "state": {
+      "lengthM": 6.4,
+      "doorOpen": 0.0,
+      "lit": 0.95,
+      "passenger": true,
+      "moving": 1,
+      "headlamp": true,
+      "pantograph": false
+     },
+     "xEnd": 700,
+     "sEnd": 0.6,
+     "stateEnd": {
+      "doorOpen": 1,
+      "moving": 0
+     },
+     "moveFrom": 0.15,
+     "ease": "out"
+    }
+   ],
+   "threats": [],
+   "durationSec": 10.21
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
    },
    "characters": [
     {
      "spec": "laras",
      "x": 360,
      "y": 1620,
-     "pose": "pegang-dua",
-     "cameraScale": 1.4
+     "cameraScale": 1.12,
+     "pose": "berdiri",
+     "specAction": "terkejut-mundur",
+     "xEnd": 320
+    },
+    {
+     "spec": "laras",
+     "x": 760,
+     "y": 1620,
+     "cameraScale": 0.98,
+     "pose": "berdiri",
+     "specAction": "menoleh-kiri",
+     "flip": true
     }
    ],
    "props": [
     {
-     "id": "jendela",
-     "x": 185,
-     "y": 1490,
-     "s": 0.78,
-     "state": {
-      "lit": 0.1,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 480,
-     "y": 1462,
-     "s": 0.64,
-     "state": {
-      "lit": 0.1,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 730,
-     "y": 1442,
-     "s": 0.52,
-     "state": {
-      "lit": 0.1,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 925,
-     "y": 1428,
-     "s": 0.42,
-     "state": {
-      "lit": 0.1,
-      "figure": 0.0
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 190,
-     "y": 800,
-     "s": 0.95,
-     "state": {
-      "variant": "gantung",
-      "level": 0
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 460,
-     "y": 822,
-     "s": 0.8,
-     "state": {
-      "variant": "gantung",
-      "level": 0.16
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 700,
-     "y": 840,
-     "s": 0.66,
-     "state": {
-      "variant": "gantung",
-      "level": 0
-     }
-    },
-    {
-     "id": "lampu-interior",
-     "x": 900,
-     "y": 854,
-     "s": 0.54,
-     "state": {
-      "variant": "gantung",
-      "level": 0
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 300,
-     "y": 1568,
+     "id": "pintu-gerbong",
+     "x": 150,
+     "y": 1620,
      "s": 0.85,
      "state": {
-      "variant": "meja-kursi"
-     }
+      "open": 1,
+      "lit": 1
+     },
+     "stateEnd": {
+      "open": 0
+     },
+     "moveFrom": 0.05,
+     "moveTo": 0.3
     },
     {
-     "id": "meja-kursi",
-     "x": 760,
-     "y": 1528,
-     "s": 0.66,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 985,
-     "y": 1745,
-     "s": 1.5,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1598,
-     "s": 0.5,
-     "state": {
-      "w": 2400
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1672,
-     "s": 0.75,
-     "state": {
-      "w": 3200
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1498,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "surat",
-     "x": 745,
-     "y": 1075,
-     "s": 2.1,
-     "rot": -3
-    },
-    {
-     "id": "surat",
+     "id": "tas",
      "x": 0,
-     "s": 0.62,
-     "attach": "tangan-dekat",
+     "s": 0.85,
+     "attach": "tangan-jauh",
      "attachTo": 0
     }
    ],
-   "durationSec": 6.274
+   "threats": [],
+   "durationSec": 14.28
   },
   {
-   "background": "pendapa-kelir",
+   "background": "kebun-pohon",
    "camera": "tracking",
    "cameraOptions": {
-    "fromScale": 1.0,
-    "toScale": 0.86,
-    "focusX": 52,
-    "focusY": 64,
-    "trackX": -117
+    "focusX": 50,
+    "focusY": 66
    },
    "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
     "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "tengah",
-     "gamelan": false,
-     "tiang": 4
-    },
+    "pohonUtama": "tanpa",
     "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "tengah",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.98
-    }
+    "pagar": "tanpa",
+    "lit": 0
    },
    "characters": [
     {
      "spec": "laras",
-     "x": 360,
-     "y": 1588,
+     "x": 640,
+     "y": 1620,
+     "cameraScale": 1.12,
      "pose": "jalan",
-     "action": "jalan",
-     "xEnd": 640,
-     "cameraScale": 1.1
+     "specAction": "lari",
+     "flip": true,
+     "xEnd": 240
+    },
+    {
+     "spec": "pak-darma",
+     "x": 880,
+     "y": 1620,
+     "cameraScale": 1.12,
+     "pose": "memanggil",
+     "specAction": "melambai"
     }
    ],
    "props": [
     {
-     "id": "dinding-gang",
-     "x": 560,
-     "y": 1562,
-     "s": 0.66,
+     "id": "rel-kereta",
+     "x": 540,
+     "y": 1610,
+     "s": 0.62,
      "state": {
-      "w": 1900,
-      "laundry": false
+      "wM": 7.4
      }
     },
     {
-     "id": "tikar",
-     "x": 560,
-     "y": 972,
-     "s": 0.6,
-     "state": {
-      "w": 2200
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1338,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 560,
-     "y": 1486,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "pintu",
-     "x": 300,
-     "y": 1588,
-     "s": 1.06,
-     "state": {
-      "open": 0.92,
-      "light": 1
-     }
-    },
-    {
-     "id": "jendela",
-     "x": 545,
-     "y": 1488,
+     "id": "peron",
+     "x": 540,
+     "y": 1660,
      "s": 0.72,
      "state": {
-      "lit": 0.9,
-      "figure": 0.85
+      "wM": 7.4,
+      "basah": 0.4
      }
     },
     {
-     "id": "jendela",
-     "x": 745,
-     "y": 1466,
+     "id": "tiang-lampu-peron",
+     "x": 170,
+     "y": 1610,
+     "s": 0.58,
+     "state": {
+      "lit": 1,
+      "kedip": false
+     }
+    },
+    {
+     "id": "tas",
+     "x": 0,
+     "s": 0.85,
+     "attach": "tangan-jauh",
+     "attachTo": 0
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    },
+    {
+     "id": "kereta-gerbong",
+     "x": 760,
+     "y": 1610,
      "s": 0.6,
      "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
+      "lengthM": 6.4,
+      "doorOpen": 1,
+      "lit": 0.95,
+      "passenger": true,
+      "moving": 0.4,
+      "headlamp": true,
+      "pantograph": false
+     },
+     "xEnd": 1250,
+     "stateEnd": {
+      "doorOpen": 0,
+      "moving": 1
+     },
+     "moveFrom": 0.45,
+     "ease": "in"
+    }
+   ],
+   "threats": [],
+   "durationSec": 11.63
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
     {
-     "id": "jendela",
-     "x": 905,
-     "y": 1450,
-     "s": 0.5,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
+     "spec": "laras",
+     "x": 500,
+     "y": 1620,
+     "cameraScale": 1.12,
+     "pose": "berdiri",
+     "specAction": "menunduk"
+    }
+   ],
+   "props": [
     {
-     "id": "jendela",
-     "x": 1025,
-     "y": 1438,
-     "s": 0.42,
-     "state": {
-      "lit": 0.9,
-      "figure": 0.85
-     }
-    },
-    {
-     "id": "fence",
-     "x": 60,
-     "s": 0.34,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "tikar",
+     "id": "rel-kereta",
      "x": 540,
-     "y": 1536,
-     "s": 0.45,
-     "state": {
-      "w": 2900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1602,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1636,
-     "s": 0.3,
-     "state": {
-      "w": 3900
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1582,
+     "y": 1610,
      "s": 0.62,
      "state": {
-      "w": 2100
+      "wM": 7.4
      }
     },
     {
-     "id": "kabut-tanah",
+     "id": "peron",
      "x": 540,
-     "y": 1548,
-     "s": 1.0,
+     "y": 1660,
+     "s": 0.72,
      "state": {
-      "w": 1300,
-      "density": 1.15
+      "wM": 7.4,
+      "basah": 0.4
      }
     },
     {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1445,
-     "s": 1.0,
+     "id": "bangku-peron",
+     "x": 830,
+     "y": 1620,
+     "s": 0.62,
      "state": {
-      "w": 1300,
-      "density": 0.75
+      "wM": 1.9
      }
     },
     {
-     "id": "street-lamp",
-     "x": 210,
-     "s": 0.92
-    },
-    {
-     "id": "street-lamp",
-     "x": 430,
-     "s": 0.72
-    },
-    {
-     "id": "street-lamp",
-     "x": 620,
-     "s": 0.56
-    },
-    {
-     "id": "street-lamp",
-     "x": 780,
-     "s": 0.44
-    },
-    {
-     "id": "street-lamp",
-     "x": 905,
-     "s": 0.34
-    },
-    {
-     "id": "lantern",
-     "x": 905,
-     "y": 1565,
-     "s": 1.05
-    },
-    {
-     "id": "jam-dinding",
-     "x": 150,
-     "y": 800,
-     "s": 1.2,
+     "id": "tiang-lampu-peron",
+     "x": 170,
+     "y": 1610,
+     "s": 0.58,
      "state": {
-      "hour": 23,
-      "minute": 57
+      "lit": 1,
+      "kedip": false
      }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.5,
-     "attach": "tangan-dekat",
-     "attachTo": 0
     },
     {
      "id": "tas",
      "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.333
-  },
-  {
-   "background": "gang-kampung",
-   "camera": "kamera-masuk",
-   "cameraOptions": {
-    "fromScale": 0.86,
-    "toScale": 1.32,
-    "focusX": 60,
-    "focusY": 62,
-    "rackFocus": true
-   },
-   "bgOptions": {
-    "lit": 0.4,
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan"
-    },
-    "gang": {
-     "lebar": "sempit",
-     "jemuran": false,
-     "etalaseFoto": false
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "PERON 3",
-    "papanNamaPosisi": "kanan",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.72
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 320,
-     "y": 1628,
-     "pose": "pegang-dua",
-     "cameraScale": 1.5
-    }
-   ],
-   "props": [
-    {
-     "id": "tiang-pendapa",
-     "x": 660,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 830,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 950,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1035,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "surat",
-     "x": 720,
-     "y": 1055,
-     "s": 2.35,
-     "rot": -3
-    },
-    {
-     "id": "jam-dinding",
-     "x": 905,
-     "y": 790,
-     "s": 1.05,
-     "state": {
-      "hour": 23,
-      "minute": 57
-     }
-    },
-    {
-     "id": "surat",
-     "x": 0,
-     "s": 0.65,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.116
-  },
-  {
-   "background": "gang-kampung",
-   "camera": "kamera-keluar",
-   "cameraOptions": {
-    "fromScale": 1.32,
-    "toScale": 0.68,
-    "focusX": 50,
-    "focusY": 64
-   },
-   "bgOptions": {
-    "lit": 0.35,
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan"
-    },
-    "gang": {
-     "lebar": "sempit",
-     "jemuran": false,
-     "etalaseFoto": false
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "PERON 3",
-    "papanNamaPosisi": "kanan",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.72
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 520,
-     "y": 1605,
-     "pose": "bawa",
-     "cameraScale": 1.25
-    }
-   ],
-   "props": [
-    {
-     "id": "street-lamp",
-     "x": 870,
-     "s": 0.92
-    },
-    {
-     "id": "street-lamp",
-     "x": 650,
-     "s": 0.72
-    },
-    {
-     "id": "street-lamp",
-     "x": 460,
-     "s": 0.56
-    },
-    {
-     "id": "street-lamp",
-     "x": 300,
-     "s": 0.44
-    },
-    {
-     "id": "street-lamp",
-     "x": 175,
-     "s": 0.34
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 660,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 830,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 950,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1035,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "lantern",
-     "x": 255,
-     "y": 1312,
-     "s": 0.48
-    },
-    {
-     "id": "lantern",
-     "x": 340,
-     "y": 1345,
-     "s": 0.36
-    },
-    {
-     "id": "lantern",
-     "x": 0,
-     "s": 1.15,
-     "attach": "tangan-dekat",
-     "attachTo": 0
-    },
-    {
-     "id": "tas",
-     "x": 0,
-     "s": 0.95,
-     "attach": "tangan-jauh",
-     "attachTo": 0
-    }
-   ],
-   "durationSec": 5.294
-  },
-  {
-   "background": "pendapa-kelir",
-   "camera": "kamera-keluar",
-   "cameraOptions": {
-    "fromScale": 1.32,
-    "toScale": 0.68,
-    "focusX": 50,
-    "focusY": 62
-   },
-   "bgOptions": {
-    "lit": 0.06,
-    "shadow": "kosong",
-    "waktu": "malam",
-    "arsitektur": {
-     "atap": "datar",
-     "dinding": "papan",
-     "lantai": "semen"
-    },
-    "pendapa": {
-     "eksterior": true,
-     "kelir": "tengah",
-     "gamelan": false,
-     "tiang": 4
-    },
-    "vegetasi": "tanpa",
-    "papanNama": "STASIUN MANGGARAI",
-    "papanNamaPosisi": "tengah",
-    "layout": {
-     "geserX": 0,
-     "skala": 0.98
-    }
-   },
-   "characters": [
-    {
-     "spec": "laras",
-     "x": 520,
-     "y": 1560,
-     "pose": "bawa",
-     "cameraScale": 0.92
-    }
-   ],
-   "props": [
-    {
-     "id": "tiang-pendapa",
-     "x": 660,
-     "y": 1580,
-     "s": 1.02
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 830,
-     "y": 1518,
-     "s": 0.8
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 950,
-     "y": 1472,
-     "s": 0.62
-    },
-    {
-     "id": "tiang-pendapa",
-     "x": 1035,
-     "y": 1440,
-     "s": 0.48
-    },
-    {
-     "id": "street-lamp",
-     "x": 210,
-     "s": 0.92
-    },
-    {
-     "id": "street-lamp",
-     "x": 430,
-     "s": 0.72
-    },
-    {
-     "id": "street-lamp",
-     "x": 620,
-     "s": 0.56
-    },
-    {
-     "id": "street-lamp",
-     "x": 780,
-     "s": 0.44
-    },
-    {
-     "id": "street-lamp",
-     "x": 905,
-     "s": 0.34
-    },
-    {
-     "id": "meja-kursi",
-     "x": 150,
-     "y": 1705,
-     "s": 1.35,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 585,
-     "y": 1572,
      "s": 0.85,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "meja-kursi",
-     "x": 845,
-     "y": 1506,
-     "s": 0.62,
-     "state": {
-      "variant": "meja-kursi"
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1478,
-     "s": 0.32,
-     "state": {
-      "w": 1500
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1566,
-     "s": 0.55,
-     "state": {
-      "w": 2100
-     }
-    },
-    {
-     "id": "tikar",
-     "x": 540,
-     "y": 1648,
-     "s": 0.8,
-     "state": {
-      "w": 3000
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1420,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 0.8
-     }
-    },
-    {
-     "id": "kabut-tanah",
-     "x": 540,
-     "y": 1545,
-     "s": 1.0,
-     "state": {
-      "w": 1300,
-      "density": 1.1
-     }
-    },
-    {
-     "id": "jam-dinding",
-     "x": 540,
-     "y": 745,
-     "s": 1.3,
-     "state": {
-      "hour": 23,
-      "minute": 57
-     }
-    },
-    {
-     "id": "lantern",
-     "x": 905,
-     "y": 1325,
-     "s": 0.55
-    },
-    {
-     "id": "lantern",
-     "x": 995,
-     "y": 1360,
-     "s": 0.42
-    },
-    {
-     "id": "lantern",
-     "x": 0,
-     "s": 1.0,
-     "attach": "tangan-dekat",
+     "attach": "tangan-jauh",
      "attachTo": 0
+    },
+    {
+     "id": "lantern",
+     "x": 760,
+     "y": 1580,
+     "s": 0.9
+    },
+    {
+     "id": "karcis",
+     "x": 0,
+     "s": 0.85,
+     "attach": "dua-tangan",
+     "attachTo": 0,
+     "state": {
+      "text": "LARAS",
+      "sub": "PERON 3"
+     }
     }
    ],
-   "durationSec": 4.775
+   "threats": [],
+   "durationSec": 11.513
   }
  ],
  "subtitles": [
@@ -3605,109 +635,103 @@
    "speaker": "NARATOR",
    "text": "Jangan naik kereta terakhir itu.",
    "fromSec": 0.0,
-   "durationSec": 2.616
+   "durationSec": 2.666
   },
   {
    "speaker": "NARATOR",
-   "text": "Malam itu, Laras tiba di peron tiga Manggarai, memeluk tas lemburnya.",
-   "fromSec": 2.616,
-   "durationSec": 6.345
+   "text": "Malam itu, Laras menunggu sendiri di peron tiga.",
+   "fromSec": 2.666,
+   "durationSec": 4.943
   },
   {
    "speaker": "NARATOR",
-   "text": "Jam peron berhenti di dua puluh tiga lima puluh tujuh.",
-   "fromSec": 8.961,
-   "durationSec": 5.036
+   "text": "Kereta terakhirnya sudah lewat satu jam lalu.",
+   "fromSec": 7.609,
+   "durationSec": 3.987
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Peron tiga sepi. Hanya satu lampu yang menyala.",
+   "fromSec": 11.596,
+   "durationSec": 4.95
   },
   {
    "speaker": "PAK DARMA",
-   "text": "Neng, jangan nunggu di sini. Kereta terakhir udah lewat.",
-   "fromSec": 13.997,
-   "durationSec": 3.753
+   "text": "Neng, pulanglah. Peron ini sudah tutup.",
+   "fromSec": 16.546,
+   "durationSec": 3.904
   },
   {
    "speaker": "NARATOR",
-   "text": "Dua lampu mendekat dari ujung rel, tanpa bunyi mesin.",
-   "fromSec": 17.75,
-   "durationSec": 5.261
+   "text": "Tapi Laras tetap menunggu. Jalan pulangnya masih jauh.",
+   "fromSec": 20.45,
+   "durationSec": 5.46
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Lalu dua lampu muncul dari ujung rel.",
+   "fromSec": 25.91,
+   "durationSec": 3.939
   },
   {
    "speaker": "PAK DARMA",
-   "text": "Neng Laras, mundur! Itu bukan kereta di jadwal.",
-   "fromSec": 23.011,
-   "durationSec": 3.479
+   "text": "Itu bukan kereta jadwal. Mundur, Neng.",
+   "fromSec": 29.849,
+   "durationSec": 3.489
   },
   {
    "speaker": "NARATOR",
-   "text": "Gerbong kusam berhenti di depannya, pintunya menganga pelan.",
-   "fromSec": 26.49,
-   "durationSec": 5.462
+   "text": "Kereta itu berhenti tepat di depan Laras.",
+   "fromSec": 33.338,
+   "durationSec": 3.926
   },
   {
    "speaker": "NARATOR",
-   "text": "Hujan makin deras; Laras melangkah masuk, jalan pulang masih jauh.",
-   "fromSec": 31.952,
-   "durationSec": 6.556
+   "text": "Pintunya terbuka. Gerbongnya kosong, kecuali satu penumpang.",
+   "fromSec": 37.264,
+   "durationSec": 6.284
   },
   {
    "speaker": "NARATOR",
-   "text": "Pintu menutup, bunyinya seperti besi karatan digeser paksa.",
-   "fromSec": 38.508,
-   "durationSec": 5.34
+   "text": "Laras melangkah masuk. Pintu menutup di belakangnya.",
+   "fromSec": 43.548,
+   "durationSec": 5.252
   },
   {
    "speaker": "NARATOR",
-   "text": "Nama-nama stasiun itu semuanya berakhir kata terakhir.",
-   "fromSec": 43.848,
-   "durationSec": 5.145
+   "text": "Kereta mulai bergerak, pelan sekali.",
+   "fromSec": 48.8,
+   "durationSec": 3.978
   },
   {
    "speaker": "NARATOR",
-   "text": "Kereta bergerak, tapi lampu peron tidak pernah menjauh.",
-   "fromSec": 48.993,
-   "durationSec": 5.539
-  },
-  {
-   "speaker": "PAK DARMA",
-   "text": "Turun, Neng! Jangan duduk! Namamu bisa pindah ke karcis!",
-   "fromSec": 54.532,
-   "durationSec": 4.441
+   "text": "Penumpang itu menoleh. Wajahnya wajah Laras sendiri.",
+   "fromSec": 52.778,
+   "durationSec": 5.05
   },
   {
    "speaker": "NARATOR",
-   "text": "Di sandaran kursi itu, nama Laras terukir huruf kuning.",
-   "fromSec": 58.973,
-   "durationSec": 5.004
+   "text": "Laras mundur ke pintu. Di luar, Pak Darma mengangkat lampunya.",
+   "fromSec": 57.828,
+   "durationSec": 5.468
   },
   {
    "speaker": "NARATOR",
-   "text": "Dalam gelap, stempel menghantam kertas sekali, lalu berhenti.",
-   "fromSec": 63.977,
-   "durationSec": 6.274
+   "text": "Kereta berhenti. Laras turun, lalu berlari menjauh.",
+   "fromSec": 63.296,
+   "durationSec": 6.162
   },
   {
    "speaker": "NARATOR",
-   "text": "Ia melompat turun; Pak Darma sudah tidak ada.",
-   "fromSec": 70.251,
-   "durationSec": 5.333
-  },
-  {
-   "speaker": "NARATOR",
-   "text": "Di karcis itu tercetak: Laras, petugas peron tiga.",
-   "fromSec": 75.584,
-   "durationSec": 5.116
-  },
-  {
-   "speaker": "NARATOR",
-   "text": "Kini ia mengangkat lampu peron, menunggu penumpang berikutnya.",
-   "fromSec": 80.7,
-   "durationSec": 5.294
+   "text": "Di tangannya, karcis itu bertuliskan: Laras, petugas peron tiga.",
+   "fromSec": 69.458,
+   "durationSec": 6.505
   },
   {
    "speaker": "NARATOR",
    "text": "Kirim ke temanmu yang sering pulang naik kereta terakhir.",
-   "fromSec": 85.994,
-   "durationSec": 4.775
+   "fromSec": 75.963,
+   "durationSec": 5.008
   }
  ]
 }
