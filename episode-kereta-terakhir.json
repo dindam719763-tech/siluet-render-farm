@@ -188,7 +188,7 @@
    "characters": [
     {
      "spec": "laras",
-     "x": 430,
+     "x": 540,
      "y": 1620,
      "cameraScale": 1.12,
      "pose": "berdiri",
@@ -196,7 +196,7 @@
     },
     {
      "spec": "pak-darma",
-     "x": 300,
+     "x": 310,
      "y": 1620,
      "cameraScale": 1.12,
      "pose": "menunjuk",
@@ -616,10 +616,9 @@
     },
     {
      "id": "karcis",
-     "x": 0,
-     "s": 0.85,
-     "attach": "dua-tangan",
-     "attachTo": 0,
+     "x": 540,
+     "y": 1240,
+     "s": 1.7,
      "state": {
       "text": "LARAS",
       "sub": "PERON 3"
