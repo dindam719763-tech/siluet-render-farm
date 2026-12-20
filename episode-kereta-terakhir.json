@@ -626,7 +626,7 @@
     }
    ],
    "threats": [],
-   "durationSec": 11.513
+   "durationSec": 10.529
   }
  ],
  "subtitles": [
@@ -722,15 +722,15 @@
   },
   {
    "speaker": "NARATOR",
-   "text": "Di tangannya, karcis itu bertuliskan: Laras, petugas peron tiga.",
+   "text": "Karcis itu sekarang bertuliskan: Laras, petugas peron tiga.",
    "fromSec": 69.458,
-   "durationSec": 6.505
+   "durationSec": 5.52
   },
   {
    "speaker": "NARATOR",
    "text": "Kirim ke temanmu yang sering pulang naik kereta terakhir.",
-   "fromSec": 75.963,
-   "durationSec": 5.008
+   "fromSec": 74.978,
+   "durationSec": 5.009
   }
  ]
 }
