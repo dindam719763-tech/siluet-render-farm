@@ -1020,9 +1020,9 @@ export const Karcis: React.FC<XY & {text?: string; sub?: string; stempel?: boole
     <rect x={-0.34 * PPM} y={-0.2 * PPM} width={0.68 * PPM} height={0.4 * PPM} rx="12" fill="#e8dcc0" />
     <path d={`M${0.12 * PPM} ${-0.2 * PPM} V${0.2 * PPM}`} stroke="#b8a888" strokeWidth="5" strokeDasharray="9 8" />
     <text x={-0.11 * PPM} y={-0.02 * PPM} textAnchor="middle" fontFamily="Arial" fontWeight="800"
-      fontSize={Math.min(40, 300 / Math.max(6, text.length))} fill="#2a2118">{text}</text>
+      fontSize={Math.min(34, 230 / Math.max(6, text.length))} fill="#2a2118">{text}</text>
     <text x={-0.11 * PPM} y={0.13 * PPM} textAnchor="middle" fontFamily="Arial" fontWeight="700"
-      fontSize="36" fill="#5a4a34">{sub}</text>
+      fontSize="30" fill="#5a4a34">{sub}</text>
     {stempel && <g transform={`rotate(-14 ${0.22 * PPM} 0)`}>
       <circle cx={0.22 * PPM} cy="0" r={0.13 * PPM} fill="none" stroke="#a02828" strokeWidth="7" opacity="0.85" />
       <text x={0.22 * PPM} y="14" textAnchor="middle" fontFamily="Arial" fontWeight="800"
